@@ -1,0 +1,20 @@
+---
+import { principles } from "../data/content";
+---
+
+<section class="band wrap" aria-labelledby="why-title">
+  <div class="band-head">
+    <h2 id="why-title" data-key="principles.title">Why Teenueng</h2>
+  </div>
+
+  <div class="studio-grid">
+    {
+      principles.map((principle, i) => (
+        <div class="col" data-reveal>
+          <h3 data-key={`principle.${i}.title`}>{principle.title}</h3>
+          <p class="col-body" data-key={`principle.${i}.body`}>{principle.body}</p>
+        </div>
+      ))
+    }
+  </div>
+</section>

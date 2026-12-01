@@ -11,9 +11,7 @@ interface Props {
 }
 
 const { title, description, currentSlug, content } = Astro.props;
-const base = import.meta.env.BASE_URL.endsWith("/")
-	? import.meta.env.BASE_URL
-	: `${import.meta.env.BASE_URL}/`;
+const base = "/huuk/";
 const { entries } = await getEmDashCollection("docs");
 const sorted = [...entries].sort(
 	(a, b) =>

@@ -781,7 +781,7 @@
 			"slug": "pages",
 			"label": "Pages",
 			"labelSingular": "Page",
-			"urlPattern": "/{slug}",
+			"urlPattern": "/huuk/{slug}",
 			"supports": [
 				"drafts",
 				"revisions",
@@ -832,7 +832,7 @@
 				"search",
 				"seo"
 			],
-			"urlPattern": "/docs/{slug}",
+			"urlPattern": "/huuk/docs/{slug}",
 			"routable": true,
 			"titleField": "title",
 			"admin": {

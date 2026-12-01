@@ -1,0 +1,39 @@
+---
+export const prerender = true;
+import Layout from "../teenueng/layouts/Layout.astro";
+import Header from "../teenueng/components/Header.astro";
+import Footer from "../teenueng/components/Footer.astro";
+import KitGallery from "../teenueng/components/KitGallery.vue";
+import "../teenueng/styles/gallery.css";
+---
+
+<Layout
+  title="Teenueng Components — shared company UI kit"
+  description="Live preview of every shared Teenueng UI primitive: the same Vue kit Huuk and Pugu ship in production."
+>
+  <Header />
+
+  <main class="wrap">
+    <section class="band-head" style="margin-top: clamp(40px, 6vw, 72px);">
+      <div>
+        <p class="eyebrow" data-key="components.eyebrow">Design system</p>
+        <h1 data-key="components.title">Components</h1>
+        <p class="lede" data-key="components.lede">
+          Every primitive below is the shared company kit — the same Vue files Huuk and Pugu render in production. Fully interactive.
+        </p>
+        <nav class="gal-nav" aria-label="Sections">
+          <a class="navlink" href="#actions">Buttons</a>
+          <a class="navlink" href="#forms">Forms</a>
+          <a class="navlink" href="#display">Display</a>
+          <a class="navlink" href="#cards">Cards &amp; data</a>
+          <a class="navlink" href="#nav">Navigation</a>
+          <a class="navlink" href="#feedback">Feedback</a>
+        </nav>
+      </div>
+    </section>
+
+    <KitGallery client:load />
+  </main>
+
+  <Footer />
+</Layout>

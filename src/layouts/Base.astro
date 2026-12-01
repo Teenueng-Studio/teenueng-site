@@ -19,9 +19,7 @@ interface Props {
 }
 
 const { title, pageTitle, description, image, canonical, robots, content } = Astro.props;
-const base = import.meta.env.BASE_URL.endsWith("/")
-	? import.meta.env.BASE_URL
-	: `${import.meta.env.BASE_URL}/`;
+const base = "/huuk/";
 const [settingsResult, menuResult, footerProductResult, footerCompanyResult, footerSupportResult] =
 	await Promise.all([
 		getSiteSettingsWithCacheHint(),

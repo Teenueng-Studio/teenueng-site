@@ -1,7 +1,7 @@
 ---
 import { decodeSlug, getEmDashEntry } from "emdash";
 import { PortableText } from "emdash/ui";
-import DocsLayout from "../../layouts/DocsLayout.astro";
+import DocsLayout from "../../../layouts/DocsLayout.astro";
 
 const slug = decodeSlug(Astro.params.slug);
 if (!slug) return Astro.rewrite("/404");

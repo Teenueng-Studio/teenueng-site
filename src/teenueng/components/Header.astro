@@ -1,0 +1,19 @@
+---
+import Button from "./kit/Button.vue";
+---
+
+<header class="topbar">
+  <div class="brand">
+    <a href="/" aria-label="Teenueng home">Teenueng</a>
+  </div>
+  <nav class="links" aria-label="Primary">
+    <a class="navlink" href="/huuk">Huuk</a>
+    <a class="navlink" href="/pugu">Pugu</a>
+    <a class="navlink" href="/components">Components</a>
+  </nav>
+  <div class="side">
+    <button type="button" class="lang" data-lang="th" aria-pressed="false">TH</button>
+    <button type="button" class="lang" data-lang="en" aria-pressed="true">EN</button>
+    <Button variant="primary" size="sm" href="/#contact" data-key="header.cta">Get in touch</Button>
+  </div>
+</header>

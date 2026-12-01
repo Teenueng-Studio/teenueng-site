@@ -1,0 +1,76 @@
+---
+import "@fontsource/tinos/400.css";
+import "@fontsource/tinos/400-italic.css";
+import "@fontsource/tinos/700.css";
+import "@fontsource-variable/inter";
+import "../styles/global.css";
+import "../styles/kit.css";
+
+interface Props {
+  title: string;
+  description: string;
+}
+
+const { title, description } = Astro.props;
+---
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#000000" />
+    <link rel="canonical" href={Astro.url.href} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <script is:inline>
+      document.documentElement.classList.add("js");
+    </script>
+  </head>
+  <body>
+    <slot />
+
+    <script>
+      import { dict, type Lang } from "../data/i18n";
+
+      const STORAGE_KEY = "teenueng-lang";
+      const year = String(new Date().getFullYear());
+
+      const apply = (lang: Lang) => {
+        document.documentElement.lang = lang;
+        document.querySelectorAll<HTMLElement>("[data-key]").forEach((el) => {
+          const entry = dict[el.dataset.key ?? ""];
+          if (!entry) return;
+          el.innerHTML = entry[lang].replace(/\{year\}/g, year);
+        });
+        document.querySelectorAll<HTMLButtonElement>("[data-lang]").forEach((btn) => {
+          const active = btn.dataset.lang === lang;
+          btn.setAttribute("aria-pressed", String(active));
+        });
+        try {
+          localStorage.setItem(STORAGE_KEY, lang);
+        } catch {
+          /* ignore */
+        }
+      };
+
+      let saved: Lang = "en";
+      try {
+        const stored = localStorage.getItem(STORAGE_KEY);
+        if (stored === "en" || stored === "th") saved = stored;
+      } catch {
+        /* ignore */
+      }
+
+      apply(saved);
+
+      document.querySelectorAll<HTMLButtonElement>("[data-lang]").forEach((btn) => {
+        btn.addEventListener("click", () => apply(btn.dataset.lang as Lang));
+      });
+    </script>
+  </body>
+</html>

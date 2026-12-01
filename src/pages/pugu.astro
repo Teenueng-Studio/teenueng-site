@@ -1,0 +1,18 @@
+---
+export const prerender = true;
+import Layout from "../teenueng/layouts/Layout.astro";
+import Header from "../teenueng/components/Header.astro";
+import Footer from "../teenueng/components/Footer.astro";
+import ProductPage from "../teenueng/components/ProductPage.astro";
+---
+
+<Layout
+  title="Pugu — private AI secretary by Teenueng"
+  description="Pugu is a private AI secretary that turns daily life into an RPG quest board: structured database, block editor, and an assistant that keeps your data yours."
+>
+  <Header />
+  <main class="wrap">
+    <ProductPage index={0} siblingHref="/huuk" siblingLabel="See Huuk →" />
+  </main>
+  <Footer />
+</Layout>

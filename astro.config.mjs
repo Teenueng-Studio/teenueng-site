@@ -1,5 +1,6 @@
 import cloudflare from "@astrojs/cloudflare";
 import react from "@astrojs/react";
+import vue from "@astrojs/vue";
 import { d1, r2 } from "@emdash-cms/cloudflare";
 import icon from "astro-iconset";
 import { defineConfig, fontProviders } from "astro/config";
@@ -9,7 +10,6 @@ import { Features } from "lightningcss";
 
 export default defineConfig({
 	site: "https://www.teenueng.com",
-	base: "/huuk",
 	output: "server",
 	adapter: cloudflare(),
 	image: {
@@ -37,6 +37,7 @@ export default defineConfig({
 	},
 	integrations: [
 		react(),
+		vue(),
 		icon({
 			// Only ship the Phosphor icons actually referenced in templates,
 			// not the full @iconify-json/ph set (which adds megabytes to the
@@ -84,7 +85,7 @@ export default defineConfig({
 		emdash({
 			database: d1({ binding: "DB", session: "auto", coalesce: true }),
 			storage: r2({ binding: "MEDIA" }),
-			admin: { locales: ["en"] },
+			admin: { locales: ["en"], siteName: "Teenueng CMS", footerLabel: "Teenueng" },
 			authProviders: [github()],
 		}),
 	],

@@ -1,0 +1,20 @@
+---
+import { capabilities } from "../data/content";
+---
+
+<section class="band wrap" aria-labelledby="cap-title">
+  <div class="band-head">
+    <h2 id="cap-title" data-key="capabilities.title">Capabilities</h2>
+  </div>
+
+  <ul class="cap-list">
+    {
+      capabilities.map((capability, i) => (
+        <li data-reveal>
+          <span data-key={`capability.${i}`}>{capability}</span>
+          <span>{String(i + 1).padStart(2, "0")}</span>
+        </li>
+      ))
+    }
+  </ul>
+</section>

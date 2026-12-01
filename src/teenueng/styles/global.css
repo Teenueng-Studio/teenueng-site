@@ -1,0 +1,644 @@
+/* Teenueng portfolio — page layout only.
+   All component skin + tokens come from the company Kit (styles/kit.css,
+   vendored from components/huuk/style.css — the same file Pugu apps/vue
+   loads globally). This file keeps ONLY: layout grids/bands, the hero studio
+   scene, and tiny glue where the Kit has no primitive (person names, lang
+   width fix). Never re-skin .p-* here. */
+
+:root {
+  --wrap: 100%;
+  --gutter: clamp(24px, 5vw, 80px);
+  --font-main: "Tinos", "Times New Roman", Times, Georgia, serif;
+  --font-secondary: "Inter Variable", "Inter", ui-sans-serif, system-ui, -apple-system,
+    "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+.wrap {
+  width: 100%;
+  max-width: var(--wrap);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.skip {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  background: var(--ink);
+  color: var(--paper);
+  padding: 12px 16px;
+  z-index: 100;
+}
+.skip:focus {
+  left: 8px;
+  top: 8px;
+}
+
+/* ---------- Header glue (Kit .topbar provides the skin) ---------- */
+
+.topbar .side .lang {
+  width: auto;
+  flex: none;
+}
+
+.topbar .side .lang[aria-pressed="true"] {
+  background: var(--ink);
+  color: var(--paper);
+  border-color: var(--ink);
+}
+
+/* Kit Avatar renders initials; photo wells fill the same square. */
+.p-avatar {
+  overflow: hidden;
+}
+
+.p-avatar img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* ---------- Hero ---------- */
+
+.hero {
+  padding-block: clamp(48px, 8vw, 80px);
+  border-bottom: 1px solid var(--line);
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  gap: clamp(32px, 5vw, 72px);
+  align-items: stretch;
+}
+
+.hero-copy {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.hero-space {
+  --floor: clamp(44px, 6vw, 78px);
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  min-height: clamp(320px, 36vw, 480px);
+}
+
+.hero-floor {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: var(--floor);
+  background: #cfcfcf;
+  z-index: 1;
+}
+
+.hero-space-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.hero-space-note {
+  position: relative;
+  z-index: 2;
+  margin: 0;
+  padding: clamp(16px, 2vw, 24px);
+  font-family: var(--font-secondary);
+  font-size: 12px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--faint);
+}
+
+.eyebrow {
+  margin: 0 0 28px;
+  font-family: var(--font-secondary);
+  font-size: 11px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.lede {
+  margin: clamp(28px, 4vw, 40px) 0 0;
+  max-width: 56ch;
+  font-size: clamp(17px, 1.4vw, 20px);
+}
+
+.hero .lede {
+  color: var(--muted);
+}
+
+.cta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: clamp(32px, 5vw, 52px);
+}
+
+/* ---------- Hero stick figures ---------- */
+
+.hero-walk {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: var(--floor);
+  height: clamp(120px, 18vw, 220px);
+  z-index: 2;
+}
+
+.figure {
+  position: absolute;
+  bottom: -3px;
+  left: var(--x1, 0%);
+  width: var(--size, 40px);
+  animation: fig-patrol var(--dur, 18s) linear infinite;
+  animation-delay: var(--delay, 0s);
+}
+
+/* flip only the body, never the name label */
+.figure-flip {
+  transform-origin: 50% 50%;
+  animation: fig-flip var(--dur, 18s) linear infinite;
+  animation-delay: var(--delay, 0s);
+}
+
+.fig-name {
+  position: absolute;
+  left: 50%;
+  bottom: 100%;
+  transform: translateX(-50%);
+  margin-bottom: 6px;
+  font-family: var(--font-secondary);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  color: var(--ink);
+}
+
+.figure-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  animation: fig-bob 0.31s ease-in-out infinite alternate;
+}
+
+.fig-head,
+.fig-body,
+.fig-limb {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+
+.fig-head {
+  fill: var(--paper);
+}
+
+/* joints: shoulder / elbow / hip / knee */
+.fig-uparm,
+.fig-forearm,
+.fig-thigh,
+.fig-shin {
+  transform-box: view-box;
+}
+
+.fig-uparm {
+  transform-origin: 20px 26px;
+}
+.fig-forearm-a {
+  transform-origin: 13px 34px;
+}
+.fig-forearm-b {
+  transform-origin: 27px 34px;
+}
+.fig-thigh {
+  transform-origin: 20px 50px;
+}
+.fig-shin-a {
+  transform-origin: 15px 66px;
+}
+.fig-shin-b {
+  transform-origin: 25px 66px;
+}
+
+/* --- walk cycle --- */
+.fig-thigh-a,
+.fig-uparm-b {
+  animation: fig-thigh 0.417s ease-in-out infinite alternate;
+}
+.fig-thigh-b,
+.fig-uparm-a {
+  animation: fig-thigh 0.417s ease-in-out infinite alternate;
+  animation-delay: -0.417s;
+}
+
+.fig-shin-a,
+.fig-forearm-b {
+  animation: fig-knee 0.833s ease-in-out infinite;
+}
+.fig-shin-b,
+.fig-forearm-a {
+  animation: fig-knee 0.833s ease-in-out infinite;
+  animation-delay: -0.417s;
+}
+
+@keyframes fig-patrol {
+  0% {
+    left: var(--x1);
+  }
+  50% {
+    left: var(--x2);
+  }
+  100% {
+    left: var(--x1);
+  }
+}
+
+@keyframes fig-flip {
+  0% {
+    transform: scaleX(1);
+  }
+  48% {
+    transform: scaleX(1);
+  }
+  50% {
+    transform: scaleX(-1);
+  }
+  52% {
+    transform: scaleX(-1);
+  }
+  98% {
+    transform: scaleX(-1);
+  }
+  100% {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes fig-thigh {
+  from {
+    transform: rotate(-13deg);
+  }
+  to {
+    transform: rotate(13deg);
+  }
+}
+
+@keyframes fig-knee {
+  0% {
+    transform: rotate(2deg);
+  }
+  25% {
+    transform: rotate(1deg);
+  }
+  50% {
+    transform: rotate(6deg);
+  }
+  75% {
+    transform: rotate(16deg);
+  }
+  100% {
+    transform: rotate(2deg);
+  }
+}
+
+@keyframes fig-bob {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(-1px);
+  }
+}
+
+/* --- jump in place (Kaowat) --- */
+.figure--jump {
+  animation: fig-hop 0.9s ease-in-out infinite;
+}
+
+.figure--jump .figure-flip {
+  animation: none;
+}
+
+.figure--jump .figure-svg {
+  animation: none;
+}
+
+.figure--jump .fig-thigh-a,
+.figure--jump .fig-thigh-b {
+  animation: none;
+}
+
+.figure--jump .fig-shin-a,
+.figure--jump .fig-shin-b {
+  animation: fig-jump-tuck 0.9s ease-in-out infinite;
+}
+
+.figure--jump .fig-uparm-a {
+  animation: fig-jump-arm-a 0.9s ease-in-out infinite;
+}
+
+.figure--jump .fig-uparm-b {
+  animation: fig-jump-arm-b 0.9s ease-in-out infinite;
+}
+
+@keyframes fig-hop {
+  0% {
+    transform: translateY(0);
+  }
+  8% {
+    transform: translateY(3px);
+  }
+  40% {
+    transform: translateY(-36px);
+  }
+  58% {
+    transform: translateY(-36px);
+  }
+  92% {
+    transform: translateY(0);
+  }
+  100% {
+    transform: translateY(0);
+  }
+}
+
+@keyframes fig-jump-arm-a {
+  0% {
+    transform: rotate(0deg);
+  }
+  40% {
+    transform: rotate(-150deg);
+  }
+  58% {
+    transform: rotate(-150deg);
+  }
+  92% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes fig-jump-arm-b {
+  0% {
+    transform: rotate(0deg);
+  }
+  40% {
+    transform: rotate(150deg);
+  }
+  58% {
+    transform: rotate(150deg);
+  }
+  92% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes fig-jump-tuck {
+  0% {
+    transform: rotate(0deg);
+  }
+  40% {
+    transform: rotate(34deg);
+  }
+  58% {
+    transform: rotate(34deg);
+  }
+  92% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(0deg);
+  }
+}
+
+/* ---------- Bands ---------- */
+
+.band {
+  padding-block: clamp(48px, 8vw, 80px);
+  border-bottom: 1px solid var(--line);
+}
+
+.band-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: clamp(40px, 6vw, 72px);
+}
+
+/* ---------- Work ---------- */
+
+.work-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(24px, 3vw, 48px);
+}
+
+.work-col {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(12px, 1.4vw, 18px);
+}
+
+.work-col .meta {
+  margin: 0;
+  font-family: var(--font-secondary);
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.work-col-media {
+  margin: 0;
+  overflow: hidden;
+  aspect-ratio: 16 / 9;
+  border: 1px solid var(--line);
+}
+
+.work-col-media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  filter: grayscale(1) contrast(1.04);
+}
+
+.features {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: auto 0 0;
+  padding: 0;
+}
+
+.features li {
+  margin: 0;
+  padding: 0;
+}
+
+/* ---------- Principles ---------- */
+
+.studio-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(28px, 5vw, 72px);
+}
+
+.col-body {
+  margin: 0;
+  color: var(--muted);
+}
+
+/* ---------- Capabilities ---------- */
+
+.cap-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.cap-list li {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 24px;
+  padding-block: clamp(18px, 2.4vw, 28px);
+  border-top: 1px solid var(--line);
+  font-family: var(--font-main);
+  font-size: clamp(20px, 2.4vw, 30px);
+  letter-spacing: -0.01em;
+}
+
+.cap-list li:last-child {
+  border-bottom: 1px solid var(--line);
+}
+
+.cap-list span:last-child {
+  font-family: var(--font-secondary);
+  font-size: 12px;
+  color: var(--faint);
+  letter-spacing: 0.1em;
+}
+
+/* ---------- Team (Kit CardBase + Avatar; only the person-name size is glue) ---------- */
+
+.team-grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(16px, 2.4vw, 28px);
+}
+
+.team-grid > li {
+  min-width: 0;
+}
+
+.team-role {
+  margin: 0 0 14px;
+  font-family: var(--font-secondary);
+  font-size: 11px;
+  line-height: 1.7;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.team-bio {
+  margin: 0;
+  color: var(--muted);
+}
+
+/* ---------- Final CTA ---------- */
+
+.contact {
+  padding-block: clamp(48px, 8vw, 80px);
+}
+
+/* ---------- Motion pre-state ---------- */
+/* Hidden only when JS is active, so content stays readable without JS. */
+.js [data-reveal],
+.js [data-hero] [data-hero-item] {
+  opacity: 0;
+  will-change: transform, opacity;
+}
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: 900px) {
+  .hero-grid {
+    grid-template-columns: 1fr;
+  }
+  .hero-space {
+    min-height: clamp(260px, 52vw, 380px);
+  }
+}
+
+@media (max-width: 860px) {
+  .studio-grid {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+  .team-grid {
+    grid-template-columns: 1fr;
+  }
+  .work-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 520px) {
+  .band-head {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+  .cta-row .p-btn {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .js [data-reveal],
+  .js [data-hero] [data-hero-item] {
+    opacity: 1;
+  }
+  .hero-walk,
+  .hero-walk * {
+    animation: none !important;
+  }
+}

@@ -1,0 +1,35 @@
+---
+import { Image } from "astro:assets";
+import Avatar from "./kit/Avatar.vue";
+import CardBase from "./kit/CardBase.vue";
+import { team } from "../data/content";
+---
+
+<section class="band wrap" id="team" aria-labelledby="team-title">
+  <div class="band-head">
+    <h2 id="team-title" data-key="team.title">Duo</h2>
+  </div>
+
+  <ul class="team-grid">
+    {
+      team.map((member, i) => (
+        <li data-reveal>
+          <CardBase title={member.name}>
+            <Avatar style="width:72px;height:72px;margin-bottom:16px;">
+              <Image
+                src={member.photo}
+                alt={member.name}
+                width={144}
+                height={144}
+                loading="lazy"
+                decoding="async"
+              />
+            </Avatar>
+            <p class="team-role" data-key={`member.${i}.role`}>{member.role}</p>
+            <p class="team-bio" data-key={`member.${i}.bio`}>{member.bio}</p>
+          </CardBase>
+        </li>
+      ))
+    }
+  </ul>
+</section>

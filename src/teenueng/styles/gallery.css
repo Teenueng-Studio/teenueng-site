@@ -1,0 +1,79 @@
+/* /components gallery chrome — Kit tokens, page-local layout.
+   Demo cards reuse Kit .card where it fits; grid/caption are gallery-only. */
+
+.gal {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(40px, 6vw, 72px);
+  padding-block: clamp(40px, 6vw, 72px);
+}
+
+.gal-section {
+  display: flex;
+  flex-direction: column;
+}
+
+.gal-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.gal-grid.wide {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.gitem {
+  border: 1px solid var(--line);
+  background: var(--surface);
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+}
+
+.gitem.span-2 {
+  grid-column: span 2;
+}
+
+.gcap {
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--faint);
+}
+
+.demo-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.demo-row.center {
+  min-height: 40px;
+}
+
+.demo-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.gal-nav {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 24px;
+}
+
+@media (max-width: 860px) {
+  .gal-grid,
+  .gal-grid.wide {
+    grid-template-columns: 1fr;
+  }
+  .gitem.span-2 {
+    grid-column: span 1;
+  }
+}

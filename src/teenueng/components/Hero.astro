@@ -1,0 +1,138 @@
+---
+import Button from "./kit/Button.vue";
+
+interface Figure {
+  name: string;
+  behavior: "walk" | "jump";
+  x1: string;
+  x2: string;
+  dur: string;
+  size: string;
+  delay?: string;
+}
+
+const figures: Figure[] = [
+  { name: "Pooh", behavior: "walk", x1: "3%", x2: "48%", dur: "15s", size: "84px" },
+  {
+    name: "Kaowat",
+    behavior: "jump",
+    x1: "76%",
+    x2: "76%",
+    dur: "1s",
+    size: "84px",
+  },
+];
+---
+
+<section class="hero" data-hero aria-labelledby="hero-title">
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <h1 id="hero-title" data-hero-item data-key="hero.title">
+        Software for content<br />
+        creators and marketers.
+      </h1>
+      <p class="lede" data-hero-item data-key="hero.lede">
+        Teenueng is an independent software studio in Thailand. We build calm,
+        useful tools for people who create and market content: planning,
+        publishing, and everything around it. Quiet interfaces, honest
+        engineering, data that stays yours.
+      </p>
+      <div class="cta-row" data-hero-item>
+        <Button variant="primary" href="#contact" data-key="cta.contact">Start a conversation</Button>
+        <Button variant="secondary" href="#work" data-key="cta.work">See what we build</Button>
+      </div>
+    </div>
+
+    <div class="hero-space" data-hero-item>
+      <svg
+        class="hero-space-bg"
+        viewBox="0 0 900 520"
+        preserveAspectRatio="xMidYMax slice"
+        xmlns="http://www.w3.org/2000/svg"
+        aria-hidden="true"
+      >
+        <g
+          fill="none"
+          stroke="#e3e3e3"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <!-- big window -->
+          <rect x="250" y="40" width="400" height="310" rx="4" />
+          <line x1="383" y1="40" x2="383" y2="350" />
+          <line x1="516" y1="40" x2="516" y2="350" />
+          <line x1="250" y1="195" x2="650" y2="195" />
+          <g fill="#f1f1f1">
+            <rect x="270" y="278" width="28" height="70" />
+            <rect x="304" y="248" width="26" height="100" />
+            <rect x="336" y="288" width="24" height="60" />
+            <rect x="400" y="258" width="26" height="90" />
+            <rect x="436" y="228" width="24" height="120" />
+            <rect x="556" y="278" width="28" height="70" />
+            <rect x="590" y="248" width="24" height="100" />
+            <rect x="620" y="288" width="24" height="60" />
+          </g>
+          <circle cx="600" cy="92" r="22" fill="#eaeaea" />
+
+          <!-- clock -->
+          <circle cx="790" cy="130" r="26" />
+          <line x1="790" y1="130" x2="790" y2="112" />
+          <line x1="790" y1="130" x2="803" y2="137" />
+
+          <!-- pendant lamp -->
+          <line x1="690" y1="0" x2="690" y2="50" />
+          <path d="M670 50 L710 50 L702 70 L678 70 Z" />
+        </g>
+      </svg>
+
+      <div class="hero-floor" aria-hidden="true"></div>
+
+      <p class="hero-space-note" data-key="hero.note">The studio, at work.</p>
+      <div class="hero-walk" aria-hidden="true">
+        {
+          figures.map((f) => (
+            <div
+              class={`figure figure--${f.behavior}`}
+              style={`--x1:${f.x1};--x2:${f.x2};--dur:${f.dur};--size:clamp(44px, 6.5vw, ${f.size});--delay:${f.delay ?? "0s"}`}
+            >
+              <span class="fig-name">{f.name}</span>
+              <div class="figure-flip">
+                <svg class="figure-svg" viewBox="0 0 40 84" xmlns="http://www.w3.org/2000/svg">
+                  <circle class="fig-head" cx="20" cy="11" r="7" />
+                  <line class="fig-body" x1="20" y1="18" x2="20" y2="50" />
+
+                  <g class="fig-uparm fig-uparm-a">
+                    <line class="fig-limb" x1="20" y1="26" x2="13" y2="34" />
+                    <g class="fig-forearm fig-forearm-a">
+                      <line class="fig-limb" x1="13" y1="34" x2="9" y2="43" />
+                    </g>
+                  </g>
+                  <g class="fig-uparm fig-uparm-b">
+                    <line class="fig-limb" x1="20" y1="26" x2="27" y2="34" />
+                    <g class="fig-forearm fig-forearm-b">
+                      <line class="fig-limb" x1="27" y1="34" x2="31" y2="43" />
+                    </g>
+                  </g>
+
+                  <g class="fig-thigh fig-thigh-a">
+                    <line class="fig-limb" x1="20" y1="50" x2="15" y2="66" />
+                    <g class="fig-shin fig-shin-a">
+                      <line class="fig-limb" x1="15" y1="66" x2="11" y2="84" />
+                    </g>
+                  </g>
+                  <g class="fig-thigh fig-thigh-b">
+                    <line class="fig-limb" x1="20" y1="50" x2="25" y2="66" />
+                    <g class="fig-shin fig-shin-b">
+                      <line class="fig-limb" x1="25" y1="66" x2="29" y2="84" />
+                    </g>
+                  </g>
+                </svg>
+              </div>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </div>
+</section>

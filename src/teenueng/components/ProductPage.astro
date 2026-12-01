@@ -1,0 +1,64 @@
+---
+import { Image } from "astro:assets";
+import Badge from "./kit/Badge.vue";
+import Button from "./kit/Button.vue";
+import { products } from "../data/content";
+
+interface Props {
+  index: 0 | 1;
+  siblingHref: string;
+  siblingLabel: string;
+}
+
+const { index, siblingHref, siblingLabel } = Astro.props;
+const product = products[index];
+
+const imageProps =
+  product.image.format === "svg"
+    ? {}
+    : { widths: [600, 1000, 1400], sizes: "92vw" };
+---
+
+<section class="band-head" style="margin-top: clamp(40px, 6vw, 72px);">
+  <div>
+    <p class="eyebrow" data-key={`product.${index}.meta`}>{product.meta}</p>
+    <h1>{product.name}</h1>
+    <p class="lede" data-key={`product.${index}.desc`}>{product.description}</p>
+    <div class="cta-row">
+      <Button variant="primary" href="mailto:info@teenueng.com" data-key="cta.contact"
+        >Start a conversation</Button
+      >
+      <Button variant="secondary" href={siblingHref}>{siblingLabel}</Button>
+    </div>
+  </div>
+</section>
+
+<figure class="work-col-media" style="aspect-ratio: 21 / 9;">
+  <Image
+    src={product.image}
+    alt={product.alt}
+    loading="eager"
+    decoding="async"
+    draggable="false"
+    {...imageProps}
+  />
+</figure>
+
+<section class="band wrap" style="padding-inline: 0;" aria-label="Features">
+  <div class="band-head">
+    <h2 data-key="page.features">Features</h2>
+  </div>
+  <ul class="features" style="margin: 0;">
+    {
+      product.features.map((feature, j) => (
+        <li>
+          <Badge data-key={`product.${index}.feature.${j}`}>{feature}</Badge>
+        </li>
+      ))
+    }
+  </ul>
+</section>
+
+<p>
+  <a class="navlink" href="/" data-key="page.back">Back to home</a>
+</p>

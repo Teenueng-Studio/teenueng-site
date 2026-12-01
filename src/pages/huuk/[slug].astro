@@ -1,8 +1,8 @@
 ---
 import { decodeSlug, getEmDashEntry, getSeoMeta } from "emdash";
-import Base from "../layouts/Base.astro";
-import PageView from "../components/PageView.astro";
-import { heroSeoDefaults } from "../utils/page";
+import Base from "../../layouts/Base.astro";
+import PageView from "../../components/PageView.astro";
+import { heroSeoDefaults } from "../../utils/page";
 
 const slug = decodeSlug(Astro.params.slug);
 if (!slug) return Astro.rewrite("/404");

@@ -1,6 +1,6 @@
-# Huuk site
+# Teenueng site
 
-Landing page and docs for Huuk by teenueng, built with Astro + EmDash and deployed on Cloudflare Workers.
+The Teenueng domain site and Huuk section, built with Astro + the shared Teenueng CMS (EmDash).
 
 ## Local development
 
@@ -9,9 +9,10 @@ bun install
 bun dev
 ```
 
-- Landing: http://localhost:4321/huuk
+- Teenueng: http://localhost:4321/
+- Huuk: http://localhost:4321/huuk
 - Docs: http://localhost:4321/huuk/docs
-- Admin: http://localhost:4321/_emdash/admin
+- Teenueng CMS: http://localhost:4321/_emdash/admin
 
 The setup wizard applies `seed/seed.json`, which contains the landing pages, docs collection and sample content.
 
@@ -19,10 +20,10 @@ The setup wizard applies `seed/seed.json`, which contains the landing pages, doc
 
 | Page | Route |
 | --- | --- |
-| Landing | `/huuk` |
+| Teenueng home | `/` |
 | Pricing | `/huuk/pricing` |
 | Contact | `/huuk/contact` |
-| Docs | `/huuk/docs` |
+| Huuk docs | `/huuk/docs` |
 | Docs entry | `/huuk/docs/{slug}` |
 | 404 | fallback |
 
@@ -43,7 +44,7 @@ Run the first setup at `https://www.teenueng.com/_emdash/admin` on the productio
 
 ## GitHub login
 
-GitHub is enabled through `authProviders: [github()]` in `astro.config.mjs`.
+GitHub is enabled through `authProviders: [github()]` in `astro.config.mjs`. The admin is branded **Teenueng CMS**.
 
 1. Create a GitHub OAuth App at https://github.com/settings/developers with:
    - Homepage URL: `https://www.teenueng.com/huuk`
