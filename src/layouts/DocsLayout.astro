@@ -1,0 +1,149 @@
+---
+import { getEmDashCollection } from "emdash";
+import Base from "./Base.astro";
+import DocsNav from "../components/DocsNav.astro";
+
+interface Props {
+	title: string;
+	description?: string | null;
+	currentSlug?: string;
+	content?: { collection: string; id: string; slug?: string | null };
+}
+
+const { title, description, currentSlug, content } = Astro.props;
+const base = import.meta.env.BASE_URL.endsWith("/")
+	? import.meta.env.BASE_URL
+	: `${import.meta.env.BASE_URL}/`;
+const { entries } = await getEmDashCollection("docs");
+const sorted = [...entries].sort(
+	(a, b) =>
+		(a.data.order ?? 100) - (b.data.order ?? 100) ||
+		a.data.title.localeCompare(b.data.title),
+);
+const groups = new Map<string, { slug: string; title: string }[]>();
+for (const entry of sorted) {
+	const section = entry.data.section?.trim() || "Guides";
+	const items = groups.get(section) ?? [];
+	items.push({ slug: entry.id, title: entry.data.title });
+	groups.set(section, items);
+}
+const navGroups = [...groups.entries()].map(([label, items]) => ({ label, items }));
+---
+
+<Base title={title} pageTitle={title} description={description} content={content}>
+	<div class="container docs-shell">
+		<aside class="docs-sidebar">
+			<DocsNav groups={navGroups} current={currentSlug} base={base} />
+		</aside>
+		<details class="docs-mobile-nav">
+			<summary>Docs menu</summary>
+			<DocsNav groups={navGroups} current={currentSlug} base={base} />
+		</details>
+		<article class="docs-article">
+			<slot />
+		</article>
+	</div>
+</Base>
+
+<style>
+	.docs-shell {
+		display: grid;
+		grid-template-columns: 230px minmax(0, 760px);
+		gap: clamp(36px, 6vw, 80px);
+		align-items: start;
+		padding-block: 48px 96px;
+	}
+	.docs-sidebar {
+		position: sticky;
+		top: 108px;
+	}
+	.docs-mobile-nav {
+		display: none;
+	}
+	.docs-article {
+		min-width: 0;
+	}
+	.docs-article :global(.docs-header) {
+		display: flex;
+		flex-direction: column;
+		gap: 10px;
+		margin-block-end: 32px;
+	}
+	.docs-article :global(.docs-header .eyebrow) {
+		margin: 0;
+	}
+	.docs-article :global(.docs-header h1) {
+		font-size: clamp(38px, 5vw, 58px);
+		line-height: 1.02;
+		margin: 0;
+	}
+	.docs-article :global(.docs-lead) {
+		max-width: 60ch;
+		margin: 0;
+		font-size: 18px;
+		color: var(--color-text-secondary);
+	}
+	.docs-article :global(.docs-prose) {
+		color: var(--color-text-secondary);
+		font-size: 17px;
+		line-height: 1.7;
+	}
+	.docs-article :global(.docs-prose > * + *) {
+		margin-block-start: 1em;
+	}
+	.docs-article :global(.docs-prose h2) {
+		margin-block-start: 2em;
+		color: var(--color-text);
+		font-size: clamp(26px, 3vw, 34px);
+		line-height: 1.15;
+	}
+	.docs-article :global(.docs-prose h3) {
+		margin-block-start: 1.6em;
+		color: var(--color-text);
+		font-size: 22px;
+		line-height: 1.25;
+	}
+	.docs-article :global(.docs-prose p),
+	.docs-article :global(.docs-prose ul),
+	.docs-article :global(.docs-prose ol) {
+		max-width: 68ch;
+	}
+	.docs-article :global(.docs-prose ul),
+	.docs-article :global(.docs-prose ol) {
+		padding-inline-start: 1.4em;
+	}
+	.docs-article :global(.docs-prose li + li) {
+		margin-block-start: 0.4em;
+	}
+	.docs-article :global(.docs-prose a) {
+		color: var(--color-text);
+		text-underline-offset: 3px;
+	}
+	.docs-article :global(.docs-prose strong) {
+		color: var(--color-text);
+	}
+	@media (max-width: 900px) {
+		.docs-shell {
+			grid-template-columns: minmax(0, 1fr);
+			padding-block: 28px 64px;
+		}
+		.docs-sidebar {
+			display: none;
+		}
+		.docs-mobile-nav {
+			display: block;
+			border: 1px solid var(--color-border);
+			border-radius: 14px;
+			padding: 14px 16px;
+			background: var(--color-surface);
+		}
+		.docs-mobile-nav summary {
+			cursor: pointer;
+			font-weight: 600;
+			color: var(--color-text);
+		}
+		.docs-mobile-nav[open] summary {
+			margin-block-end: 18px;
+		}
+	}
+</style>

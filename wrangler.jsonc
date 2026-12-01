@@ -1,0 +1,33 @@
+{
+	"$schema": "node_modules/wrangler/config-schema.json",
+	"name": "huuk-site",
+	"main": "./src/worker.ts",
+	"compatibility_date": "2026-02-24",
+	"compatibility_flags": ["nodejs_compat"],
+	"workers_dev": true,
+	"routes": [
+		{ "pattern": "www.teenueng.com/huuk*", "zone_name": "teenueng.com" },
+		{ "pattern": "www.teenueng.com/_emdash*", "zone_name": "teenueng.com" }
+	],
+	"d1_databases": [
+		{
+			"binding": "DB",
+			"database_name": "huuk-site-db",
+		},
+	],
+	"r2_buckets": [
+		{
+			"binding": "MEDIA",
+			"bucket_name": "huuk-media",
+		},
+	],
+	"durable_objects": {
+		"bindings": [{ "name": "EMDASH_ROOMS", "class_name": "EmDashRoom" }],
+	},
+	"exports": {
+		"EmDashRoom": { "type": "durable-object", "storage": "sqlite" },
+	},
+	"triggers": {
+		"crons": ["* * * * *"],
+	},
+}

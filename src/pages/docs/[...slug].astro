@@ -1,0 +1,29 @@
+---
+import { decodeSlug, getEmDashEntry } from "emdash";
+import { PortableText } from "emdash/ui";
+import DocsLayout from "../../layouts/DocsLayout.astro";
+
+const slug = decodeSlug(Astro.params.slug);
+if (!slug) return Astro.rewrite("/404");
+
+const { entry } = await getEmDashEntry("docs", slug);
+if (!entry) return Astro.rewrite("/404");
+
+const { title, description, section, body } = entry.data;
+---
+
+<DocsLayout
+	title={title}
+	description={description}
+	currentSlug={entry.id}
+	content={{ collection: "docs", id: entry.data.id, slug: entry.id }}
+>
+	<header class="docs-header">
+		{section && <p class="eyebrow">{section}</p>}
+		<h1 class="display">{title}</h1>
+		{description && <p class="docs-lead">{description}</p>}
+	</header>
+	<div class="docs-prose">
+		<PortableText value={body ?? []} />
+	</div>
+</DocsLayout>

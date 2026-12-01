@@ -1,0 +1,101 @@
+---
+import { getEmDashCollection } from "emdash";
+import DocsLayout from "../../layouts/DocsLayout.astro";
+
+const base = import.meta.env.BASE_URL.endsWith("/")
+	? import.meta.env.BASE_URL
+	: `${import.meta.env.BASE_URL}/`;
+const { entries } = await getEmDashCollection("docs");
+const sorted = [...entries].sort(
+	(a, b) =>
+		(a.data.order ?? 100) - (b.data.order ?? 100) ||
+		a.data.title.localeCompare(b.data.title),
+);
+const groups = new Map<string, typeof sorted>();
+for (const entry of sorted) {
+	const section = entry.data.section?.trim() || "Guides";
+	const items = groups.get(section) ?? [];
+	items.push(entry);
+	groups.set(section, items);
+}
+---
+
+<DocsLayout title="Documentation" description="Guides for planning, publishing, reviewing and measuring content with Huuk.">
+	<header class="docs-header">
+		<p class="eyebrow">Documentation</p>
+		<h1 class="display">How Huuk works</h1>
+		<p class="docs-lead">
+			Short, practical guides for setting up a workspace, planning a month, running client reviews and
+			measuring the result.
+		</p>
+	</header>
+
+	<div class="docs-home">
+		{
+			[...groups.entries()].map(([section, items]) => (
+				<section class="docs-home__section">
+					<h2>{section}</h2>
+					<div class="docs-home__grid">
+						{items.map((entry) => (
+							<a class="docs-card" href={`${base}docs/${entry.id}`}>
+								<span class="docs-card__title">{entry.data.title}</span>
+								{entry.data.description && (
+									<span class="docs-card__description">{entry.data.description}</span>
+								)}
+							</a>
+						))}
+					</div>
+				</section>
+			))
+		}
+	</div>
+</DocsLayout>
+
+<style>
+	.docs-home {
+		display: flex;
+		flex-direction: column;
+		gap: 36px;
+	}
+	.docs-home__section h2 {
+		margin: 0 0 14px;
+		font-family: var(--font-display);
+		font-size: 28px;
+		font-weight: 400;
+		color: var(--color-text);
+	}
+	.docs-home__grid {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: 12px;
+	}
+	.docs-card {
+		display: flex;
+		flex-direction: column;
+		gap: 6px;
+		padding: 18px;
+		border: 1px solid var(--color-border);
+		border-radius: 16px;
+		background: var(--color-surface);
+		text-decoration: none;
+		transition: border-color 0.15s, transform 0.15s;
+	}
+	.docs-card:hover {
+		border-color: var(--color-border-strong);
+		transform: translateY(-2px);
+	}
+	.docs-card__title {
+		font-weight: 600;
+		color: var(--color-text);
+	}
+	.docs-card__description {
+		font-size: 14px;
+		line-height: 1.5;
+		color: var(--color-text-secondary);
+	}
+	@media (max-width: 700px) {
+		.docs-home__grid {
+			grid-template-columns: minmax(0, 1fr);
+		}
+	}
+</style>

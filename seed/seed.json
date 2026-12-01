@@ -1,0 +1,2196 @@
+{
+	"$schema": "https://emdashcms.com/seed.schema.json",
+	"version": "1",
+	"meta": {
+		"name": "Huuk by teenueng",
+		"description": "Plan, review, publish and measure client content in one calm workspace.",
+		"author": "Teenueng"
+	},
+	"settings": {
+		"title": "Huuk",
+		"tagline": "Plan, review, publish and measure content in one calm workspace.",
+		"seo": {
+			"titleSeparator": "—"
+		}
+	},
+	"blockTypes": [
+		{
+			"slug": "marketing_hero",
+			"label": "Hero",
+			"description": "A prominent page introduction with optional calls to action and media",
+			"icon": "sparkle",
+			"category": "Marketing",
+			"currentVersion": 1,
+			"versions": [
+				{
+					"version": 1,
+					"fields": [
+						{
+							"slug": "headline",
+							"label": "Headline",
+							"type": "string",
+							"required": true
+						},
+						{
+							"slug": "subheadline",
+							"label": "Subheadline",
+							"type": "text"
+						},
+						{
+							"slug": "primary_cta_label",
+							"label": "Primary button text",
+							"type": "string"
+						},
+						{
+							"slug": "primary_cta_url",
+							"label": "Primary button link (starts with /, https://, mailto:, tel: or #)",
+							"type": "string",
+							"validation": {
+								"pattern": "^(?:$|(?:https?://|mailto:|tel:|/(?!/)|#).+)$"
+							}
+						},
+						{
+							"slug": "secondary_cta_label",
+							"label": "Secondary button text",
+							"type": "string"
+						},
+						{
+							"slug": "secondary_cta_url",
+							"label": "Secondary button link (starts with /, https://, mailto:, tel: or #)",
+							"type": "string",
+							"validation": {
+								"pattern": "^(?:$|(?:https?://|mailto:|tel:|/(?!/)|#).+)$"
+							}
+						},
+						{
+							"slug": "image",
+							"label": "Image",
+							"type": "image"
+						},
+						{
+							"slug": "image_caption",
+							"label": "Image caption (shown on the photo)",
+							"type": "string"
+						},
+						{
+							"slug": "eyebrow",
+							"label": "Announcement (shown above the headline)",
+							"type": "string"
+						},
+						{
+							"slug": "eyebrow_url",
+							"label": "Announcement link (starts with /, https://, mailto:, tel: or #)",
+							"type": "string",
+							"validation": {
+								"pattern": "^(?:$|/(?!/|\\\\).*|(?:https?://|mailto:|tel:|#).+)$"
+							}
+						},
+						{
+							"slug": "centered",
+							"label": "Center the layout",
+							"type": "boolean",
+							"defaultValue": false
+						},
+						{
+							"slug": "anchor_id",
+							"label": "Section ID (lowercase, for links like /#pricing)",
+							"type": "string",
+							"validation": {
+								"pattern": "^(?:$|[a-z][a-z0-9_-]*)$"
+							}
+						}
+					]
+				}
+			]
+		},
+		{
+			"slug": "marketing_features",
+			"label": "Features",
+			"description": "A grid of product or service features",
+			"icon": "squares-four",
+			"category": "Marketing",
+			"currentVersion": 1,
+			"versions": [
+				{
+					"version": 1,
+					"fields": [
+						{
+							"slug": "headline",
+							"label": "Headline",
+							"type": "string",
+							"required": true
+						},
+						{
+							"slug": "subheadline",
+							"label": "Second sentence (shown muted after the headline)",
+							"type": "text"
+						},
+						{
+							"slug": "eyebrow",
+							"label": "Label above headline",
+							"type": "string"
+						},
+						{
+							"slug": "features",
+							"label": "Features",
+							"type": "repeater",
+							"required": true,
+							"validation": {
+								"minItems": 1,
+								"maxItems": 12,
+								"subFields": [
+									{
+										"slug": "icon",
+										"label": "Icon",
+										"type": "select",
+										"required": true,
+										"options": [
+											"zap",
+											"shield",
+											"users",
+											"chart",
+											"code",
+											"globe",
+											"heart",
+											"star",
+											"check",
+											"lock",
+											"clock",
+											"cloud",
+											"building",
+											"leaf",
+											"gauge",
+											"thermometer",
+											"plug",
+											"bell",
+											"file",
+											"sun",
+											"trend"
+										]
+									},
+									{
+										"slug": "title",
+										"label": "Title",
+										"type": "string",
+										"required": true
+									},
+									{
+										"slug": "description",
+										"label": "Description (leave a blank line between paragraphs)",
+										"type": "text",
+										"required": true
+									}
+								]
+							}
+						},
+						{
+							"slug": "anchor_id",
+							"label": "Section ID (lowercase, for links like /#pricing)",
+							"type": "string",
+							"validation": {
+								"pattern": "^(?:$|[a-z][a-z0-9_-]*)$"
+							}
+						}
+					]
+				}
+			]
+		},
+		{
+			"slug": "marketing_testimonials",
+			"label": "Testimonials",
+			"description": "Customer quotes and attribution. The first quote is shown large",
+			"icon": "quotes",
+			"category": "Marketing",
+			"currentVersion": 1,
+			"versions": [
+				{
+					"version": 1,
+					"fields": [
+						{
+							"slug": "headline",
+							"label": "Section label (small text above the quotes)",
+							"type": "string"
+						},
+						{
+							"slug": "testimonials",
+							"label": "Testimonials",
+							"type": "repeater",
+							"required": true,
+							"validation": {
+								"minItems": 1,
+								"maxItems": 12,
+								"subFields": [
+									{
+										"slug": "quote",
+										"label": "Quote (leave a blank line between paragraphs)",
+										"type": "text",
+										"required": true
+									},
+									{
+										"slug": "author",
+										"label": "Author name",
+										"type": "string",
+										"required": true
+									},
+									{
+										"slug": "role",
+										"label": "Role or title",
+										"type": "string"
+									},
+									{
+										"slug": "company",
+										"label": "Company",
+										"type": "string"
+									},
+									{
+										"slug": "avatar",
+										"label": "Avatar (initials show when empty)",
+										"type": "image"
+									}
+								]
+							}
+						},
+						{
+							"slug": "anchor_id",
+							"label": "Section ID (lowercase, for links like /#pricing)",
+							"type": "string",
+							"validation": {
+								"pattern": "^(?:$|[a-z][a-z0-9_-]*)$"
+							}
+						}
+					]
+				}
+			]
+		},
+		{
+			"slug": "marketing_pricing",
+			"label": "Pricing",
+			"description": "A comparison of up to three pricing plans",
+			"icon": "tag",
+			"category": "Marketing",
+			"currentVersion": 1,
+			"versions": [
+				{
+					"version": 1,
+					"fields": [
+						{
+							"slug": "headline",
+							"label": "Headline",
+							"type": "string"
+						},
+						{
+							"slug": "plans",
+							"label": "Plans",
+							"type": "repeater",
+							"required": true,
+							"validation": {
+								"minItems": 1,
+								"maxItems": 3,
+								"subFields": [
+									{
+										"slug": "name",
+										"label": "Plan name",
+										"type": "string",
+										"required": true
+									},
+									{
+										"slug": "price",
+										"label": "Price",
+										"type": "string",
+										"required": true
+									},
+									{
+										"slug": "period",
+										"label": "Period",
+										"type": "string"
+									},
+									{
+										"slug": "description",
+										"label": "Description (leave a blank line between paragraphs)",
+										"type": "text"
+									},
+									{
+										"slug": "features",
+										"label": "Features (one per line)",
+										"type": "text"
+									},
+									{
+										"slug": "cta_label",
+										"label": "Button text",
+										"type": "string",
+										"required": true
+									},
+									{
+										"slug": "cta_url",
+										"label": "Button link (starts with /, https://, mailto:, tel: or #)",
+										"type": "string",
+										"required": true
+									},
+									{
+										"slug": "highlighted",
+										"label": "Highlight this plan",
+										"type": "boolean"
+									},
+									{
+										"slug": "badge",
+										"label": "Badge text, for example Most popular",
+										"type": "string"
+									}
+								]
+							}
+						},
+						{
+							"slug": "anchor_id",
+							"label": "Section ID (lowercase, for links like /#pricing)",
+							"type": "string",
+							"validation": {
+								"pattern": "^(?:$|[a-z][a-z0-9_-]*)$"
+							}
+						}
+					]
+				}
+			]
+		},
+		{
+			"slug": "marketing_faq",
+			"label": "FAQ",
+			"description": "A list of frequently asked questions",
+			"icon": "question",
+			"category": "Marketing",
+			"currentVersion": 1,
+			"versions": [
+				{
+					"version": 1,
+					"fields": [
+						{
+							"slug": "headline",
+							"label": "Headline",
+							"type": "string"
+						},
+						{
+							"slug": "subheadline",
+							"label": "Subheadline",
+							"type": "text"
+						},
+						{
+							"slug": "items",
+							"label": "Questions",
+							"type": "repeater",
+							"required": true,
+							"validation": {
+								"minItems": 1,
+								"maxItems": 12,
+								"subFields": [
+									{
+										"slug": "question",
+										"label": "Question",
+										"type": "string",
+										"required": true
+									},
+									{
+										"slug": "answer",
+										"label": "Answer (leave a blank line between paragraphs)",
+										"type": "text",
+										"required": true
+									}
+								]
+							}
+						},
+						{
+							"slug": "anchor_id",
+							"label": "Section ID (lowercase, for links like /#pricing)",
+							"type": "string",
+							"validation": {
+								"pattern": "^(?:$|[a-z][a-z0-9_-]*)$"
+							}
+						}
+					]
+				}
+			]
+		},
+		{
+			"slug": "marketing_logos",
+			"label": "Logo wall",
+			"description": "A scrolling row of customer or partner logos. Names without a logo show as text",
+			"icon": "buildings",
+			"category": "Marketing",
+			"currentVersion": 1,
+			"versions": [
+				{
+					"version": 1,
+					"fields": [
+						{
+							"slug": "headline",
+							"label": "Section label (small text above the logos)",
+							"type": "string"
+						},
+						{
+							"slug": "logos",
+							"label": "Logos",
+							"type": "repeater",
+							"required": true,
+							"validation": {
+								"minItems": 1,
+								"maxItems": 24,
+								"subFields": [
+									{
+										"slug": "name",
+										"label": "Company name",
+										"type": "string",
+										"required": true
+									},
+									{
+										"slug": "logo",
+										"label": "Logo",
+										"type": "image"
+									}
+								]
+							}
+						},
+						{
+							"slug": "anchor_id",
+							"label": "Section ID (lowercase, for links like /#pricing)",
+							"type": "string",
+							"validation": {
+								"pattern": "^(?:$|[a-z][a-z0-9_-]*)$"
+							}
+						}
+					]
+				}
+			]
+		},
+		{
+			"slug": "marketing_split",
+			"label": "Text and image",
+			"description": "A headline, copy and checklist beside a photo",
+			"icon": "square-half",
+			"category": "Marketing",
+			"currentVersion": 1,
+			"versions": [
+				{
+					"version": 1,
+					"fields": [
+						{
+							"slug": "headline",
+							"label": "Headline",
+							"type": "string",
+							"required": true
+						},
+						{
+							"slug": "eyebrow",
+							"label": "Label above headline",
+							"type": "string"
+						},
+						{
+							"slug": "body",
+							"label": "Body (leave a blank line between paragraphs)",
+							"type": "text"
+						},
+						{
+							"slug": "points",
+							"label": "Checklist (one item per line)",
+							"type": "text"
+						},
+						{
+							"slug": "cta_label",
+							"label": "Link text",
+							"type": "string"
+						},
+						{
+							"slug": "cta_url",
+							"label": "Link (starts with /, https://, mailto:, tel: or #)",
+							"type": "string",
+							"validation": {
+								"pattern": "^(?:$|/(?!/|\\\\).*|(?:https?://|mailto:|tel:|#).+)$"
+							}
+						},
+						{
+							"slug": "image",
+							"label": "Image",
+							"type": "image"
+						},
+						{
+							"slug": "image_caption",
+							"label": "Image caption (shown on the photo)",
+							"type": "string"
+						},
+						{
+							"slug": "image_first",
+							"label": "Show the image first",
+							"type": "boolean",
+							"defaultValue": false
+						},
+						{
+							"slug": "anchor_id",
+							"label": "Section ID (lowercase, for links like /#pricing)",
+							"type": "string",
+							"validation": {
+								"pattern": "^(?:$|[a-z][a-z0-9_-]*)$"
+							}
+						}
+					]
+				}
+			]
+		},
+		{
+			"slug": "marketing_stats",
+			"label": "Stats",
+			"description": "Headline numbers on a dark panel",
+			"icon": "chart-bar",
+			"category": "Marketing",
+			"currentVersion": 1,
+			"versions": [
+				{
+					"version": 1,
+					"fields": [
+						{
+							"slug": "headline",
+							"label": "Headline",
+							"type": "string"
+						},
+						{
+							"slug": "subheadline",
+							"label": "Second sentence (shown muted after the headline)",
+							"type": "text"
+						},
+						{
+							"slug": "stats",
+							"label": "Stats",
+							"type": "repeater",
+							"required": true,
+							"validation": {
+								"minItems": 1,
+								"maxItems": 6,
+								"subFields": [
+									{
+										"slug": "value",
+										"label": "Value",
+										"type": "string",
+										"required": true
+									},
+									{
+										"slug": "label",
+										"label": "Label",
+										"type": "string",
+										"required": true
+									}
+								]
+							}
+						},
+						{
+							"slug": "anchor_id",
+							"label": "Section ID (lowercase, for links like /#pricing)",
+							"type": "string",
+							"validation": {
+								"pattern": "^(?:$|[a-z][a-z0-9_-]*)$"
+							}
+						}
+					]
+				}
+			]
+		},
+		{
+			"slug": "marketing_cta",
+			"label": "Call to action",
+			"description": "A closing call to action over a photo or dark panel",
+			"icon": "cursor-click",
+			"category": "Marketing",
+			"currentVersion": 1,
+			"versions": [
+				{
+					"version": 1,
+					"fields": [
+						{
+							"slug": "headline",
+							"label": "Headline",
+							"type": "string",
+							"required": true
+						},
+						{
+							"slug": "body",
+							"label": "Body (leave a blank line between paragraphs)",
+							"type": "text"
+						},
+						{
+							"slug": "primary_cta_label",
+							"label": "Primary button text",
+							"type": "string"
+						},
+						{
+							"slug": "primary_cta_url",
+							"label": "Primary button link (starts with /, https://, mailto:, tel: or #)",
+							"type": "string",
+							"validation": {
+								"pattern": "^(?:$|/(?!/|\\\\).*|(?:https?://|mailto:|tel:|#).+)$"
+							}
+						},
+						{
+							"slug": "secondary_cta_label",
+							"label": "Secondary button text",
+							"type": "string"
+						},
+						{
+							"slug": "secondary_cta_url",
+							"label": "Secondary button link (starts with /, https://, mailto:, tel: or #)",
+							"type": "string",
+							"validation": {
+								"pattern": "^(?:$|/(?!/|\\\\).*|(?:https?://|mailto:|tel:|#).+)$"
+							}
+						},
+						{
+							"slug": "image",
+							"label": "Background image",
+							"type": "image"
+						},
+						{
+							"slug": "anchor_id",
+							"label": "Section ID (lowercase, for links like /#pricing)",
+							"type": "string",
+							"validation": {
+								"pattern": "^(?:$|[a-z][a-z0-9_-]*)$"
+							}
+						}
+					]
+				}
+			]
+		},
+		{
+			"slug": "marketing_contact",
+			"label": "Contact options",
+			"description": "Cards that point readers to the right email address, phone number or page",
+			"icon": "address-book",
+			"category": "Marketing",
+			"currentVersion": 1,
+			"versions": [
+				{
+					"version": 1,
+					"fields": [
+						{
+							"slug": "headline",
+							"label": "Headline",
+							"type": "string"
+						},
+						{
+							"slug": "eyebrow",
+							"label": "Label above headline",
+							"type": "string"
+						},
+						{
+							"slug": "subheadline",
+							"label": "Subheadline",
+							"type": "text"
+						},
+						{
+							"slug": "options",
+							"label": "Contact options",
+							"type": "repeater",
+							"required": true,
+							"validation": {
+								"minItems": 1,
+								"maxItems": 6,
+								"subFields": [
+									{
+										"slug": "icon",
+										"label": "Icon",
+										"type": "select",
+										"required": true,
+										"options": [
+											"email",
+											"support",
+											"sales",
+											"phone",
+											"chat",
+											"location"
+										]
+									},
+									{
+										"slug": "title",
+										"label": "Title",
+										"type": "string",
+										"required": true
+									},
+									{
+										"slug": "description",
+										"label": "Description (leave a blank line between paragraphs)",
+										"type": "text"
+									},
+									{
+										"slug": "link_label",
+										"label": "Link text",
+										"type": "string",
+										"required": true
+									},
+									{
+										"slug": "link_url",
+										"label": "Link (starts with /, https://, mailto:, tel: or #)",
+										"type": "url",
+										"required": true
+									}
+								]
+							}
+						},
+						{
+							"slug": "anchor_id",
+							"label": "Section ID (lowercase, for links like /#pricing)",
+							"type": "string",
+							"validation": {
+								"pattern": "^(?:$|[a-z][a-z0-9_-]*)$"
+							}
+						}
+					]
+				}
+			]
+		},
+		{
+			"slug": "marketing_text",
+			"label": "Text",
+			"description": "Long-form text with headings, lists and links, for pages like About or Privacy",
+			"icon": "article",
+			"category": "Marketing",
+			"currentVersion": 1,
+			"versions": [
+				{
+					"version": 1,
+					"fields": [
+						{
+							"slug": "headline",
+							"label": "Headline",
+							"type": "string"
+						},
+						{
+							"slug": "body",
+							"label": "Body",
+							"type": "portableText",
+							"required": true
+						},
+						{
+							"slug": "anchor_id",
+							"label": "Section ID (lowercase, for links like /#pricing)",
+							"type": "string",
+							"validation": {
+								"pattern": "^(?:$|[a-z][a-z0-9_-]*)$"
+							}
+						}
+					]
+				}
+			]
+		}
+	],
+	"collections": [
+		{
+			"slug": "pages",
+			"label": "Pages",
+			"labelSingular": "Page",
+			"urlPattern": "/{slug}",
+			"supports": [
+				"drafts",
+				"revisions",
+				"preview",
+				"seo"
+			],
+			"fields": [
+				{
+					"slug": "title",
+					"label": "Title",
+					"type": "string",
+					"required": true
+				},
+				{
+					"slug": "content",
+					"label": "Content",
+					"type": "blocks",
+					"validation": {
+						"allowedTypes": [
+							"marketing_hero",
+							"marketing_features",
+							"marketing_testimonials",
+							"marketing_pricing",
+							"marketing_faq",
+							"marketing_logos",
+							"marketing_split",
+							"marketing_stats",
+							"marketing_cta",
+							"marketing_contact",
+							"marketing_text"
+						],
+						"maxItems": 20
+					}
+				}
+			],
+			"description": "Marketing pages for the Huuk site."
+		},
+		{
+			"slug": "docs",
+			"label": "Docs",
+			"labelSingular": "Doc",
+			"description": "Guides for planning, publishing, reviewing and measuring content with Huuk.",
+			"icon": "book-open",
+			"supports": [
+				"drafts",
+				"revisions",
+				"preview",
+				"search",
+				"seo"
+			],
+			"urlPattern": "/docs/{slug}",
+			"routable": true,
+			"titleField": "title",
+			"admin": {
+				"listColumns": [
+					"section",
+					"order"
+				]
+			},
+			"fields": [
+				{
+					"slug": "title",
+					"label": "Title",
+					"type": "string",
+					"required": true,
+					"searchable": true
+				},
+				{
+					"slug": "description",
+					"label": "Description",
+					"type": "text"
+				},
+				{
+					"slug": "section",
+					"label": "Section",
+					"type": "string",
+					"defaultValue": "Guides"
+				},
+				{
+					"slug": "order",
+					"label": "Order",
+					"type": "integer",
+					"indexed": true,
+					"defaultValue": 100
+				},
+				{
+					"slug": "body",
+					"label": "Body",
+					"type": "portableText",
+					"searchable": true
+				}
+			]
+		}
+	],
+	"menus": [
+		{
+			"name": "primary",
+			"label": "Primary Navigation",
+			"items": [
+				{
+					"type": "custom",
+					"label": "Features",
+					"url": "/huuk/#features"
+				},
+				{
+					"type": "custom",
+					"label": "Plan",
+					"url": "/huuk/#plan"
+				},
+				{
+					"type": "custom",
+					"label": "Review",
+					"url": "/huuk/#review"
+				},
+				{
+					"type": "custom",
+					"label": "Pricing",
+					"url": "/huuk/pricing"
+				},
+				{
+					"type": "custom",
+					"label": "Docs",
+					"url": "/huuk/docs"
+				},
+				{
+					"type": "custom",
+					"label": "Open Huuk",
+					"url": "https://huuk.teenueng.com/",
+					"cssClasses": "button"
+				}
+			]
+		},
+		{
+			"name": "footer_product",
+			"label": "Product",
+			"items": [
+				{
+					"type": "custom",
+					"label": "Features",
+					"url": "/huuk/#features"
+				},
+				{
+					"type": "custom",
+					"label": "Pricing",
+					"url": "/huuk/pricing"
+				},
+				{
+					"type": "custom",
+					"label": "Docs",
+					"url": "/huuk/docs"
+				},
+				{
+					"type": "custom",
+					"label": "Open Huuk",
+					"url": "https://huuk.teenueng.com/"
+				}
+			]
+		},
+		{
+			"name": "footer_company",
+			"label": "Company",
+			"items": [
+				{
+					"type": "custom",
+					"label": "Contact",
+					"url": "/huuk/contact"
+				},
+				{
+					"type": "custom",
+					"label": "FAQ",
+					"url": "/huuk/#faq"
+				},
+				{
+					"type": "custom",
+					"label": "Email us",
+					"url": "mailto:info@teenueng.com"
+				}
+			]
+		},
+		{
+			"name": "footer_support",
+			"label": "Support",
+			"items": [
+				{
+					"type": "custom",
+					"label": "Getting started",
+					"url": "/huuk/docs/getting-started"
+				},
+				{
+					"type": "custom",
+					"label": "Review links",
+					"url": "/huuk/docs/review-links"
+				},
+				{
+					"type": "custom",
+					"label": "Contact support",
+					"url": "mailto:support@teenueng.com"
+				}
+			]
+		}
+	],
+	"content": {
+		"pages": [
+			{
+				"id": "page-home",
+				"slug": "home",
+				"status": "published",
+				"data": {
+					"title": "Huuk",
+					"content": [
+						{
+							"_type": "marketing_hero",
+							"_key": "hero-home",
+							"eyebrow": "New: client review links",
+							"eyebrow_url": "/huuk/docs/review-links",
+							"headline": "Plan the month. Publish with confidence.",
+							"subheadline": "Huuk brings your content calendar, studio, client reviews and performance into one calm workspace.",
+							"primary_cta_label": "Open Huuk",
+							"primary_cta_url": "https://huuk.teenueng.com/",
+							"secondary_cta_label": "See plans",
+							"secondary_cta_url": "/huuk/pricing",
+							"centered": true,
+							"anchor_id": "top",
+							"_version": 1
+						},
+						{
+							"_type": "marketing_features",
+							"_key": "features-home",
+							"anchor_id": "features",
+							"eyebrow": "Product",
+							"headline": "Everything a content team needs.",
+							"subheadline": "One workspace from the first idea to the published result.",
+							"features": [
+								{
+									"icon": "chart",
+									"title": "Monthly planner",
+									"description": "Plan twelve months of topics, formats and platforms in one shared grid."
+								},
+								{
+									"icon": "file",
+									"title": "Content studio",
+									"description": "Write, schedule and publish without losing revisions, context or feedback."
+								},
+								{
+									"icon": "users",
+									"title": "Client review links",
+									"description": "Share a private link for comments and approval. Clients do not need an account."
+								},
+								{
+									"icon": "star",
+									"title": "Brand kit",
+									"description": "Keep logos, colours and fonts consistent across every client workspace."
+								},
+								{
+									"icon": "gauge",
+									"title": "Performance",
+									"description": "Bring metrics, campaigns and finance together to see what content actually earns."
+								},
+								{
+									"icon": "shield",
+									"title": "Roles & permissions",
+									"description": "Give owners, editors and clients exactly the access they need."
+								}
+							],
+							"_version": 1
+						},
+						{
+							"_type": "marketing_split",
+							"_key": "split-plan",
+							"anchor_id": "plan",
+							"eyebrow": "Plan",
+							"headline": "A month you can actually follow.",
+							"body": "Start with your pillars, formats and goals. Huuk turns them into a shared calendar the whole team can work from, without another spreadsheet.",
+							"points": "See every platform and status at a glance\nKeep ideas in a backlog until you need them\nMove a topic to the calendar in one step",
+							"cta_label": "Explore the planner",
+							"cta_url": "https://huuk.teenueng.com/",
+							"_version": 1
+						},
+						{
+							"_type": "marketing_split",
+							"_key": "split-review",
+							"anchor_id": "review",
+							"eyebrow": "Review",
+							"headline": "Client feedback without the email chains.",
+							"body": "Send a private review link. Clients comment, approve or request changes, and every decision stays attached to the content it belongs to.",
+							"points": "Magic links with no client login\nComment threads and clear decisions\nExpiry and revoke controls for every link",
+							"cta_label": "How review works",
+							"cta_url": "/huuk/docs/review-links",
+							"_version": 1
+						},
+						{
+							"_type": "marketing_split",
+							"_key": "split-measure",
+							"anchor_id": "measure",
+							"eyebrow": "Measure",
+							"headline": "Close the loop from idea to result.",
+							"body": "Plans, published content, ad spend and finance live together, so you can see what earned attention and what to do next month.",
+							"points": "Performance by workspace\nCampaign and finance tracking\nExport-ready reports for clients",
+							"cta_label": "Explore the dashboard",
+							"cta_url": "https://huuk.teenueng.com/",
+							"_version": 1
+						},
+						{
+							"_type": "marketing_faq",
+							"_key": "faq-home",
+							"anchor_id": "faq",
+							"headline": "Questions, answered.",
+							"subheadline": "Everything you need to know before you start.",
+							"items": [
+								{
+									"question": "Who is Huuk for?",
+									"answer": "Small content teams and agencies that plan, review and publish client content every month."
+								},
+								{
+									"question": "Do clients need an account?",
+									"answer": "No. Review links are private magic links. Clients can comment and approve without signing in."
+								},
+								{
+									"question": "Can I connect social platforms?",
+									"answer": "Facebook Page publishing is live. Instagram, TikTok and YouTube are on the roadmap."
+								},
+								{
+									"question": "Where is my data stored?",
+									"answer": "Your content and accounts live in the workspace you control. Uploaded media can use Cloudflare R2."
+								},
+								{
+									"question": "Can I try it first?",
+									"answer": "Yes. Start on the Free plan, or ask us for a guided pilot with your first workspace."
+								}
+							],
+							"_version": 1
+						},
+						{
+							"_type": "marketing_cta",
+							"_key": "cta-home",
+							"headline": "Ready to plan a calmer month?",
+							"body": "Open Huuk, create a workspace and start with your first content calendar.",
+							"primary_cta_label": "Open Huuk",
+							"primary_cta_url": "https://huuk.teenueng.com/",
+							"secondary_cta_label": "Talk to us",
+							"secondary_cta_url": "mailto:support@teenueng.com",
+							"_version": 1
+						}
+					]
+				}
+			},
+			{
+				"id": "page-pricing",
+				"slug": "pricing",
+				"status": "published",
+				"data": {
+					"title": "Pricing",
+					"content": [
+						{
+							"_type": "marketing_hero",
+							"_key": "hero-pricing",
+							"headline": "Plans for every content team.",
+							"subheadline": "Start free. Upgrade when you need more workspaces, clients and review controls.",
+							"centered": true,
+							"_version": 1
+						},
+						{
+							"_type": "marketing_pricing",
+							"_key": "pricing-plans",
+							"headline": "Simple plans, no surprises.",
+							"anchor_id": "plans",
+							"plans": [
+								{
+									"name": "Free",
+									"price": "฿0",
+									"period": "forever",
+									"description": "For trying Huuk on one brand.",
+									"features": "1 workspace\n1 user\nMonthly planner\nContent studio\nClient review links",
+									"cta_label": "Start free",
+									"cta_url": "https://huuk.teenueng.com/"
+								},
+								{
+									"name": "Growth",
+									"price": "฿1,290",
+									"period": "/ month",
+									"description": "For small marketing teams.",
+									"features": "5 workspaces\n5 members\nEverything in Free\nPerformance and finance\nBrand kit",
+									"cta_label": "Open Huuk",
+									"cta_url": "https://huuk.teenueng.com/#/plans",
+									"highlighted": true,
+									"badge": "Most popular"
+								},
+								{
+									"name": "Agency",
+									"price": "฿3,900",
+									"period": "/ month",
+									"description": "For agencies managing client content.",
+									"features": "20 workspaces\n20 members\nEverything in Growth\nRoles and permissions\nFacebook publishing",
+									"cta_label": "Talk to us",
+									"cta_url": "mailto:support@teenueng.com"
+								}
+							],
+							"_version": 1
+						},
+						{
+							"_type": "marketing_faq",
+							"_key": "faq-pricing",
+							"headline": "Pricing questions.",
+							"subheadline": "Need a plan for a larger team? Talk to us.",
+							"items": [
+								{
+									"question": "Is there a free plan?",
+									"answer": "Yes. The Free plan includes one workspace, one user, the planner, the studio and client review links."
+								},
+								{
+									"question": "What happens when I need more?",
+									"answer": "You can move to Growth or Agency at any time. Paid plans are activated by our team while billing is being finalised."
+								},
+								{
+									"question": "Do you offer an Enterprise plan?",
+									"answer": "Yes. Enterprise adds 50 workspaces, 50 members, priority support and onboarding. Contact us for a quote."
+								},
+								{
+									"question": "Do clients pay to review?",
+									"answer": "No. Review links are included in the workspace plan. Clients open the link without an account."
+								}
+							],
+							"_version": 1
+						},
+						{
+							"_type": "marketing_cta",
+							"_key": "cta-pricing",
+							"headline": "Not sure which plan fits?",
+							"body": "Tell us how your team works and we will recommend a starting point.",
+							"primary_cta_label": "Talk to us",
+							"primary_cta_url": "mailto:support@teenueng.com",
+							"secondary_cta_label": "Read the docs",
+							"secondary_cta_url": "/huuk/docs",
+							"_version": 1
+						}
+					]
+				}
+			},
+			{
+				"id": "page-contact",
+				"slug": "contact",
+				"status": "published",
+				"data": {
+					"title": "Contact",
+					"content": [
+						{
+							"_type": "marketing_hero",
+							"_key": "hero-contact",
+							"headline": "Talk to the Huuk team",
+							"subheadline": "Questions, a demo, or a workspace you want us to look at? We reply within one working day.",
+							"centered": true,
+							"_version": 1
+						},
+						{
+							"_type": "marketing_contact",
+							"_key": "contact-options",
+							"options": [
+								{
+									"icon": "email",
+									"title": "General questions",
+									"description": "Ask about Huuk, partnerships, press or a workspace you would like us to look at.",
+									"link_label": "info@teenueng.com",
+									"link_url": "mailto:info@teenueng.com"
+								},
+								{
+									"icon": "support",
+									"title": "Customer support",
+									"description": "Get help with your account, a client review link or a workspace that is already connected.",
+									"link_label": "support@teenueng.com",
+									"link_url": "mailto:support@teenueng.com"
+								},
+								{
+									"icon": "sales",
+									"title": "Plans & pilots",
+									"description": "Talk through plans, a guided pilot, procurement or a security review for your team.",
+									"link_label": "support@teenueng.com",
+									"link_url": "mailto:support@teenueng.com"
+								}
+							],
+							"_version": 1
+						},
+						{
+							"_type": "marketing_text",
+							"_key": "contact-docs",
+							"headline": "Prefer to read first?",
+							"body": [
+								{
+									"_type": "block",
+									"_key": "b000",
+									"style": "normal",
+									"markDefs": [],
+									"children": [
+										{
+											"_type": "span",
+											"_key": "s000",
+											"text": "The docs cover workspaces, the monthly planner, the content studio, review links, roles and publishing in detail.",
+											"marks": []
+										}
+									]
+								}
+							],
+							"_version": 1
+						}
+					]
+				}
+			}
+		],
+		"docs": [
+			{
+				"id": "doc-getting-started",
+				"slug": "getting-started",
+				"status": "published",
+				"data": {
+					"title": "Getting started",
+					"description": "Create your workspace and learn the main parts of Huuk.",
+					"section": "Get started",
+					"order": 10,
+					"body": [
+						{
+							"_type": "block",
+							"_key": "b000",
+							"style": "h2",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "s000",
+									"text": "Welcome to Huuk",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "b001",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "s001",
+									"text": "Huuk is a content operations workspace for small teams and agencies. It brings the monthly plan, the content studio, client reviews and performance into one place.",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "b002",
+							"style": "h2",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "s002",
+									"text": "Create your workspace",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "b003",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "s003",
+									"text": "Open Huuk and sign in. If your account has no workspace yet, you will be asked to create one. Give it the brand or client name you will be working on.",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "b004",
+							"style": "h2",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "s004",
+									"text": "The five hubs",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "b005",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "s005",
+									"text": "Dashboard shows performance and finance. Plan holds the monthly planner, calendar and ideas. Content holds the studio and feed preview. Promote holds campaigns, ads and publishing. Branding holds the brand kit, members and connections.",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "b006",
+							"style": "h2",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "s006",
+									"text": "Next step",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "b007",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "s007",
+									"text": "Open the planner and add your first topic. The calendar, studio and reports stay in sync with the same plan.",
+									"marks": []
+								}
+							]
+						}
+					]
+				}
+			},
+			{
+				"id": "doc-workspaces",
+				"slug": "workspaces",
+				"status": "published",
+				"data": {
+					"title": "Workspaces",
+					"description": "Switch between brands, invite the team and keep client work separate.",
+					"section": "Get started",
+					"order": 20,
+					"body": [
+						{
+							"_type": "block",
+							"_key": "b000",
+							"style": "h2",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "s000",
+									"text": "What a workspace is",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "b001",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "s001",
+									"text": "A workspace is one brand or one client. Posts, ideas, hashtags, metrics, campaigns, content and brand assets belong to a workspace, so two clients never share a calendar by accident.",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "b002",
+							"style": "h2",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "s002",
+									"text": "Switch workspaces",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "b003",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "s003",
+									"text": "Use the workspace switcher in the topbar. The active workspace is remembered on this device. Each workspace can have its own owner, members and brand kit.",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "b004",
+							"style": "h2",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "s004",
+									"text": "Limits by plan",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "b005",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "s005",
+									"text": "Free includes one workspace and one user. Growth includes five workspaces and five members. Agency includes twenty workspaces and twenty members. Enterprise goes up to fifty.",
+									"marks": []
+								}
+							]
+						}
+					]
+				}
+			},
+			{
+				"id": "doc-monthly-plan",
+				"slug": "monthly-plan",
+				"status": "published",
+				"data": {
+					"title": "Monthly planner",
+					"description": "Turn pillars, formats and goals into a month the team can follow.",
+					"section": "Plan content",
+					"order": 30,
+					"body": [
+						{
+							"_type": "block",
+							"_key": "b000",
+							"style": "h2",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "s000",
+									"text": "Start with the month",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "b001",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "s001",
+									"text": "Open Plan, then Monthly. Each row is a topic with a date, platform, format, status and owner. The topbar switches the month without losing your place.",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "b002",
+							"style": "h2",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "s002",
+									"text": "Use the shared taxonomy",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "b003",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "s003",
+									"text": "Pillars, formats, goals, statuses and platforms are configured once in Workspace settings. Every row uses the same options, so reporting stays consistent.",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "b004",
+							"style": "h2",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "s004",
+									"text": "Move work forward",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "b005",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "s005",
+									"text": "Change a status as the topic moves from idea to draft, review and published. Lock a row when two people should not edit it at the same time.",
+									"marks": []
+								}
+							]
+						}
+					]
+				}
+			},
+			{
+				"id": "doc-content-studio",
+				"slug": "content-studio",
+				"status": "published",
+				"data": {
+					"title": "Content studio",
+					"description": "Write, revise and schedule the content behind each plan row.",
+					"section": "Create content",
+					"order": 40,
+					"body": [
+						{
+							"_type": "block",
+							"_key": "b000",
+							"style": "h2",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "s000",
+									"text": "Open the studio",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "b001",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "s001",
+									"text": "Select a topic in the planner or open Content, then Studio. The editor keeps the topic, brief, body and publishing details together.",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "b002",
+							"style": "h2",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "s002",
+									"text": "Autosave and revisions",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "b003",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "s003",
+									"text": "Huuk saves your draft as you work and keeps revisions. If someone else changes the same item, the editor warns you before overwriting their work.",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "b004",
+							"style": "h2",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "s004",
+									"text": "Publish or schedule",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "b005",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "s005",
+									"text": "Publishing moves the content out of the internal workflow. Scheduling keeps the item private until the chosen date. Both actions are recorded in the content history.",
+									"marks": []
+								}
+							]
+						}
+					]
+				}
+			},
+			{
+				"id": "doc-review-links",
+				"slug": "review-links",
+				"status": "published",
+				"data": {
+					"title": "Client review links",
+					"description": "Send a private link for comments and approval without a client account.",
+					"section": "Review & approve",
+					"order": 50,
+					"body": [
+						{
+							"_type": "block",
+							"_key": "b000",
+							"style": "h2",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "s000",
+									"text": "Create a review link",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "b001",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "s001",
+									"text": "Open a content item and choose Share for review. Pick an expiry and whether downloads are allowed, then copy the link.",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "b002",
+							"style": "h2",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "s002",
+									"text": "What clients can do",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "b003",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "s003",
+									"text": "Clients can read the content, leave comments and choose Approve or Request changes. They do not need a Huuk account.",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "b004",
+							"style": "h2",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "s004",
+									"text": "Manage access",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "b005",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "s005",
+									"text": "Every link can be revoked immediately. Links expire automatically, and the review state is attached to the content item so the team sees the latest decision.",
+									"marks": []
+								}
+							]
+						}
+					]
+				}
+			},
+			{
+				"id": "doc-roles-permissions",
+				"slug": "roles-permissions",
+				"status": "published",
+				"data": {
+					"title": "Roles and permissions",
+					"description": "Control who can plan, edit, publish and manage the workspace.",
+					"section": "Team & access",
+					"order": 60,
+					"body": [
+						{
+							"_type": "block",
+							"_key": "b000",
+							"style": "h2",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "s000",
+									"text": "Two layers of access",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "b001",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "s001",
+									"text": "Workspace membership decides who can enter a workspace. Roles decide what those people can do once they are inside.",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "b002",
+							"style": "h2",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "s002",
+									"text": "Default roles",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "b003",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "s003",
+									"text": "Owner has every permission. Workspace Owner can manage a workspace. Editor can create and edit content. Viewer can read. Client is limited to client-facing content and review actions.",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "b004",
+							"style": "h2",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "s004",
+									"text": "Change a role",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "b005",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "s005",
+									"text": "Owners can edit the permission matrix in Workspace settings. Changes apply to everyone with that role after you save the permissions.",
+									"marks": []
+								}
+							]
+						}
+					]
+				}
+			},
+			{
+				"id": "doc-publishing",
+				"slug": "publishing",
+				"status": "published",
+				"data": {
+					"title": "Publishing and performance",
+					"description": "Publish to the web or a connected Page, then measure the result.",
+					"section": "Publish & measure",
+					"order": 70,
+					"body": [
+						{
+							"_type": "block",
+							"_key": "b000",
+							"style": "h2",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "s000",
+									"text": "Publish content",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "b001",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "s001",
+									"text": "When a content item is ready, move it to published. The public reader serves published content at a stable URL, and the CMS keeps the revision history.",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "b002",
+							"style": "h2",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "s002",
+									"text": "Connect a Page",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "b003",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "s003",
+									"text": "For Facebook Page publishing, connect the Page in Branding > Connections. Huuk stores the token securely and only publishes when you ask it to.",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "b004",
+							"style": "h2",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "s004",
+									"text": "Measure",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "b005",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "s005",
+									"text": "Dashboard brings performance and finance together. Import metrics or sync a connected account, then compare content against spend and results.",
+									"marks": []
+								}
+							]
+						}
+					]
+				}
+			},
+			{
+				"id": "doc-plans-billing",
+				"slug": "plans-billing",
+				"status": "published",
+				"data": {
+					"title": "Plans and billing",
+					"description": "Understand plan limits, upgrades and manual activation.",
+					"section": "Account",
+					"order": 80,
+					"body": [
+						{
+							"_type": "block",
+							"_key": "b000",
+							"style": "h2",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "s000",
+									"text": "Plan limits",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "b001",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "s001",
+									"text": "Each plan sets the number of workspaces and members you can create. The plan also controls which review and publishing features are available.",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "b002",
+							"style": "h2",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "s002",
+									"text": "Upgrades",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "b003",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "s003",
+									"text": "Paid plans are activated by our team while the payment flow is being finalised. Contact support with the plan and workspace you need.",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "b004",
+							"style": "h2",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "s004",
+									"text": "Cancelling",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "b005",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "s005",
+									"text": "You can stay on Free at any time. Existing work remains in your workspace; limits apply when you next add a workspace or member.",
+									"marks": []
+								}
+							]
+						}
+					]
+				}
+			},
+			{
+				"id": "doc-troubleshooting",
+				"slug": "troubleshooting",
+				"status": "published",
+				"data": {
+					"title": "Troubleshooting",
+					"description": "Common questions about sign-in, review links and publishing.",
+					"section": "Account",
+					"order": 90,
+					"body": [
+						{
+							"_type": "block",
+							"_key": "b000",
+							"style": "h2",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "s000",
+									"text": "I cannot sign in",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "b001",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "s001",
+									"text": "Check the email or username and password. If you are locked out, ask a workspace owner to issue a temporary password from Workspace settings > Accounts.",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "b002",
+							"style": "h2",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "s002",
+									"text": "A review link does not open",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "b003",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "s003",
+									"text": "The link may have expired or been revoked. Create a new link from the content item and send the new URL.",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "b004",
+							"style": "h2",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "s004",
+									"text": "Publishing did not go out",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "b005",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "s005",
+									"text": "Check that the content is published and that the Page connection is still valid. Reconnect the Page if the token has expired, then publish again.",
+									"marks": []
+								}
+							]
+						}
+					]
+				}
+			}
+		]
+	}
+}

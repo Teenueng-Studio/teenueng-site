@@ -1,0 +1,8 @@
+---
+// The pages collection's "/{slug}" pattern gives the Home page this URL, but it
+// renders at "/". Keep the query string so signed preview links still work.
+const base = import.meta.env.BASE_URL.endsWith("/")
+	? import.meta.env.BASE_URL
+	: `${import.meta.env.BASE_URL}/`;
+return Astro.redirect(`${base}${Astro.url.search}`, 301);
+---
