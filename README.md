@@ -41,6 +41,22 @@ Production routes:
 
 Run the first setup at `https://www.teenueng.com/_emdash/admin` on the production domain, and keep “Include sample content” selected so the seed content is applied.
 
+## GitHub login
+
+GitHub is enabled through `authProviders: [github()]` in `astro.config.mjs`.
+
+1. Create a GitHub OAuth App at https://github.com/settings/developers with:
+   - Homepage URL: `https://www.teenueng.com/huuk`
+   - Authorization callback URL: `https://www.teenueng.com/_emdash/api/auth/oauth/github/callback`
+2. Store the credentials as Worker secrets:
+
+```bash
+bunx wrangler secret put EMDASH_OAUTH_GITHUB_CLIENT_ID
+bunx wrangler secret put EMDASH_OAUTH_GITHUB_CLIENT_SECRET
+```
+
+Start GitHub sign-in from `www.teenueng.com`, not `workers.dev`, so the OAuth callback matches the configured host.
+
 ## Secrets
 
 `EMDASH_ENCRYPTION_KEY` lives in the gitignored `.env` locally. Back it up and set it in production with:
