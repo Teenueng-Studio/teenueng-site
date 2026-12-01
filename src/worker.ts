@@ -7,7 +7,23 @@ import handler, {
 
 export { EmDashRoom, EmDashRoomSite, PluginBridge };
 
-export default {
+const emdash = {
 	...handler,
 	scheduled: createScheduledHandler(),
+};
+
+export default {
+	...emdash,
+	async fetch(
+		request: Request<unknown, IncomingRequestCfProperties<unknown>>,
+		env: unknown,
+		ctx: ExecutionContext,
+	): Promise<Response> {
+		const url = new URL(request.url);
+		if (url.hostname === "teenueng.com") {
+			url.hostname = "www.teenueng.com";
+			return Response.redirect(url.toString(), 301);
+		}
+		return emdash.fetch(request, env, ctx);
+	},
 } satisfies ExportedHandler;

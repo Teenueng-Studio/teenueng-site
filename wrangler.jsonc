@@ -5,7 +5,10 @@
 	"compatibility_date": "2026-02-24",
 	"compatibility_flags": ["nodejs_compat"],
 	"workers_dev": true,
-	"routes": [{ "pattern": "www.teenueng.com/*", "zone_name": "teenueng.com" }],
+	"routes": [
+		{ "pattern": "www.teenueng.com/*", "zone_name": "teenueng.com" },
+		{ "pattern": "teenueng.com/*", "zone_name": "teenueng.com" }
+	],
 	"d1_databases": [
 		{
 			"binding": "DB",
