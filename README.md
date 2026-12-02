@@ -1,6 +1,30 @@
 # Teenueng site
 
-The Teenueng domain site and Huuk section, built with Astro + the shared Teenueng CMS (EmDash).
+Public Teenueng site, product pages, documentation and the shared Teenueng CMS. Part of [Teenueng Studio](https://github.com/Teenueng-Studio).
+
+## Stack
+
+- Astro 7 on Cloudflare Workers
+- shadcn/ui + Tailwind CSS
+- EmDash CMS (`/_emdash/admin`)
+- Cloudflare D1 (content), R2 (media) and KV (sessions)
+- Bun
+
+## Routes
+
+| Route | Page |
+| --- | --- |
+| `/` | Teenueng home |
+| `/huuk` | Huuk product page |
+| `/pugu` | Pugu product page |
+| `/artibition` | Artibition product page |
+| `/docs` | Documentation hub |
+| `/docs/{slug}` | Documentation article |
+| `/blog` | Blog |
+| `/announcements` | Version announcements |
+| `/huuk/pricing`, `/huuk/contact` | Huuk commercial pages |
+| `/huuk/docs` | Legacy Huuk documentation |
+| `/_emdash/admin` | Teenueng CMS |
 
 ## Local development
 
@@ -9,69 +33,39 @@ bun install
 bun dev
 ```
 
-- Teenueng: http://localhost:4321/
-- Huuk: http://localhost:4321/huuk
-- Docs: http://localhost:4321/huuk/docs
-- Teenueng CMS: http://localhost:4321/_emdash/admin
+Open <http://localhost:4321>. The CMS is at <http://localhost:4321/_emdash/admin>.
 
-The setup wizard applies `seed/seed.json`, which contains the landing pages, docs collection and sample content.
+The seed file is [`seed/seed.json`](seed/seed.json). It contains the site settings, menus, products, pages, docs, blog posts and announcements.
 
-## Pages
+## Environment
 
-| Page | Route |
+| Variable | Purpose |
 | --- | --- |
-| Teenueng home | `/` |
-| Pricing | `/huuk/pricing` |
-| Contact | `/huuk/contact` |
-| Huuk docs | `/huuk/docs` |
-| Docs entry | `/huuk/docs/{slug}` |
-| 404 | fallback |
+| `EMDASH_ENCRYPTION_KEY` | CMS encryption key; set as a Worker secret in production |
+| `EMDASH_OAUTH_GITHUB_CLIENT_ID` | GitHub OAuth app client ID |
+| `EMDASH_OAUTH_GITHUB_CLIENT_SECRET` | GitHub OAuth app client secret |
+
+Never commit `.env` files or production secrets.
 
 ## Deploy
 
 ```bash
+bun run build
 bun run deploy
 ```
 
-This runs `astro build` and `wrangler deploy`. The first deploy provisions the D1 database, R2 bucket and KV session namespace named in `wrangler.jsonc`.
-
 Production routes:
 
-- `www.teenueng.com/huuk*` → landing and docs
-- `www.teenueng.com/_emdash*` → EmDash admin, API and media
+- `www.teenueng.com/*` → Teenueng site and CMS
+- `teenueng.com/*` → 301 redirect to `www.teenueng.com`
+- `/_emdash/*` → CMS admin, API and media
 
-Run the first setup at `https://www.teenueng.com/_emdash/admin` on the production domain, and keep “Include sample content” selected so the seed content is applied.
+The Worker configuration is in [`wrangler.jsonc`](wrangler.jsonc); bindings are D1 `DB`, R2 `MEDIA` and KV `SESSION`.
 
-## GitHub login
+## Security
 
-GitHub is enabled through `authProviders: [github()]` in `astro.config.mjs`. The admin is branded **Teenueng CMS**.
+Report vulnerabilities privately via GitHub Security Advisories or `info@teenueng.com`. Do not open a public issue for a vulnerability.
 
-1. Create a GitHub OAuth App at https://github.com/settings/developers with:
-   - Homepage URL: `https://www.teenueng.com/huuk`
-   - Authorization callback URL: `https://www.teenueng.com/_emdash/api/auth/oauth/github/callback`
-2. Store the credentials as Worker secrets:
+## License
 
-```bash
-bunx wrangler secret put EMDASH_OAUTH_GITHUB_CLIENT_ID
-bunx wrangler secret put EMDASH_OAUTH_GITHUB_CLIENT_SECRET
-```
-
-Start GitHub sign-in from `www.teenueng.com`, not `workers.dev`, so the OAuth callback matches the configured host.
-
-## Secrets
-
-`EMDASH_ENCRYPTION_KEY` lives in the gitignored `.env` locally. Back it up and set it in production with:
-
-```bash
-bunx wrangler secret put EMDASH_ENCRYPTION_KEY
-```
-
-## Infrastructure
-
-- Runtime: Cloudflare Workers
-- Database: D1
-- Media: R2
-- Cache/session: Workers KV
-- Framework: Astro + `@astrojs/cloudflare`
-
-See [Deploy to Cloudflare](https://docs.emdashcms.com/deployment/cloudflare/) for platform details.
+MIT. See [`LICENSE`](LICENSE).
