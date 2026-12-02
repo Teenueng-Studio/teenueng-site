@@ -133,15 +133,15 @@ const isExternal = (href: string | undefined) => href?.startsWith("http") ?? fal
 
 <style is:global>
 	.product-focus-ready .product-focus-item {
-		transition: filter 500ms ease, opacity 500ms ease;
+		transition: opacity 500ms ease;
 	}
 	.product-focus-ready .product-focus-item:not(.is-in-focus) {
-		filter: blur(7px);
-		opacity: 0.42;
+		pointer-events: none;
+		opacity: 0;
 	}
 	@media (prefers-reduced-motion: reduce) {
 		.product-focus-ready .product-focus-item {
-			filter: none !important;
+			pointer-events: auto !important;
 			opacity: 1 !important;
 			transition: none;
 		}
