@@ -3390,6 +3390,48 @@
   },
   "announcements": [
     {
+      "id": "ann-pugu-01",
+      "slug": "pugu-0-1",
+      "status": "published",
+      "data": {
+        "title": "Pugu 0.1 is live",
+        "summary": "Pugu is now live at pugu.teenueng.com with its own API, workspace and deployment.",
+        "released_at": "2026-12-02T11:00:00.000Z",
+        "channel": "beta",
+        "changes": [
+          {
+            "type": "launch",
+            "text": "Pugu is live at pugu.teenueng.com."
+          },
+          {
+            "type": "feature",
+            "text": "Structured databases, sheets and a local-first workspace are ready to use."
+          },
+          {
+            "type": "improvement",
+            "text": "The API and web client are deployed together on the Teenueng server."
+          }
+        ],
+        "body": [
+          {
+            "_type": "block",
+            "_key": "p0",
+            "style": "normal",
+            "markDefs": [],
+            "children": [
+              {
+                "_type": "span",
+                "_key": "p0s",
+                "text": "Pugu is live. The workspace is available at pugu.teenueng.com with its own API, database and deployment.",
+                "marks": []
+              }
+            ]
+          }
+        ],
+        "release_version": "0.1.0"
+      }
+    },
+    {
       "id": "ann-ruum",
       "slug": "ruum-0-1",
       "status": "published",
