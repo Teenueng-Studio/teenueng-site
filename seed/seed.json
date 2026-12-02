@@ -3401,13 +3401,13 @@
       "status": "published",
       "data": {
         "title": "RUUM 0.1",
-        "summary": "Aubaib is now RUUM. New name, new home at ruum.teenueng.com, and separate service repositories.",
+        "summary": "The social space has a new name, a new home at ruum.teenueng.com, and separate service repositories.",
         "released_at": "2026-12-02T09:00:00.000Z",
         "channel": "alpha",
         "changes": [
           {
             "type": "feature",
-            "text": "Aubaib is renamed to RUUM across the product, domain and documentation."
+            "text": "The social space is now RUUM across the product, domain and documentation."
           },
           {
             "type": "improvement",
@@ -3415,7 +3415,7 @@
           },
           {
             "type": "change",
-            "text": "The new production domain is ruum.teenueng.com; room.teenueng.com will redirect."
+            "text": "The new production domain is ruum.teenueng.com; the old domain will redirect."
           }
         ],
         "body": [
@@ -3428,7 +3428,7 @@
               {
                 "_type": "span",
                 "_key": "r0s",
-                "text": "RUUM is the new name for the Aubaib social space. The product, domain and repositories are moving together so each service can evolve independently.",
+                "text": "RUUM is the new name for the social space. The product, domain and repositories are moving together so each service can evolve independently.",
                 "marks": []
               }
             ]
@@ -3456,7 +3456,7 @@
               {
                 "_type": "span",
                 "_key": "r2s",
-                "text": "The new home is ruum.teenueng.com. Existing room.teenueng.com links will redirect once the domain cutover is complete. The legacy Aubaib repositories are archived.",
+                "text": "The new home is ruum.teenueng.com. The old room domain will redirect once the cutover is complete. Legacy repositories are archived.",
                 "marks": []
               }
             ]
