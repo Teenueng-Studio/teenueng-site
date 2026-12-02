@@ -48,7 +48,7 @@ const seo = entry
 	seo={seo}
 	content={entry ? { collection: "teenueng_pages", id: entry.data.id, slug: entry.id } : undefined}
 >
-	<section class="relative overflow-hidden">
+	<section data-focus-ignore class="relative overflow-hidden">
 		<div class="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[760px] bg-[linear-gradient(180deg,transparent_52%,#ffffff_100%),radial-gradient(ellipse_at_0%_0%,#20E6AE_0%,transparent_42%),radial-gradient(ellipse_at_100%_0%,#FAD43D_0%,transparent_42%),radial-gradient(ellipse_at_0%_100%,#ED2DA4_0%,transparent_42%),radial-gradient(ellipse_at_100%_100%,#610CE1_0%,transparent_42%)]"></div>
 		<div class="mx-auto flex w-full max-w-[1240px] flex-col items-center px-5 pt-32 text-center md:px-8 md:pt-40">
 			<h1
@@ -212,7 +212,7 @@ const seo = entry
 	</section>
 
 <script>
-	const focusSections = Array.from(document.querySelectorAll<HTMLElement>("main > section:not([data-focus-container])"));
+	const focusSections = Array.from(document.querySelectorAll<HTMLElement>("main > section:not([data-focus-container]):not([data-focus-ignore])"));
 	if (focusSections.length > 0) {
 		document.documentElement.classList.add("section-focus-ready");
 		const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -244,11 +244,11 @@ const seo = entry
 </script>
 
 <style is:global>
-	.section-focus-ready main > section:not([data-focus-container]) {
+	.section-focus-ready main > section:not([data-focus-container]):not([data-focus-ignore]):not([data-focus-ignore]) {
 		will-change: opacity, filter;
 	}
 	@media (prefers-reduced-motion: reduce) {
-		.section-focus-ready main > section:not([data-focus-container]) {
+		.section-focus-ready main > section:not([data-focus-container]):not([data-focus-ignore]):not([data-focus-ignore]) {
 			pointer-events: auto !important;
 			opacity: 1 !important;
 			filter: none !important;
