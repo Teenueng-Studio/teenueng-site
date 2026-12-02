@@ -1,20 +1,26 @@
 ---
-import { principles } from "../portfolio-data/content";
+import type { HomeView } from "../cms";
+
+interface Props {
+	principles: HomeView["principles"];
+}
+
+const { principles } = Astro.props;
 ---
 
 <section class="band wrap" aria-labelledby="why-title">
-  <div class="band-head">
-    <h2 id="why-title" data-key="principles.title">Why Teenueng</h2>
-  </div>
+	<div class="band-head">
+		<h2 id="why-title">{principles.title}</h2>
+	</div>
 
-  <div class="studio-grid">
-    {
-      principles.map((principle, i) => (
-        <div class="col" data-reveal>
-          <h3 data-key={`principle.${i}.title`}>{principle.title}</h3>
-          <p class="col-body" data-key={`principle.${i}.body`}>{principle.body}</p>
-        </div>
-      ))
-    }
-  </div>
+	<div class="studio-grid">
+		{
+			principles.items.map((principle) => (
+				<div class="col" data-reveal>
+					<h3>{principle.title}</h3>
+					<p class="col-body">{principle.body}</p>
+				</div>
+			))
+		}
+	</div>
 </section>

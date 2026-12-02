@@ -1,0 +1,65 @@
+---
+import LegalPage from "../teenueng/components/LegalPage.astro";
+
+const title = "Security";
+const description = "How to report a security issue and how Teenueng handles security across its products.";
+---
+
+<LegalPage title={title} description={description} updated="2 December 2026">
+	<p>
+		Security issues affect real people, so please report them privately. Do not open a public
+		issue, publish details, or access data that does not belong to you.
+	</p>
+
+	<h2>Report a vulnerability</h2>
+	<p>
+		Email <a href="mailto:info@teenueng.com">info@teenueng.com</a> with:
+	</p>
+	<ul>
+		<li>the affected product and URL or component;</li>
+		<li>steps to reproduce or a minimal proof of concept;</li>
+		<li>the impact you believe is possible; and</li>
+		<li>how we can contact you.</li>
+	</ul>
+	<p>
+		We aim to acknowledge reports within 48 hours and will keep you updated on the triage and
+		fix. Please give us reasonable time to resolve the issue before public disclosure.
+	</p>
+
+	<h2>Scope</h2>
+	<p>This policy covers Teenueng-operated services:</p>
+	<ul>
+		<li><a href="https://www.teenueng.com">www.teenueng.com</a></li>
+		<li><a href="https://huuk.teenueng.com">huuk.teenueng.com</a></li>
+		<li><a href="https://room.teenueng.com">room.teenueng.com</a> (Aubaib)</li>
+		<li>Teenueng-hosted Pugu and Artibition instances</li>
+		<li>Open-source repositories under <a href="https://github.com/Teenueng-Studio">Teenueng-Studio</a></li>
+	</ul>
+	<p>
+		Third-party services, self-hosted deployments, and social platform APIs are outside our
+		control. Report those issues to the relevant operator or provider.
+	</p>
+
+	<h2>What we do</h2>
+	<ul>
+		<li>Serve production traffic over HTTPS and restrict administrative access.</li>
+		<li>Hash passwords and session tokens; encrypt sensitive connection tokens at rest where supported.</li>
+		<li>Apply rate limits, request size limits, security headers, and least-privilege access.</li>
+		<li>Keep dependencies and container images updated and review security advisories.</li>
+		<li>Use secret scanning and avoid committing production credentials or user data.</li>
+		<li>Keep logs for operations and incident response, with access limited to operators.</li>
+	</ul>
+
+	<h2>Safe harbour</h2>
+	<p>
+		If you act in good faith, avoid privacy violations, avoid destroying data, and give us time
+		to fix the issue, we will not pursue legal action for your research. This does not authorise
+		access to data you do not own or permission to disrupt the service.
+	</p>
+
+	<h2>Contact</h2>
+	<p>
+		Email: <a href="mailto:info@teenueng.com">info@teenueng.com</a><br />
+		For privacy requests, see our <a href="/privacy">Privacy Policy</a>.
+	</p>
+</LegalPage>

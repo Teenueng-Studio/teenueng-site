@@ -19,19 +19,32 @@ const { groups, current, base: rawBase } = Astro.props;
 const base = rawBase.endsWith("/") ? rawBase : `${rawBase}/`;
 ---
 
-<nav class="docs-nav" aria-label="Documentation">
-	<a class:list={["docs-nav__home", { "is-active": !current }]} href={`${base}docs`}>
+<nav class="flex flex-col gap-6 text-sm" aria-label="Documentation">
+	<a
+		class:list={[
+			"font-serif text-2xl leading-none",
+			current ? "text-foreground" : "text-foreground",
+		]}
+		href={`${base}docs`}
+	>
 		Documentation
 	</a>
 	{
 		groups.map((group) => (
-			<section class="docs-nav__group">
-				<p class="docs-nav__label">{group.label}</p>
-				<ul>
+			<section class="flex flex-col gap-2">
+				<p class="m-0 text-[10px] font-semibold uppercase tracking-[0.16em] text-muted-foreground">
+					{group.label}
+				</p>
+				<ul class="m-0 flex list-none flex-col gap-0.5 p-0">
 					{group.items.map((item) => (
 						<li>
 							<a
-								class:list={["docs-nav__link", { "is-active": item.slug === current }]}
+								class:list={[
+									"-ml-2.5 block rounded-lg px-2.5 py-1.5 leading-snug transition-colors",
+									item.slug === current
+										? "bg-brand-violet font-medium text-white"
+										: "text-muted-foreground hover:bg-secondary hover:text-foreground",
+								]}
 								href={`${base}docs/${item.slug}`}
 								aria-current={item.slug === current ? "page" : undefined}
 							>
@@ -44,60 +57,3 @@ const base = rawBase.endsWith("/") ? rawBase : `${rawBase}/`;
 		))
 	}
 </nav>
-
-<style>
-	.docs-nav {
-		display: flex;
-		flex-direction: column;
-		gap: 26px;
-		font-size: 14.5px;
-	}
-	.docs-nav__home {
-		font-family: var(--font-display);
-		font-size: 24px;
-		color: var(--color-text);
-		text-decoration: none;
-	}
-	.docs-nav__home.is-active {
-		color: var(--color-brand);
-	}
-	.docs-nav__group {
-		display: flex;
-		flex-direction: column;
-		gap: 8px;
-	}
-	.docs-nav__label {
-		margin: 0;
-		font-size: 11px;
-		font-weight: 700;
-		letter-spacing: 0.1em;
-		text-transform: uppercase;
-		color: var(--color-muted);
-	}
-	.docs-nav ul {
-		list-style: none;
-		margin: 0;
-		padding: 0;
-		display: flex;
-		flex-direction: column;
-		gap: 2px;
-	}
-	.docs-nav__link {
-		display: block;
-		padding: 6px 10px;
-		margin-inline-start: -10px;
-		border-radius: 8px;
-		color: var(--color-text-secondary);
-		text-decoration: none;
-		line-height: 1.35;
-	}
-	.docs-nav__link:hover {
-		background: var(--color-sunken);
-		color: var(--color-text);
-	}
-	.docs-nav__link.is-active {
-		background: var(--color-brand);
-		color: var(--color-on-brand);
-		font-weight: 600;
-	}
-</style>

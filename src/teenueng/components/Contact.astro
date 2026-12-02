@@ -1,14 +1,19 @@
 ---
+import type { HomeView } from "../cms";
 import Button from "./kit/Button.vue";
+
+interface Props {
+	contact: HomeView["contact"];
+}
+
+const { contact } = Astro.props;
 ---
 
 <section class="contact wrap" id="contact" aria-labelledby="contact-title">
-  <p class="eyebrow" data-reveal data-key="contact.eyebrow">Contact</p>
-  <h2 id="contact-title" data-reveal data-key="contact.title">Let's build something useful.</h2>
-  <p class="lede" data-reveal data-key="contact.lede">
-    Partnerships, product work, or just a good idea. We read everything.
-  </p>
-  <div class="cta-row" data-reveal>
-    <Button variant="primary" href="mailto:info@teenueng.com">info@teenueng.com</Button>
-  </div>
+	<p class="eyebrow" data-reveal>{contact.eyebrow}</p>
+	<h2 id="contact-title" data-reveal>{contact.title}</h2>
+	<p class="lede" data-reveal>{contact.lede}</p>
+	<div class="cta-row" data-reveal>
+		<Button variant="primary" href={`mailto:${contact.email}`}>{contact.email}</Button>
+	</div>
 </section>

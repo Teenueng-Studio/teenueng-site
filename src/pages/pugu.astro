@@ -1,18 +1,39 @@
 ---
-export const prerender = true;
+import { getEmDashEntry, getSeoMeta } from "emdash";
+import { productPageView } from "../teenueng/cms";
+import ProductLanding from "../teenueng/components/ProductLanding.astro";
 import Layout from "../teenueng/layouts/Layout.astro";
-import Header from "../teenueng/components/Header.astro";
-import Footer from "../teenueng/components/Footer.astro";
-import ProductPage from "../teenueng/components/ProductPage.astro";
+
+const lang = "en" as const;
+const { entry, cacheHint } = await getEmDashEntry("teenueng_pages", "pugu");
+if (Astro.cache?.enabled) Astro.cache.set(cacheHint);
+
+const view = productPageView(entry?.data.content, lang);
+const title = `${view.product.name} — private AI secretary by Teenueng`;
+const description =
+	view.product.description ||
+	"Pugu is a private AI secretary that turns daily life into an RPG quest board.";
+const seo = entry
+	? getSeoMeta(entry, {
+			siteUrl: Astro.url.origin,
+			path: Astro.url.pathname,
+			defaultTitle: `${view.product.name} — private AI secretary`,
+			defaultDescription: description,
+		})
+	: null;
 ---
 
 <Layout
-  title="Pugu — private AI secretary by Teenueng"
-  description="Pugu is a private AI secretary that turns daily life into an RPG quest board: structured database, block editor, and an assistant that keeps your data yours."
+	title={title}
+	description={description}
+	seo={seo}
+	content={entry ? { collection: "teenueng_pages", id: entry.data.id, slug: entry.id } : undefined}
 >
-  <Header />
-  <main class="wrap">
-    <ProductPage index={0} siblingHref="/huuk" siblingLabel="See Huuk →" />
-  </main>
-  <Footer />
+	<ProductLanding
+		page={view}
+		links={[
+			{ label: "See Huuk", href: "/huuk" },
+			{ label: "See Artibition", href: "/artibition" },
+		]}
+	/>
 </Layout>

@@ -1,19 +1,528 @@
 ---
-import Button from "./kit/Button.vue";
+import { Icon } from "astro-iconset/components";
+
+interface NavItem {
+	label: string;
+	url: string;
+	target?: string | null;
+	cssClasses?: string | null;
+	children?: NavItem[];
+}
+
+interface ProductCard {
+	name: string;
+	description: string;
+	href: string;
+}
+
+interface Props {
+	items?: NavItem[];
+	products?: ProductCard[];
+	brand?: string;
+	lang?: "en" | "th";
+}
+
+const { items = [], products = [], brand = "Teenueng", lang = "en" } = Astro.props;
+const fallback: NavItem[] = [
+	{
+		label: "Products",
+		url: "/#work",
+		children: [
+			{ label: "Huuk", url: "/huuk" },
+			{ label: "Pugu", url: "/pugu" },
+		],
+	},
+	{ label: "Components", url: "/components" },
+	{ label: "Blog", url: "/blog" },
+	{ label: "Announcements", url: "/announcements" },
+];
+const navItems = items.length > 0 ? items : fallback;
+const isButton = (item: NavItem) => item.cssClasses?.split(/\s+/).includes("button") ?? false;
+const isGhost = (item: NavItem) => item.cssClasses?.split(/\s+/).includes("ghost") ?? false;
+const links = navItems.filter((item) => !isButton(item));
+const buttons = navItems.filter(isButton);
+const primary = links.find((item) => (item.children?.length ?? 0) > 0) ?? links[0];
+const primaryChildren = primary?.children ?? [];
+const productCards =
+	products.length > 0
+		? products
+		: primaryChildren.map((item) => ({ name: item.label, description: "", href: item.url }));
 ---
 
-<header class="topbar">
-  <div class="brand">
-    <a href="/" aria-label="Teenueng home">Teenueng</a>
-  </div>
-  <nav class="links" aria-label="Primary">
-    <a class="navlink" href="/huuk">Huuk</a>
-    <a class="navlink" href="/pugu">Pugu</a>
-    <a class="navlink" href="/components">Components</a>
-  </nav>
-  <div class="side">
-    <button type="button" class="lang" data-lang="th" aria-pressed="false">TH</button>
-    <button type="button" class="lang" data-lang="en" aria-pressed="true">EN</button>
-    <Button variant="primary" size="sm" href="/#contact" data-key="header.cta">Get in touch</Button>
-  </div>
-</header>
+<div class="nav-wrap">
+	<header class="nav-shell">
+		<a class="nav-brand" href="/" aria-label={`${brand} home`}>
+			<svg class="nav-mark" viewBox="0 0 24 24" aria-hidden="true">
+				<path
+					d="M12 1.5c1.15 4.3 2.95 6.67 8.5 7.85-5.55 1.18-7.35 3.55-8.5 7.85-1.15-4.3-2.95-6.67-8.5-7.85C9.05 8.17 10.85 5.8 12 1.5Z"
+				></path>
+				<path
+					d="M12 12.5c.7 2.6 1.8 4.04 5.2 4.75-3.4.72-4.5 2.16-5.2 4.75-.7-2.6-1.8-4.04-5.2-4.75 3.4-.72 4.5-2.16 5.2-4.75Z"
+				></path>
+			</svg>
+			<span>{brand}</span>
+		</a>
+
+		<nav class="nav-center" aria-label="Primary">
+			{
+				links.map((item) =>
+					item.children && item.children.length > 0 ? (
+						<div class="nav-dropdown" data-dropdown>
+							<button
+								type="button"
+								class="nav-link nav-trigger"
+								aria-expanded="false"
+								aria-haspopup="true"
+								data-dropdown-trigger
+							>
+								{item.label}
+								<svg class="nav-chevron" viewBox="0 0 12 8" aria-hidden="true">
+									<path d="m1 1.5 5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.5" />
+								</svg>
+							</button>
+							<div class="nav-mega" data-dropdown-panel hidden>
+								<p class="nav-mega__eyebrow">Products</p>
+								<div class="nav-mega__grid">
+									{productCards.map((product) => (
+										<a class="nav-mega__card" href={product.href}>
+											<span class="nav-mega__icon">
+												<Icon name="ph:sparkle" aria-hidden="true" />
+											</span>
+											<span class="nav-mega__name">{product.name}</span>
+											{product.description && (
+												<span class="nav-mega__desc">{product.description}</span>
+											)}
+										</a>
+									))}
+								</div>
+								<a class="nav-mega__all" href="/#work">Explore all products <span>→</span></a>
+							</div>
+						</div>
+					) : (
+						<a
+							class="nav-link"
+							href={item.url}
+							target={item.target ?? undefined}
+							rel={item.target === "_blank" ? "noopener noreferrer" : undefined}
+						>
+							{item.label}
+						</a>
+					),
+				)
+			}
+		</nav>
+
+		<div class="nav-actions">
+			<div class="nav-lang" role="group" aria-label="Language">
+				<button type="button" data-lang="th" aria-pressed={lang === "th"}>TH</button>
+				<button type="button" data-lang="en" aria-pressed={lang === "en"}>EN</button>
+			</div>
+			{
+				buttons.map((item) => (
+					<a
+						class:list={["nav-cta", { "nav-cta--ghost": isGhost(item) }]}
+						href={item.url}
+						target={item.target ?? undefined}
+						rel={item.target === "_blank" ? "noopener noreferrer" : undefined}
+					>
+						{item.label}
+					</a>
+				))
+			}
+			<button
+				type="button"
+				class="nav-burger"
+				aria-label="Menu"
+				aria-expanded="false"
+				data-nav-burger
+			>
+				<span></span><span></span>
+			</button>
+		</div>
+
+		<div class="nav-mobile" data-nav-mobile hidden>
+			<nav aria-label="Mobile primary">
+				{
+					links.map((item) => (
+						<a href={item.url} target={item.target ?? undefined}>
+							{item.label}
+						</a>
+					))
+				}
+			</nav>
+			{productCards.length > 0 && (
+				<div class="nav-mobile__products">
+					<p>Products</p>
+					{productCards.map((product) => (
+						<a href={product.href}>{product.name}</a>
+					))}
+				</div>
+			)}
+			{buttons.map((item) => (
+				<a class="nav-mobile__cta" href={item.url}>
+					{item.label}
+				</a>
+			))}
+		</div>
+	</header>
+</div>
+
+<script>
+	const dropdowns = [...document.querySelectorAll<HTMLElement>("[data-dropdown]")];
+	const closeAll = () => {
+		for (const dropdown of dropdowns) {
+			dropdown.querySelector<HTMLButtonElement>("[data-dropdown-trigger]")?.setAttribute(
+				"aria-expanded",
+				"false",
+			);
+			const panel = dropdown.querySelector<HTMLElement>("[data-dropdown-panel]");
+			if (panel) panel.hidden = true;
+		}
+	};
+
+	for (const dropdown of dropdowns) {
+		const trigger = dropdown.querySelector<HTMLButtonElement>("[data-dropdown-trigger]");
+		const panel = dropdown.querySelector<HTMLElement>("[data-dropdown-panel]");
+		if (!trigger || !panel) continue;
+		trigger.addEventListener("click", (event) => {
+			event.stopPropagation();
+			const open = trigger.getAttribute("aria-expanded") === "true";
+			closeAll();
+			if (!open) {
+				trigger.setAttribute("aria-expanded", "true");
+				panel.hidden = false;
+			}
+		});
+		dropdown.addEventListener("mouseenter", () => {
+			if (window.matchMedia("(hover: hover)").matches) {
+				closeAll();
+				trigger.setAttribute("aria-expanded", "true");
+				panel.hidden = false;
+			}
+		});
+		dropdown.addEventListener("mouseleave", () => {
+			if (window.matchMedia("(hover: hover)").matches) {
+				trigger.setAttribute("aria-expanded", "false");
+				panel.hidden = true;
+			}
+		});
+	}
+
+	document.addEventListener("click", closeAll);
+	document.addEventListener("keydown", (event) => {
+		if (event.key === "Escape") closeAll();
+	});
+
+	const burger = document.querySelector<HTMLButtonElement>("[data-nav-burger]");
+	const mobile = document.querySelector<HTMLElement>("[data-nav-mobile]");
+	burger?.addEventListener("click", () => {
+		const open = burger.getAttribute("aria-expanded") === "true";
+		burger.setAttribute("aria-expanded", String(!open));
+		if (mobile) mobile.hidden = open;
+	});
+</script>
+
+<style>
+	.nav-wrap {
+		position: sticky;
+		top: 12px;
+		z-index: 50;
+		padding-inline: clamp(16px, 3vw, 32px);
+		pointer-events: none;
+	}
+	.nav-wrap::before {
+		content: "";
+		position: absolute;
+		inset: -18px 4% auto;
+		height: 150px;
+		background: radial-gradient(ellipse at center, rgba(116, 135, 255, 0.15), transparent 68%);
+		filter: blur(18px);
+		pointer-events: none;
+		z-index: -1;
+	}
+	.nav-shell {
+		position: relative;
+		display: flex;
+		align-items: center;
+		gap: 8px;
+		width: min(1240px, 100%);
+		margin: 0 auto;
+		padding: 8px 10px 8px 18px;
+		border: 1px solid rgba(20, 20, 20, 0.08);
+		border-radius: 18px;
+		background: rgba(252, 252, 250, 0.82);
+		backdrop-filter: blur(22px) saturate(140%);
+		box-shadow: 0 14px 44px rgba(20, 24, 40, 0.1);
+		pointer-events: auto;
+	}
+	.nav-brand {
+		display: inline-flex;
+		align-items: center;
+		gap: 9px;
+		flex: none;
+		font-family: var(--font-display);
+		font-size: 24px;
+		line-height: 1;
+		letter-spacing: -0.02em;
+	}
+	.nav-mark {
+		width: 23px;
+		height: 23px;
+		fill: currentColor;
+	}
+	.nav-center {
+		display: flex;
+		align-items: center;
+		gap: 2px;
+		margin-inline: auto;
+	}
+	.nav-link,
+	.nav-trigger {
+		display: inline-flex;
+		align-items: center;
+		gap: 7px;
+		padding: 9px 13px;
+		border: 0;
+		border-radius: 10px;
+		background: transparent;
+		color: inherit;
+		font: inherit;
+		font-family: var(--font-secondary);
+		font-size: 13.5px;
+		font-weight: 500;
+		letter-spacing: -0.01em;
+		cursor: pointer;
+		transition: background 0.15s;
+	}
+	.nav-link:hover,
+	.nav-trigger:hover,
+	.nav-trigger[aria-expanded="true"] {
+		background: rgba(20, 20, 20, 0.06);
+	}
+	.nav-chevron {
+		width: 10px;
+		height: 7px;
+		transition: transform 0.18s;
+	}
+	.nav-trigger[aria-expanded="true"] .nav-chevron {
+		transform: rotate(180deg);
+	}
+	.nav-dropdown {
+		position: static;
+	}
+	.nav-mega {
+		position: absolute;
+		left: 0;
+		right: 0;
+		top: calc(100% + 10px);
+		padding: 20px;
+		border: 1px solid rgba(20, 20, 20, 0.08);
+		border-radius: 18px;
+		background: rgba(253, 253, 252, 0.97);
+		box-shadow: 0 24px 70px rgba(20, 24, 40, 0.16);
+		backdrop-filter: blur(22px);
+	}
+	.nav-mega[hidden] {
+		display: none;
+	}
+	.nav-mega__eyebrow {
+		margin: 0 0 12px 4px;
+		font-family: var(--font-secondary);
+		font-size: 11px;
+		letter-spacing: 0.18em;
+		text-transform: uppercase;
+		color: var(--muted);
+	}
+	.nav-mega__grid {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+		gap: 10px;
+	}
+	.nav-mega__card {
+		display: flex;
+		flex-direction: column;
+		gap: 12px;
+		min-height: 132px;
+		padding: 18px;
+		border: 1px solid rgba(20, 20, 20, 0.07);
+		border-radius: 13px;
+		background: #f5f5f3;
+		transition: background 0.15s, transform 0.15s;
+	}
+	.nav-mega__card:hover {
+		background: #efefec;
+		transform: translateY(-1px);
+	}
+	.nav-mega__icon {
+		display: grid;
+		place-items: center;
+		width: 30px;
+		height: 30px;
+		border: 1px solid rgba(20, 20, 20, 0.08);
+		border-radius: 8px;
+		background: #fbfbf9;
+		font-size: 17px;
+	}
+	.nav-mega__name {
+		font-family: var(--font-display);
+		font-size: 24px;
+		line-height: 1;
+	}
+	.nav-mega__desc {
+		font-family: var(--font-secondary);
+		font-size: 13px;
+		line-height: 1.45;
+		color: var(--muted);
+	}
+	.nav-mega__all {
+		display: inline-flex;
+		gap: 8px;
+		margin: 15px 4px 0;
+		font-family: var(--font-secondary);
+		font-size: 13px;
+		color: var(--muted);
+	}
+	.nav-mega__all:hover {
+		color: var(--ink);
+	}
+	.nav-actions {
+		display: flex;
+		align-items: center;
+		gap: 7px;
+		flex: none;
+	}
+	.nav-lang {
+		display: flex;
+		align-items: center;
+		gap: 1px;
+		padding: 3px;
+		border: 1px solid rgba(20, 20, 20, 0.08);
+		border-radius: 10px;
+	}
+	.nav-lang button {
+		padding: 5px 7px;
+		border: 0;
+		border-radius: 7px;
+		background: transparent;
+		color: var(--muted);
+		font-family: var(--font-secondary);
+		font-size: 10px;
+		font-weight: 600;
+		letter-spacing: 0.04em;
+		cursor: pointer;
+	}
+	.nav-lang button[aria-pressed="true"] {
+		background: var(--ink);
+		color: #fff;
+	}
+	.nav-cta {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		padding: 9px 15px;
+		border: 1px solid var(--ink);
+		border-radius: 10px;
+		background: var(--ink);
+		color: #fff;
+		font-family: var(--font-secondary);
+		font-size: 13px;
+		font-weight: 600;
+		white-space: nowrap;
+	}
+	.nav-cta--ghost {
+		border-color: rgba(20, 20, 20, 0.1);
+		background: #f4f4f1;
+		color: var(--ink);
+	}
+	.nav-burger {
+		display: none;
+		flex-direction: column;
+		justify-content: center;
+		gap: 5px;
+		width: 38px;
+		height: 38px;
+		padding: 0 10px;
+		border: 1px solid rgba(20, 20, 20, 0.1);
+		border-radius: 10px;
+		background: transparent;
+		cursor: pointer;
+	}
+	.nav-burger span {
+		display: block;
+		height: 1.5px;
+		background: var(--ink);
+	}
+	.nav-mobile {
+		position: absolute;
+		left: 0;
+		right: 0;
+		top: calc(100% + 10px);
+		display: grid;
+		gap: 18px;
+		padding: 18px;
+		border: 1px solid rgba(20, 20, 20, 0.08);
+		border-radius: 18px;
+		background: rgba(253, 253, 252, 0.98);
+		box-shadow: 0 24px 70px rgba(20, 24, 40, 0.16);
+	}
+	.nav-mobile[hidden] {
+		display: none;
+	}
+	.nav-mobile nav,
+	.nav-mobile__products {
+		display: grid;
+		gap: 4px;
+	}
+	.nav-mobile nav a,
+	.nav-mobile__products a {
+		padding: 9px 8px;
+		border-radius: 8px;
+		font-family: var(--font-secondary);
+		font-size: 14px;
+	}
+	.nav-mobile nav a:hover,
+	.nav-mobile__products a:hover {
+		background: rgba(20, 20, 20, 0.05);
+	}
+	.nav-mobile__products p {
+		margin: 0 0 2px 8px;
+		font-family: var(--font-secondary);
+		font-size: 10px;
+		letter-spacing: 0.16em;
+		text-transform: uppercase;
+		color: var(--muted);
+	}
+	.nav-mobile__cta {
+		padding: 11px 14px;
+		border-radius: 10px;
+		background: var(--ink);
+		color: #fff;
+		text-align: center;
+		font-family: var(--font-secondary);
+		font-size: 14px;
+		font-weight: 600;
+	}
+	@media (max-width: 920px) {
+		.nav-wrap {
+			top: 8px;
+		}
+		.nav-shell {
+			padding-left: 14px;
+		}
+		.nav-center,
+		.nav-actions > .nav-cta--ghost {
+			display: none;
+		}
+		.nav-burger {
+			display: flex;
+		}
+	}
+	@media (max-width: 560px) {
+		.nav-actions > .nav-cta {
+			display: none;
+		}
+		.nav-brand {
+			font-size: 21px;
+		}
+	}
+</style>

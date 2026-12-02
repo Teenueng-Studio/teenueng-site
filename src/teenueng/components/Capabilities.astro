@@ -1,20 +1,26 @@
 ---
-import { capabilities } from "../portfolio-data/content";
+import type { HomeView } from "../cms";
+
+interface Props {
+	capabilities: HomeView["capabilities"];
+}
+
+const { capabilities } = Astro.props;
 ---
 
 <section class="band wrap" aria-labelledby="cap-title">
-  <div class="band-head">
-    <h2 id="cap-title" data-key="capabilities.title">Capabilities</h2>
-  </div>
+	<div class="band-head">
+		<h2 id="cap-title">{capabilities.title}</h2>
+	</div>
 
-  <ul class="cap-list">
-    {
-      capabilities.map((capability, i) => (
-        <li data-reveal>
-          <span data-key={`capability.${i}`}>{capability}</span>
-          <span>{String(i + 1).padStart(2, "0")}</span>
-        </li>
-      ))
-    }
-  </ul>
+	<ul class="cap-list">
+		{
+			capabilities.items.map((capability, index) => (
+				<li data-reveal>
+					<span>{capability}</span>
+					<span>{String(index + 1).padStart(2, "0")}</span>
+				</li>
+			))
+		}
+	</ul>
 </section>

@@ -1,0 +1,63 @@
+---
+interface NavItem {
+	id: string;
+	title: string;
+}
+
+interface Group {
+	label: string;
+	items: NavItem[];
+}
+
+interface Props {
+	groups: Group[];
+	current?: string;
+	base?: string;
+}
+
+const { groups, current, base = "/docs" } = Astro.props;
+---
+
+<nav class="flex flex-col gap-7 text-[13px]" aria-label="Documentation">
+	<a
+		class:list={[
+			"font-medium transition-colors",
+			!current ? "text-brand-violet" : "text-foreground hover:text-brand-violet",
+		]}
+		href={base}
+	>
+		Overview
+	</a>
+	{
+		groups.map((group) => (
+			<div class="flex flex-col gap-2">
+				<p class="m-0 font-serif text-[13px] font-normal tracking-normal text-muted-foreground">
+					{group.label}
+				</p>
+				<ul class="m-0 flex list-none flex-col gap-0.5 p-0">
+					{group.items.map((item) => (
+						<li>
+							<a
+								class:list={[
+									"block rounded-md px-2 py-1.5 -ml-2 transition-colors",
+									item.id === current
+										? "bg-secondary font-medium text-foreground"
+										: "text-muted-foreground hover:bg-secondary/70 hover:text-foreground",
+								]}
+								href={`${base === "/" ? "" : base}/${item.id}`}
+							>
+								{item.title}
+							</a>
+						</li>
+					))}
+				</ul>
+			</div>
+		))
+	}
+	<a
+		class="mt-2 border-t border-border pt-4 text-muted-foreground transition-colors hover:text-foreground"
+		href="/huuk"
+	>
+		← Back to Huuk
+	</a>
+</nav>

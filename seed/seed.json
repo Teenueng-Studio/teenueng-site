@@ -11,7 +11,11 @@
 		"tagline": "Plan, review, publish and measure content in one calm workspace.",
 		"seo": {
 			"titleSeparator": "—"
-		}
+		},
+		"url": "https://www.teenueng.com",
+		"postsPerPage": 10,
+		"timezone": "Asia/Bangkok",
+		"staging": false
 	},
 	"blockTypes": [
 		{
@@ -817,7 +821,9 @@
 					}
 				}
 			],
-			"description": "Marketing pages for the Huuk site."
+			"description": "Marketing pages for the Huuk site.",
+			"group": "Website",
+			"sortOrder": 10
 		},
 		{
 			"slug": "docs",
@@ -872,6 +878,260 @@
 					"label": "Body",
 					"type": "portableText",
 					"searchable": true
+				}
+			],
+			"group": "Website",
+			"sortOrder": 20
+		},
+		{
+			"slug": "teenueng_pages",
+			"label": "Teenueng Pages",
+			"labelSingular": "Teenueng Page",
+			"description": "Home, product and design-system pages for the Teenueng studio site.",
+			"icon": "browser",
+			"urlPattern": "/{slug}",
+			"routable": true,
+			"titleField": "title",
+			"supports": [
+				"drafts",
+				"revisions",
+				"preview",
+				"seo"
+			],
+			"fields": [
+				{
+					"slug": "title",
+					"label": "Title",
+					"type": "string",
+					"required": true,
+					"searchable": true
+				},
+				{
+					"slug": "description",
+					"label": "Description",
+					"type": "text"
+				},
+				{
+					"slug": "content",
+					"label": "Page content (JSON)",
+					"type": "json",
+					"required": true
+				}
+			],
+			"group": "Website",
+			"sortOrder": 30
+		},
+		{
+			"slug": "posts",
+			"label": "Blog",
+			"labelSingular": "Post",
+			"description": "Essays, product notes and studio writing.",
+			"icon": "article",
+			"urlPattern": "/blog/{slug}",
+			"routable": true,
+			"titleField": "title",
+			"supports": [
+				"drafts",
+				"revisions",
+				"preview",
+				"search",
+				"seo"
+			],
+			"admin": {
+				"listColumns": [
+					"published_on",
+					"author"
+				]
+			},
+			"fields": [
+				{
+					"slug": "title",
+					"label": "Title",
+					"type": "string",
+					"required": true,
+					"searchable": true
+				},
+				{
+					"slug": "excerpt",
+					"label": "Excerpt",
+					"type": "text",
+					"searchable": true
+				},
+				{
+					"slug": "cover",
+					"label": "Cover image",
+					"type": "image"
+				},
+				{
+					"slug": "author",
+					"label": "Author",
+					"type": "string",
+					"defaultValue": "Teenueng"
+				},
+				{
+					"slug": "published_on",
+					"label": "Published at",
+					"type": "datetime",
+					"indexed": true
+				},
+				{
+					"slug": "body",
+					"label": "Body",
+					"type": "portableText",
+					"searchable": true
+				}
+			],
+			"group": "Content",
+			"sortOrder": 10
+		},
+		{
+			"slug": "announcements",
+			"label": "Announcements",
+			"labelSingular": "Announcement",
+			"description": "Version updates and release notes for Teenueng products.",
+			"icon": "megaphone",
+			"urlPattern": "/announcements/{slug}",
+			"routable": true,
+			"titleField": "title",
+			"supports": [
+				"drafts",
+				"revisions",
+				"preview",
+				"search",
+				"seo"
+			],
+			"admin": {
+				"listColumns": [
+					"release_version",
+					"released_at",
+					"channel"
+				]
+			},
+			"fields": [
+				{
+					"slug": "title",
+					"label": "Title",
+					"type": "string",
+					"required": true,
+					"searchable": true
+				},
+				{
+					"slug": "release_version",
+					"label": "Version",
+					"type": "string",
+					"required": true,
+					"indexed": true
+				},
+				{
+					"slug": "summary",
+					"label": "Summary",
+					"type": "text"
+				},
+				{
+					"slug": "released_at",
+					"label": "Released at",
+					"type": "datetime",
+					"indexed": true
+				},
+				{
+					"slug": "channel",
+					"label": "Channel",
+					"type": "select",
+					"defaultValue": "stable",
+					"validation": {
+						"options": [
+							"stable",
+							"beta"
+						]
+					}
+				},
+				{
+					"slug": "changes",
+					"label": "Changes",
+					"type": "repeater",
+					"validation": {
+						"subFields": [
+							{
+								"slug": "type",
+								"label": "Type",
+								"type": "select",
+								"required": true,
+								"options": [
+									"feature",
+									"improvement",
+									"fix"
+								]
+							},
+							{
+								"slug": "text",
+								"label": "Change",
+								"type": "string",
+								"required": true
+							}
+						]
+					}
+				},
+				{
+					"slug": "body",
+					"label": "Body",
+					"type": "portableText",
+					"searchable": true
+				}
+			],
+			"group": "Content",
+			"sortOrder": 20
+		},
+		{
+			"slug": "products",
+			"label": "Products",
+			"labelSingular": "Product",
+			"description": "The Teenueng product catalog used across the site.",
+			"icon": "package",
+			"group": "Products",
+			"sortOrder": 10,
+			"routable": false,
+			"titleField": "name",
+			"supports": [
+				"drafts",
+				"revisions",
+				"preview"
+			],
+			"admin": {
+				"listColumns": [
+					"sort_order",
+					"link"
+				]
+			},
+			"fields": [
+				{
+					"slug": "name",
+					"label": "Name",
+					"type": "string",
+					"required": true,
+					"searchable": true
+				},
+				{
+					"slug": "summary",
+					"label": "Summary",
+					"type": "text"
+				},
+				{
+					"slug": "content",
+					"label": "Product content (JSON)",
+					"type": "json",
+					"required": true
+				},
+				{
+					"slug": "link",
+					"label": "Product page link",
+					"type": "url"
+				},
+				{
+					"slug": "sort_order",
+					"label": "Order",
+					"type": "integer",
+					"defaultValue": 100,
+					"indexed": true
 				}
 			]
 		}
@@ -979,6 +1239,97 @@
 					"type": "custom",
 					"label": "Contact support",
 					"url": "mailto:support@teenueng.com"
+				}
+			]
+		},
+		{
+			"name": "teenueng_primary",
+			"label": "Teenueng Primary Navigation",
+			"items": [
+				{
+					"type": "custom",
+					"label": "Products",
+					"url": "/#work",
+					"children": [
+						{
+							"type": "custom",
+							"label": "Huuk",
+							"url": "/huuk"
+						},
+						{
+							"type": "custom",
+							"label": "Pugu",
+							"url": "/pugu"
+						},
+						{
+							"type": "custom",
+							"label": "Artibition",
+							"url": "/#work"
+						}
+					]
+				},
+				{
+					"type": "custom",
+					"label": "Docs",
+					"url": "/docs"
+				},
+				{
+					"type": "custom",
+					"label": "Blog",
+					"url": "/blog"
+				},
+				{
+					"type": "custom",
+					"label": "Announcements",
+					"url": "/announcements"
+				},
+				{
+					"type": "custom",
+					"label": "Open Huuk",
+					"url": "https://huuk.teenueng.com/",
+					"cssClasses": "button ghost"
+				},
+				{
+					"type": "custom",
+					"label": "Get in touch",
+					"url": "/#contact",
+					"cssClasses": "button"
+				}
+			]
+		},
+		{
+			"name": "teenueng_footer",
+			"label": "Teenueng Footer",
+			"items": [
+				{
+					"type": "custom",
+					"label": "Blog",
+					"url": "/blog"
+				},
+				{
+					"type": "custom",
+					"label": "Announcements",
+					"url": "/announcements"
+				},
+				{
+					"type": "custom",
+					"label": "Huuk",
+					"url": "/huuk"
+				},
+				{
+					"type": "custom",
+					"label": "Pugu",
+					"url": "/pugu"
+				},
+				{
+					"type": "custom",
+					"label": "Contact",
+					"url": "/#contact"
+				},
+				{
+					"type": "custom",
+					"label": "Docs",
+					"url": "/docs"
 				}
 			]
 		}
@@ -2189,6 +2540,856 @@
 							]
 						}
 					]
+				}
+			}
+		],
+		"teenueng_pages": [
+			{
+				"id": "teen-page-home",
+				"slug": "home",
+				"status": "published",
+				"data": {
+					"title": "Teenueng home",
+					"description": "Teenueng is an independent software studio in Thailand building calm tools for content creators and marketers.",
+					"content": {
+						"hero": {
+							"title": {
+								"en": "Software for content<br />creators and marketers.",
+								"th": "ซอฟต์แวร์สำหรับ<br />ครีเอเตอร์และนักการตลาดคอนเทนต์"
+							},
+							"lede": {
+								"en": "Teenueng is an independent software studio in Thailand, building calm, useful tools for content creators and marketers.",
+								"th": "Teenueng คือสตูดิโอซอฟต์แวร์อิสระในประเทศไทย ผู้สร้างเครื่องมือที่เรียบง่ายและใช้งานได้จริงสำหรับครีเอเตอร์และนักการตลาดคอนเทนต์"
+							},
+							"primaryLabel": {
+								"en": "Start a conversation",
+								"th": "เริ่มคุยกับเรา"
+							},
+							"primaryUrl": "#contact",
+							"secondaryLabel": {
+								"en": "See what we build",
+								"th": "ดูสิ่งที่เราสร้าง"
+							},
+							"secondaryUrl": "#work",
+							"note": {
+								"en": "The studio, at work.",
+								"th": "สตูดิโอของเรา กำลังทำงาน"
+							},
+							"figures": [
+								{
+									"name": "Pooh",
+									"behavior": "walk",
+									"x1": "3%",
+									"x2": "48%",
+									"dur": "15s",
+									"size": "84px"
+								},
+								{
+									"name": "Kaowat",
+									"behavior": "jump",
+									"x1": "76%",
+									"x2": "76%",
+									"dur": "1s",
+									"size": "84px"
+								}
+							]
+						},
+						"work": {
+							"title": {
+								"en": "What we build",
+								"th": "สิ่งที่เราสร้าง"
+							},
+							"products": [
+								{
+									"name": "Pugu",
+									"meta": {
+										"en": "Productivity · Second brain · AI",
+										"th": "เครื่องมือทำงาน · สมองที่สอง · AI"
+									},
+									"description": {
+										"en": "A private AI secretary that turns daily life into an RPG quest board: a structured database, a block-based editor, and an assistant that keeps your data entirely your own.",
+										"th": "เลขาส่วนตัว AI ที่เปลี่ยนชีวิตประจำวันให้เป็นกระดานเควสต์สไตล์ RPG: ฐานข้อมูลแบบมีโครงสร้าง เอดิเตอร์แบบบล็อก และผู้ช่วยที่เก็บข้อมูลของคุณไว้เป็นของคุณเองทั้งหมด"
+									},
+									"features": [
+										{
+											"en": "Private AI secretary",
+											"th": "เลขา AI ส่วนตัว"
+										},
+										{
+											"en": "RPG quest boards",
+											"th": "กระดานเควสต์ RPG"
+										},
+										{
+											"en": "Block-based editor",
+											"th": "เอดิเตอร์แบบบล็อก"
+										},
+										{
+											"en": "Webhooks & REST API",
+											"th": "Webhook และ REST API"
+										}
+									],
+									"alt": {
+										"en": "Pugu workspace configuration screen",
+										"th": "Pugu workspace configuration screen"
+									},
+									"imageKey": "pugu",
+									"href": "/pugu"
+								},
+								{
+									"name": "Huuk",
+									"meta": {
+										"en": "Productivity · Content planning",
+										"th": "เครื่องมือทำงาน · วางแผนคอนเทนต์"
+									},
+									"description": {
+										"en": "A bilingual content planner for Thai and English teams, rebuilt from a spreadsheet people already trusted: plan, review, measure, and budget in one place.",
+										"th": "เครื่องมือวางแผนคอนเทนต์สองภาษาไทยและอังกฤษ สร้างใหม่จากสเปรดชีตที่ทีมเชื่อถืออยู่แล้ว: วางแผน รีวิว วัดผล และคุมงบในที่เดียว"
+									},
+									"features": [
+										{
+											"en": "Monthly content planner",
+											"th": "วางแผนคอนเทนต์รายเดือน"
+										},
+										{
+											"en": "Smart calendar",
+											"th": "ปฏิทินอัตโนมัติ"
+										},
+										{
+											"en": "Feed review & approvals",
+											"th": "รีวิวฟีดและอนุมัติ"
+										},
+										{
+											"en": "Performance & budget",
+											"th": "วัดผลและงบประมาณ"
+										}
+									],
+									"alt": {
+										"en": "Huuk content planner application",
+										"th": "Huuk content planner application"
+									},
+									"imageKey": "huuk",
+									"href": "/huuk"
+								},
+								{
+									"name": "Artibition",
+									"meta": {
+										"en": "Community · Culture",
+										"th": "คอมมูนิตี้ · วัฒนธรรม"
+									},
+									"description": {
+										"en": "A global platform for discovering art exhibitions anywhere in the world, with a light publishing CMS and a bilingual public site quietly behind it.",
+										"th": "แพลตฟอร์มระดับโลกสำหรับค้นหานิทรรศการศิลปะได้ทุกที่ทั่วโลก พร้อมระบบ CMS เบา ๆ และเว็บสาธารณะสองภาษาที่ทำงานอยู่เบื้องหลัง"
+									},
+									"features": [
+										{
+											"en": "Discover exhibitions worldwide",
+											"th": "ค้นหานิทรรศการทั่วโลก"
+										},
+										{
+											"en": "Bilingual EN / TH",
+											"th": "สองภาษา EN / TH"
+										},
+										{
+											"en": "Publishing CMS",
+											"th": "ระบบ CMS สำหรับเผยแพร่"
+										},
+										{
+											"en": "Exhibition galleries",
+											"th": "แกลเลอรีนิทรรศการ"
+										}
+									],
+									"alt": {
+										"en": "Artibition exhibition discovery platform",
+										"th": "Artibition exhibition discovery platform"
+									},
+									"imageKey": "artibition"
+								}
+							]
+						},
+						"principles": {
+							"title": {
+								"en": "Why Teenueng",
+								"th": "ทำไมต้อง Teenueng"
+							},
+							"items": [
+								{
+									"title": {
+										"en": "Born from real content work",
+										"th": "เกิดจากงานคอนเทนต์จริง"
+									},
+									"body": {
+										"en": "Every product starts from how creators and marketers actually work: calendars, drafts, approvals, feeds, and budgets. We build the version they deserved.",
+										"th": "ทุกผลิตภัณฑ์เริ่มจากวิธีที่ครีเอเตอร์และนักการตลาดทำงานจริง ๆ: ปฏิทิน แดรฟต์ การอนุมัติ ฟีด และงบประมาณ เราสร้างเวอร์ชันที่พวกเขาควรได้"
+									}
+								},
+								{
+									"title": {
+										"en": "Small surface, whole job",
+										"th": "พื้นที่น้อย แต่งานครบ"
+									},
+									"body": {
+										"en": "Calm interfaces with sharp edges. We design the least software that does the entire job (plan, publish, measure), then stop.",
+										"th": "อินเทอร์เฟซที่สงบแต่คมชัด เราออกแบบซอฟต์แวร์ที่น้อยที่สุดแต่ทำงานได้ครบ (วางแผน เผยแพร่ วัดผล) แล้วหยุด"
+									}
+								},
+								{
+									"title": {
+										"en": "Own it, keep it fast",
+										"th": "เป็นเจ้าของ และเร็วเสมอ"
+									},
+									"body": {
+										"en": "Self-hostable stacks, honest engineering, and data that belongs to you, never rented from someone else.",
+										"th": "สแตกที่ self-host ได้ วิศวกรรมที่จริงใจ และข้อมูลที่เป็นของคุณ ไม่เช่าจากใคร"
+									}
+								}
+							]
+						},
+						"capabilities": {
+							"title": {
+								"en": "Capabilities",
+								"th": "ความสามารถ"
+							},
+							"items": [
+								{
+									"en": "Product design & design systems",
+									"th": "ออกแบบผลิตภัณฑ์และดีไซน์ซิสเต็ม"
+								},
+								{
+									"en": "Web engineering & front-end",
+									"th": "วิศวกรรมเว็บและฟรอนต์เอนด์"
+								},
+								{
+									"en": "APIs, data & backend",
+									"th": "API ข้อมูล และแบ็กเอนด์"
+								},
+								{
+									"en": "Self-hosting, deployment & operations",
+									"th": "Self-hosting, การดีพลอย และปฏิบัติการ"
+								}
+							]
+						},
+						"team": {
+							"title": {
+								"en": "Duo",
+								"th": "ดูโอ"
+							},
+							"members": [
+								{
+									"name": "Pooh",
+									"role": {
+										"en": "Founder · Full-Stack Developer · Product Producer",
+										"th": "ผู้ก่อตั้ง · นักพัฒนา Full-Stack · โปรดิวเซอร์ผลิตภัณฑ์"
+									},
+									"bio": {
+										"en": "Founder, full-stack developer, and product producer. Sets the direction and builds every product end to end.",
+										"th": "ผู้ก่อตั้ง นักพัฒนา Full-Stack และโปรดิวเซอร์ผลิตภัณฑ์ กำหนดทิศทางและสร้างทุกผลิตภัณฑ์ตั้งแต่ต้นจนจบ"
+									},
+									"photoKey": "pooh"
+								},
+								{
+									"name": "Kaowat",
+									"role": {
+										"en": "CEO · CFO · CMO · COO · CIO · CTO",
+										"th": "CEO · CFO · CMO · COO · CIO · CTO"
+									},
+									"bio": {
+										"en": "Runs the business side: strategy, finance, marketing, operations, and technology.",
+										"th": "ดูแลด้านธุรกิจทั้งหมด: กลยุทธ์ การเงิน การตลาด ปฏิบัติการ และเทคโนโลยี"
+									},
+									"photoKey": "kaowat"
+								}
+							]
+						},
+						"contact": {
+							"eyebrow": {
+								"en": "Contact",
+								"th": "ติดต่อ"
+							},
+							"title": {
+								"en": "Let's build something useful.",
+								"th": "มาสร้างสิ่งที่มีประโยชน์กันเถอะ"
+							},
+							"lede": {
+								"en": "Partnerships, product work, or just a good idea. We read everything.",
+								"th": "พาร์ตเนอร์ชิป งานโปรดักต์ หรือแค่ไอเดียดี ๆ เราอ่านทุกข้อความ"
+							},
+							"email": "info@teenueng.com",
+							"ctaLabel": {
+								"en": "Start a conversation",
+								"th": "เริ่มคุยกับเรา"
+							}
+						}
+					}
+				}
+			},
+			{
+				"id": "teen-page-pugu",
+				"slug": "pugu",
+				"status": "published",
+				"data": {
+					"title": "Pugu",
+					"description": "Pugu is a private AI secretary that turns daily life into an RPG quest board.",
+					"content": {
+						"product": {
+							"name": "Pugu",
+							"meta": {
+								"en": "Productivity · Second brain · AI",
+								"th": "เครื่องมือทำงาน · สมองที่สอง · AI"
+							},
+							"description": {
+								"en": "A private AI secretary that turns daily life into an RPG quest board: a structured database, a block-based editor, and an assistant that keeps your data entirely your own.",
+								"th": "เลขาส่วนตัว AI ที่เปลี่ยนชีวิตประจำวันให้เป็นกระดานเควสต์สไตล์ RPG: ฐานข้อมูลแบบมีโครงสร้าง เอดิเตอร์แบบบล็อก และผู้ช่วยที่เก็บข้อมูลของคุณไว้เป็นของคุณเองทั้งหมด"
+							},
+							"features": [
+								{
+									"en": "Private AI secretary",
+									"th": "เลขา AI ส่วนตัว"
+								},
+								{
+									"en": "RPG quest boards",
+									"th": "กระดานเควสต์ RPG"
+								},
+								{
+									"en": "Block-based editor",
+									"th": "เอดิเตอร์แบบบล็อก"
+								},
+								{
+									"en": "Webhooks & REST API",
+									"th": "Webhook และ REST API"
+								}
+							],
+							"alt": {
+								"en": "Pugu workspace configuration screen",
+								"th": "Pugu workspace configuration screen"
+							},
+							"imageKey": "pugu",
+							"href": "/pugu"
+						},
+						"siblingHref": "/huuk",
+						"siblingLabel": {
+							"en": "See Huuk →",
+							"th": "ดู Huuk →"
+						},
+						"featuresTitle": {
+							"en": "Features",
+							"th": "ฟีเจอร์"
+						},
+						"backLabel": {
+							"en": "Back to home",
+							"th": "กลับหน้าแรก"
+						},
+						"ctaLabel": {
+							"en": "Start a conversation",
+							"th": "เริ่มคุยกับเรา"
+						}
+					}
+				}
+			}
+		],
+		"posts": [
+			{
+				"id": "post-rebuilding-huuk",
+				"slug": "rebuilding-huuk-from-the-spreadsheet-up",
+				"status": "published",
+				"data": {
+					"title": "Rebuilding Huuk from the spreadsheet up",
+					"excerpt": "Why we started from the spreadsheet content teams already trusted, then rebuilt the workflow around it.",
+					"author": "Teenueng",
+					"body": [
+						{
+							"_type": "block",
+							"_key": "p0",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "p0s",
+									"text": "Huuk did not start with a blank canvas. It started with the spreadsheet content teams already used every month.",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "p1",
+							"style": "h2",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "p1s",
+									"text": "The monthly content planner",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "p2",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "p2s",
+									"text": "A spreadsheet is a shared language: rows are topics, columns are dates, owners, status and budget. We kept that language and replaced the fragile parts around it.",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "p3",
+							"style": "h2",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "p3s",
+									"text": "What changed",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "p4",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "p4s",
+									"text": "Planning, client review, publishing and performance now share the same data. A topic moves from idea to review to published without a second copy.",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "p5",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "p5s",
+									"text": "The result is less translation, fewer lost files, and a calendar the whole team can trust.",
+									"marks": []
+								}
+							]
+						}
+					],
+					"published_on": "2026-11-18T09:00:00.000Z"
+				}
+			},
+			{
+				"id": "post-calm-software",
+				"slug": "designing-calm-software-for-content-teams",
+				"status": "published",
+				"data": {
+					"title": "Designing calm software for content teams",
+					"excerpt": "A calm interface is not a quiet interface. It is one that makes the next action obvious.",
+					"author": "Teenueng",
+					"body": [
+						{
+							"_type": "block",
+							"_key": "c0",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "c0s",
+									"text": "Content work is full of small decisions. Calm software does not remove them; it gives each one a clear place.",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "c1",
+							"style": "h2",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "c1s",
+									"text": "Start with the month",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "c2",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "c2s",
+									"text": "The month is the shared unit of work. If the planner, the studio and the report disagree about the month, the team spends its energy reconciling instead of creating.",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "c3",
+							"style": "h2",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "c3s",
+									"text": "Make the state visible",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "c4",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "c4s",
+									"text": "Drafts, reviews, approvals and published states should be visible at a glance. The interface should answer “what needs me now?” before it asks for input.",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "c5",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "c5s",
+									"text": "That is the standard we use for Huuk: calm surfaces, sharp edges, and data that stays owned by the team.",
+									"marks": []
+								}
+							]
+						}
+					],
+					"published_on": "2026-11-25T09:00:00.000Z"
+				}
+			}
+		],
+		"announcements": [
+			{
+				"id": "ann-140",
+				"slug": "huuk-1-4-0",
+				"status": "published",
+				"data": {
+					"title": "Huuk 1.4.0",
+					"summary": "Announcements, cleaner reviews and a faster monthly planner.",
+					"released_at": "2026-11-30T09:00:00.000Z",
+					"channel": "stable",
+					"changes": [
+						{
+							"type": "feature",
+							"text": "Version announcements now live alongside the product."
+						},
+						{
+							"type": "improvement",
+							"text": "Review links load faster and keep their state after a refresh."
+						},
+						{
+							"type": "fix",
+							"text": "Fixed planner month navigation around year boundaries."
+						}
+					],
+					"body": [
+						{
+							"_type": "block",
+							"_key": "a0",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "a0s",
+									"text": "This release focuses on the loop between planning, review and shipping.",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "a1",
+							"style": "h2",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "a1s",
+									"text": "Version updates",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "a2",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "a2s",
+									"text": "Announcements are now part of the public site, with version, channel and a focused list of changes.",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "a3",
+							"style": "h2",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "a3s",
+									"text": "Planner and reviews",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "a4",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "a4s",
+									"text": "The monthly planner is faster, and review links survive refreshes without losing the current item.",
+									"marks": []
+								}
+							]
+						}
+					],
+					"release_version": "1.4.0"
+				}
+			},
+			{
+				"id": "ann-132",
+				"slug": "huuk-1-3-2",
+				"status": "published",
+				"data": {
+					"title": "Huuk 1.3.2",
+					"summary": "Publishing reliability and permission fixes.",
+					"released_at": "2026-11-20T09:00:00.000Z",
+					"channel": "stable",
+					"changes": [
+						{
+							"type": "improvement",
+							"text": "Publishing now retries transient network failures."
+						},
+						{
+							"type": "fix",
+							"text": "Fixed an edge case where editor permissions were not applied to new workspaces."
+						}
+					],
+					"body": [
+						{
+							"_type": "block",
+							"_key": "b0",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "b0s",
+									"text": "A small release focused on reliability in publishing and workspace permissions.",
+									"marks": []
+								}
+							]
+						}
+					],
+					"release_version": "1.3.2"
+				}
+			}
+		],
+		"products": [
+			{
+				"id": "product-pugu",
+				"slug": "pugu",
+				"status": "published",
+				"data": {
+					"name": "Pugu",
+					"summary": {
+						"en": "A private AI secretary that turns daily life into an RPG quest board: a structured database, a block-based editor, and an assistant that keeps your data entirely your own.",
+						"th": "เลขาส่วนตัว AI ที่เปลี่ยนชีวิตประจำวันให้เป็นกระดานเควสต์สไตล์ RPG: ฐานข้อมูลแบบมีโครงสร้าง เอดิเตอร์แบบบล็อก และผู้ช่วยที่เก็บข้อมูลของคุณไว้เป็นของคุณเองทั้งหมด"
+					},
+					"content": {
+						"name": "Pugu",
+						"meta": {
+							"en": "Productivity · Second brain · AI",
+							"th": "เครื่องมือทำงาน · สมองที่สอง · AI"
+						},
+						"description": {
+							"en": "A private AI secretary that turns daily life into an RPG quest board: a structured database, a block-based editor, and an assistant that keeps your data entirely your own.",
+							"th": "เลขาส่วนตัว AI ที่เปลี่ยนชีวิตประจำวันให้เป็นกระดานเควสต์สไตล์ RPG: ฐานข้อมูลแบบมีโครงสร้าง เอดิเตอร์แบบบล็อก และผู้ช่วยที่เก็บข้อมูลของคุณไว้เป็นของคุณเองทั้งหมด"
+						},
+						"features": [
+							{
+								"en": "Private AI secretary",
+								"th": "เลขา AI ส่วนตัว"
+							},
+							{
+								"en": "RPG quest boards",
+								"th": "กระดานเควสต์ RPG"
+							},
+							{
+								"en": "Block-based editor",
+								"th": "เอดิเตอร์แบบบล็อก"
+							},
+							{
+								"en": "Webhooks & REST API",
+								"th": "Webhook และ REST API"
+							}
+						],
+						"alt": {
+							"en": "Pugu workspace configuration screen",
+							"th": "Pugu workspace configuration screen"
+						},
+						"imageKey": "pugu",
+						"href": "/pugu"
+					},
+					"link": "/pugu",
+					"sort_order": 10
+				}
+			},
+			{
+				"id": "product-huuk",
+				"slug": "huuk",
+				"status": "published",
+				"data": {
+					"name": "Huuk",
+					"summary": {
+						"en": "A bilingual content planner for Thai and English teams, rebuilt from a spreadsheet people already trusted: plan, review, measure, and budget in one place.",
+						"th": "เครื่องมือวางแผนคอนเทนต์สองภาษาไทยและอังกฤษ สร้างใหม่จากสเปรดชีตที่ทีมเชื่อถืออยู่แล้ว: วางแผน รีวิว วัดผล และคุมงบในที่เดียว"
+					},
+					"content": {
+						"name": "Huuk",
+						"meta": {
+							"en": "Productivity · Content planning",
+							"th": "เครื่องมือทำงาน · วางแผนคอนเทนต์"
+						},
+						"description": {
+							"en": "A bilingual content planner for Thai and English teams, rebuilt from a spreadsheet people already trusted: plan, review, measure, and budget in one place.",
+							"th": "เครื่องมือวางแผนคอนเทนต์สองภาษาไทยและอังกฤษ สร้างใหม่จากสเปรดชีตที่ทีมเชื่อถืออยู่แล้ว: วางแผน รีวิว วัดผล และคุมงบในที่เดียว"
+						},
+						"features": [
+							{
+								"en": "Monthly content planner",
+								"th": "วางแผนคอนเทนต์รายเดือน"
+							},
+							{
+								"en": "Smart calendar",
+								"th": "ปฏิทินอัตโนมัติ"
+							},
+							{
+								"en": "Feed review & approvals",
+								"th": "รีวิวฟีดและอนุมัติ"
+							},
+							{
+								"en": "Performance & budget",
+								"th": "วัดผลและงบประมาณ"
+							}
+						],
+						"alt": {
+							"en": "Huuk content planner application",
+							"th": "Huuk content planner application"
+						},
+						"imageKey": "huuk",
+						"href": "/huuk"
+					},
+					"link": "/huuk",
+					"sort_order": 20
+				}
+			},
+			{
+				"id": "product-artibition",
+				"slug": "artibition",
+				"status": "published",
+				"data": {
+					"name": "Artibition",
+					"summary": {
+						"en": "A global platform for discovering art exhibitions anywhere in the world, with a light publishing CMS and a bilingual public site quietly behind it.",
+						"th": "แพลตฟอร์มระดับโลกสำหรับค้นหานิทรรศการศิลปะได้ทุกที่ทั่วโลก พร้อมระบบ CMS เบา ๆ และเว็บสาธารณะสองภาษาที่ทำงานอยู่เบื้องหลัง"
+					},
+					"content": {
+						"name": "Artibition",
+						"meta": {
+							"en": "Community · Culture",
+							"th": "คอมมูนิตี้ · วัฒนธรรม"
+						},
+						"description": {
+							"en": "A global platform for discovering art exhibitions anywhere in the world, with a light publishing CMS and a bilingual public site quietly behind it.",
+							"th": "แพลตฟอร์มระดับโลกสำหรับค้นหานิทรรศการศิลปะได้ทุกที่ทั่วโลก พร้อมระบบ CMS เบา ๆ และเว็บสาธารณะสองภาษาที่ทำงานอยู่เบื้องหลัง"
+						},
+						"features": [
+							{
+								"en": "Discover exhibitions worldwide",
+								"th": "ค้นหานิทรรศการทั่วโลก"
+							},
+							{
+								"en": "Bilingual EN / TH",
+								"th": "สองภาษา EN / TH"
+							},
+							{
+								"en": "Publishing CMS",
+								"th": "ระบบ CMS สำหรับเผยแพร่"
+							},
+							{
+								"en": "Exhibition galleries",
+								"th": "แกลเลอรีนิทรรศการ"
+							}
+						],
+						"alt": {
+							"en": "Artibition exhibition discovery platform",
+							"th": "Artibition exhibition discovery platform"
+						},
+						"imageKey": "artibition"
+					},
+					"link": "/artibition",
+					"sort_order": 30
+				}
+			},
+			{
+				"id": "product-aubaib",
+				"slug": "aubaib",
+				"status": "published",
+				"data": {
+					"name": "Aubaib",
+					"summary": "A self-hosted social space for rooms, realtime chat, friends and notifications. Live at room.teenueng.com.",
+					"content": {
+						"name": "Aubaib",
+						"meta": "Community · Rooms · Chat",
+						"description": "A self-hosted social space for rooms, realtime chat, friends and notifications. Live at room.teenueng.com.",
+						"features": [
+							"Domes & rooms",
+							"Realtime chat",
+							"Friends & notifications",
+							"Self-hosted"
+						],
+						"imageKey": "mock",
+						"alt": "Aubaib social space",
+						"href": "https://room.teenueng.com"
+					},
+					"link": "https://room.teenueng.com",
+					"sort_order": 40
 				}
 			}
 		]

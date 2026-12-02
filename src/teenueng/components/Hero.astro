@@ -1,45 +1,23 @@
 ---
+import type { HomeView } from "../cms";
 import Button from "./kit/Button.vue";
 
-interface Figure {
-  name: string;
-  behavior: "walk" | "jump";
-  x1: string;
-  x2: string;
-  dur: string;
-  size: string;
-  delay?: string;
+interface Props {
+  hero: HomeView["hero"];
 }
 
-const figures: Figure[] = [
-  { name: "Pooh", behavior: "walk", x1: "3%", x2: "48%", dur: "15s", size: "84px" },
-  {
-    name: "Kaowat",
-    behavior: "jump",
-    x1: "76%",
-    x2: "76%",
-    dur: "1s",
-    size: "84px",
-  },
-];
+const { hero } = Astro.props;
+const figures = hero.figures;
 ---
 
 <section class="hero" data-hero aria-labelledby="hero-title">
   <div class="wrap hero-grid">
     <div class="hero-copy">
-      <h1 id="hero-title" data-hero-item data-key="hero.title">
-        Software for content<br />
-        creators and marketers.
-      </h1>
-      <p class="lede" data-hero-item data-key="hero.lede">
-        Teenueng is an independent software studio in Thailand. We build calm,
-        useful tools for people who create and market content: planning,
-        publishing, and everything around it. Quiet interfaces, honest
-        engineering, data that stays yours.
-      </p>
+      <h1 id="hero-title" data-hero-item set:html={hero.title} />
+      <p class="lede" data-hero-item>{hero.lede}</p>
       <div class="cta-row" data-hero-item>
-        <Button variant="primary" href="#contact" data-key="cta.contact">Start a conversation</Button>
-        <Button variant="secondary" href="#work" data-key="cta.work">See what we build</Button>
+        <Button variant="primary" href={hero.primaryUrl}>{hero.primaryLabel}</Button>
+        <Button variant="secondary" href={hero.secondaryUrl}>{hero.secondaryLabel}</Button>
       </div>
     </div>
 
@@ -88,7 +66,7 @@ const figures: Figure[] = [
 
       <div class="hero-floor" aria-hidden="true"></div>
 
-      <p class="hero-space-note" data-key="hero.note">The studio, at work.</p>
+      <p class="hero-space-note">{hero.note}</p>
       <div class="hero-walk" aria-hidden="true">
         {
           figures.map((f) => (

@@ -1,0 +1,161 @@
+---
+import { getEmDashCollection } from "emdash";
+import { buttonVariants } from "@/components/ui/button";
+import { cn } from "@/lib/utils";
+import DocsSidebar from "../../teenueng/components/DocsSidebar.astro";
+import Layout from "../../teenueng/layouts/Layout.astro";
+
+const { entries, cacheHint } = await getEmDashCollection("docs");
+if (Astro.cache?.enabled) Astro.cache.set(cacheHint);
+
+const q = (Astro.url.searchParams.get("q") ?? "").trim().toLowerCase();
+const sorted = [...entries].sort(
+	(a, b) =>
+		(a.data.order ?? 100) - (b.data.order ?? 100) ||
+		a.data.title.localeCompare(b.data.title),
+);
+const groups = new Map<string, typeof sorted>();
+for (const entry of sorted) {
+	const section = entry.data.section?.trim() || "Guides";
+	const items = groups.get(section) ?? [];
+	items.push(entry);
+	groups.set(section, items);
+}
+const sidebarGroups = [...groups.entries()].map(([label, items]) => ({
+	label,
+	items: items.map((entry) => ({ id: entry.id, title: entry.data.title })),
+}));
+const visible = q
+	? sorted.filter((entry) =>
+			`${entry.data.title} ${entry.data.description ?? ""}`.toLowerCase().includes(q),
+		)
+	: sorted;
+
+const preferred = ["getting-started", "monthly-plan", "content-studio", "review-links"];
+const quickLinks = preferred
+	.map((slug) => sorted.find((entry) => entry.id === slug))
+	.filter((entry): entry is (typeof sorted)[number] => Boolean(entry));
+const accents = ["bg-brand-mint", "bg-brand-yellow", "bg-brand-pink", "bg-brand-violet"];
+const products = [
+	{ name: "Huuk", description: "Content planning, review links, publishing and performance.", href: "/huuk/docs", label: "Open Huuk docs" },
+	{ name: "Pugu", description: "A private AI secretary for daily life and personal systems.", href: "/pugu", label: "Visit Pugu" },
+	{ name: "Aubaib", description: "A self-hosted social space for rooms, chat and friends.", href: "https://room.teenueng.com", label: "Visit Aubaib" },
+];
+---
+
+<Layout
+	title="Documentation — Teenueng"
+	description="Guides for running content operations with Teenueng products: planning, review, publishing and measurement."
+	nav="docs"
+>
+	<div class="mx-auto grid w-full max-w-[1440px] gap-10 px-5 py-12 md:px-8 md:py-16 xl:grid-cols-[210px_minmax(0,1fr)_220px]">
+		<aside class="sticky top-[82px] hidden self-start xl:block">
+			<DocsSidebar groups={sidebarGroups} base="/docs" />
+		</aside>
+
+		<main class="min-w-0">
+			<div class="max-w-[760px]">
+				<h1 class="font-sans text-[40px] font-semibold leading-[1.1] tracking-[-0.04em]">Documentation</h1>
+				<p class="mt-4 text-xs leading-5 text-muted-foreground">
+					Short, practical guides for setting up a workspace, planning a month, running client reviews and measuring the result.
+				</p>
+			</div>
+
+			{q ? (
+				<section class="mt-10 max-w-[760px]">
+					<h2 class="font-sans text-2xl font-semibold">Search results</h2>
+					<p class="mt-1 text-xs text-muted-foreground">{visible.length} result(s) for “{q}”</p>
+					<div class="mt-5 grid gap-2">
+						{visible.map((entry) => (
+							<a class="rounded-xl border border-border bg-card p-4 transition-colors hover:bg-secondary/40" href={`/docs/${entry.id}`}>
+								<span class="block text-sm font-medium">{entry.data.title}</span>
+								{entry.data.description && <span class="mt-1 block text-sm text-muted-foreground">{entry.data.description}</span>}
+							</a>
+						))}
+					</div>
+				</section>
+			) : (
+				<>
+					<section id="quick-start" class="mt-12 scroll-mt-24">
+						<h2 class="font-sans text-2xl font-semibold tracking-[-0.02em]">Quick start</h2>
+						<div class="mt-5 grid gap-3 sm:grid-cols-2">
+							{quickLinks.map((entry, index) => (
+								<a class="group flex min-h-[150px] flex-col justify-between rounded-xl border border-border bg-card p-5 transition-colors hover:bg-secondary/40" href={`/docs/${entry.id}`}>
+									<span class={cn("block h-1 w-7 rounded-full", accents[index % accents.length])} />
+									<span>
+										<span class="block text-sm font-medium">{entry.data.title}</span>
+										{entry.data.description && <span class="mt-2 line-clamp-2 block text-sm leading-6 text-muted-foreground">{entry.data.description}</span>}
+									</span>
+								</a>
+							))}
+						</div>
+					</section>
+
+					<section id="all-guides" class="mt-14 scroll-mt-24">
+						<div class="flex items-end justify-between gap-4">
+							<h2 class="font-sans text-2xl font-semibold tracking-[-0.02em]">All guides</h2>
+							<a class="text-xs text-muted-foreground hover:text-foreground" href="/huuk/docs">Open Huuk docs →</a>
+						</div>
+						<div class="mt-5 grid gap-3 md:grid-cols-2">
+							{[...groups.entries()].map(([section, items], groupIndex) => (
+								<section class="rounded-xl border border-border bg-background p-5">
+									<div class="flex items-center gap-2">
+										<span class={cn("size-1.5 rounded-full", accents[groupIndex % accents.length])} />
+										<h3 class="font-sans text-base font-semibold">{section}</h3>
+									</div>
+									<ul class="mt-3 divide-y divide-border">
+										{items.map((entry) => (
+											<li>
+												<a class="flex items-center justify-between gap-3 py-2.5 text-sm text-muted-foreground transition-colors hover:text-brand-violet" href={`/docs/${entry.id}`}>
+													<span>{entry.data.title}</span>
+													<span>→</span>
+												</a>
+											</li>
+										))}
+									</ul>
+								</section>
+							))}
+						</div>
+					</section>
+
+					<section id="products" class="mt-14 scroll-mt-24">
+						<h2 class="font-sans text-2xl font-semibold tracking-[-0.02em]">Products</h2>
+						<div class="mt-5 grid gap-3 md:grid-cols-3">
+							{products.map((product, index) => (
+								<a class="group flex flex-col rounded-xl border border-border bg-card p-5 transition-colors hover:border-brand-pink/40 hover:bg-secondary/30" href={product.href}>
+									<span class={cn("mb-5 block h-1 w-7 rounded-full", accents[index % accents.length])} />
+									<span class="font-sans text-base font-semibold">{product.name}</span>
+									<span class="mt-2 flex-1 text-sm leading-6 text-muted-foreground">{product.description}</span>
+									<span class="mt-4 text-xs font-medium text-muted-foreground group-hover:text-foreground">{product.label} →</span>
+								</a>
+							))}
+						</div>
+					</section>
+
+					<section id="help" class="mt-14 scroll-mt-24 rounded-xl border border-border bg-secondary/20 p-6">
+						<h2 class="font-sans text-2xl font-semibold tracking-[-0.02em]">Need help?</h2>
+						<p class="mt-2 max-w-xl text-xs leading-5 text-muted-foreground">
+							If something is missing, talk to us and we will point you to the right guide.
+						</p>
+						<a class={cn(buttonVariants({ variant: "outline" }), "mt-5")} href="/#contact">Contact Teenueng</a>
+					</section>
+				</>
+			)}
+		</main>
+
+		<aside class="sticky top-[82px] hidden self-start xl:block">
+			<div class="text-[11px] font-semibold uppercase tracking-[0.14em] text-muted-foreground">On this page</div>
+			<nav class="mt-3 flex flex-col gap-2 text-[13px] text-muted-foreground" aria-label="On this page">
+				<a class="hover:text-foreground" href="#quick-start">Quick start</a>
+				<a class="hover:text-foreground" href="#all-guides">All guides</a>
+				<a class="hover:text-foreground" href="#products">Products</a>
+				<a class="hover:text-foreground" href="#help">Need help?</a>
+			</nav>
+			<div class="mt-8 rounded-xl border border-border bg-secondary/30 p-5">
+				<p class="font-sans text-sm font-semibold">Open Huuk</p>
+				<p class="mt-2 text-xs leading-5 text-muted-foreground">The content planner for teams that publish every week.</p>
+				<a class="mt-4 inline-flex h-8 items-center rounded-md bg-primary px-3 text-xs font-medium text-primary-foreground" href="https://huuk.teenueng.com">Open Huuk →</a>
+			</div>
+		</aside>
+	</div>
+</Layout>

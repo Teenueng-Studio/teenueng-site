@@ -1,4 +1,5 @@
 import cloudflare from "@astrojs/cloudflare";
+import tailwindcss from "@tailwindcss/vite";
 import react from "@astrojs/react";
 import vue from "@astrojs/vue";
 import { d1, r2 } from "@emdash-cms/cloudflare";
@@ -17,6 +18,7 @@ export default defineConfig({
 		responsiveStyles: true,
 	},
 	vite: {
+		plugins: [tailwindcss()],
 		css: {
 			// Keep light-dark() native so the footer theme switcher works in
 			// production. For older browsers, Lightning CSS otherwise rewrites

@@ -1,5 +1,5 @@
 ---
-import { decodeSlug, getEmDashEntry } from "emdash";
+import { decodeSlug, getEmDashEntry, getSeoMeta } from "emdash";
 import { PortableText } from "emdash/ui";
 import DocsLayout from "../../../layouts/DocsLayout.astro";
 
@@ -9,7 +9,12 @@ if (!slug) return Astro.rewrite("/404");
 const { entry } = await getEmDashEntry("docs", slug);
 if (!entry) return Astro.rewrite("/404");
 
-const { title, description, section, body } = entry.data;
+const { title, description, body } = entry.data;
+const seo = getSeoMeta(entry, {
+	siteUrl: Astro.url.origin,
+	path: Astro.url.pathname,
+	defaultDescription: description,
+});
 ---
 
 <DocsLayout
@@ -17,13 +22,13 @@ const { title, description, section, body } = entry.data;
 	description={description}
 	currentSlug={entry.id}
 	content={{ collection: "docs", id: entry.data.id, slug: entry.id }}
+	seo={seo}
 >
-	<header class="docs-header">
-		{section && <p class="eyebrow">{section}</p>}
-		<h1 class="display">{title}</h1>
-		{description && <p class="docs-lead">{description}</p>}
+	<header class="flex max-w-3xl flex-col gap-4">
+		<h1 class="text-balance text-[clamp(44px,6vw,76px)] leading-[0.96]">{title}</h1>
+		{description && <p class="max-w-2xl text-[15px] leading-7 text-muted-foreground">{description}</p>}
 	</header>
-	<div class="docs-prose">
+	<div class="mt-10 max-w-[720px] text-[17px] leading-8 text-muted-foreground [&_a]:text-foreground [&_a]:underline [&_a]:underline-offset-4 [&_blockquote]:border-l-2 [&_blockquote]:border-border [&_blockquote]:pl-5 [&_h2]:mt-12 [&_h2]:font-serif [&_h2]:text-4xl [&_h2]:leading-none [&_h2]:text-foreground [&_h3]:mt-8 [&_h3]:text-2xl [&_h3]:text-foreground [&_li]:mt-2 [&_ol]:mt-5 [&_ol]:list-decimal [&_ol]:pl-5 [&_p]:mt-5 [&_strong]:text-foreground [&_ul]:mt-5 [&_ul]:list-disc [&_ul]:pl-5">
 		<PortableText value={body ?? []} />
 	</div>
 </DocsLayout>

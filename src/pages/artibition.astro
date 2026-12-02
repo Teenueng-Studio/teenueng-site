@@ -1,0 +1,48 @@
+---
+import { getEmDashEntry, getSeoMeta } from "emdash";
+import { productPageView } from "../teenueng/cms";
+import ProductLanding from "../teenueng/components/ProductLanding.astro";
+import Layout from "../teenueng/layouts/Layout.astro";
+
+const lang = "en" as const;
+const { entry, cacheHint } = await getEmDashEntry("products", "artibition");
+if (Astro.cache?.enabled) Astro.cache.set(cacheHint);
+if (!entry) return Astro.rewrite("/404");
+
+const view = productPageView(
+	{
+		product: entry.data.content,
+		siblingHref: "/huuk",
+		siblingLabel: "See Huuk →",
+		featuresTitle: "Features",
+		backLabel: "Back to home",
+		ctaLabel: "Start a conversation",
+	},
+	lang,
+);
+const title = "Artibition — exhibition discovery by Teenueng";
+const description =
+	view.product.description ||
+	"A global platform for discovering art exhibitions anywhere in the world.";
+const seo = getSeoMeta(entry, {
+	siteUrl: Astro.url.origin,
+	path: Astro.url.pathname,
+	defaultTitle: "Artibition — exhibition discovery",
+	defaultDescription: description,
+});
+---
+
+<Layout
+	title={title}
+	description={description}
+	seo={seo}
+	content={{ collection: "products", id: entry.data.id, slug: entry.id }}
+>
+	<ProductLanding
+		page={view}
+		links={[
+			{ label: "See Huuk", href: "/huuk" },
+			{ label: "See Pugu", href: "/pugu" },
+		]}
+	/>
+</Layout>

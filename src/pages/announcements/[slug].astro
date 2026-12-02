@@ -1,0 +1,67 @@
+---
+import { decodeSlug, getEmDashEntry, getSeoMeta } from "emdash";
+import { PortableText } from "emdash/ui";
+import Layout from "../../teenueng/layouts/Layout.astro";
+
+const slug = decodeSlug(Astro.params.slug);
+if (!slug) return Astro.rewrite("/404");
+
+const { entry, cacheHint } = await getEmDashEntry("announcements", slug);
+if (!entry) return Astro.rewrite("/404");
+if (Astro.cache?.enabled) Astro.cache.set(cacheHint);
+
+const releasedTime = entry.data.released_at ?? null;
+const seo = getSeoMeta(entry, {
+	siteUrl: Astro.url.origin,
+	path: Astro.url.pathname,
+	defaultDescription: entry.data.summary,
+});
+const formatDate = (value: string | null | undefined) =>
+	value
+		? new Intl.DateTimeFormat("en", { day: "numeric", month: "long", year: "numeric" }).format(
+				new Date(value),
+			)
+		: "";
+---
+
+<Layout
+	title={seo.title}
+	description={seo.description ?? entry.data.summary ?? ""}
+	seo={seo}
+	pageType="article"
+	articleMeta={{ publishedTime: releasedTime, modifiedTime: releasedTime, author: "Teenueng" }}
+	content={{ collection: "announcements", id: entry.data.id, slug: entry.id }}
+>
+	<article class="mx-auto w-full max-w-[860px] px-5 pb-24 pt-32 md:px-8 md:pt-40">
+		<a class="text-sm text-muted-foreground underline-offset-4 hover:text-foreground hover:underline" href="/announcements">
+			← All announcements
+		</a>
+		<header class="mt-8 flex flex-col gap-4">
+			<h1 class="text-balance text-[clamp(44px,6vw,76px)] leading-[0.96]">{entry.data.title}</h1>
+			{entry.data.summary && <p class="max-w-2xl text-[16px] leading-7 text-muted-foreground">{entry.data.summary}</p>}
+			<p class="text-sm text-muted-foreground">Version {entry.data.release_version} · {entry.data.channel ?? "stable"} · {formatDate(releasedTime)}</p>
+		</header>
+
+		{entry.data.changes && entry.data.changes.length > 0 && (
+			<section class="mt-10 rounded-2xl border border-border bg-card p-6 md:p-8">
+				<h2 class="font-serif text-3xl leading-none">Changes in {entry.data.release_version}</h2>
+				<ul class="mt-6 grid gap-3">
+					{entry.data.changes.map((change) => (
+						<li class="flex items-baseline gap-3 text-sm text-muted-foreground">
+							<span class="shrink-0 rounded-full border border-border px-2 py-0.5 text-[10px] uppercase tracking-[0.08em]">
+								{change.type}
+							</span>
+							<span>{change.text}</span>
+						</li>
+					))}
+				</ul>
+			</section>
+		)}
+
+		{entry.data.body && entry.data.body.length > 0 && (
+			<div class="mt-10 text-[17px] leading-8 text-muted-foreground [&_a]:text-foreground [&_a]:underline [&_a]:underline-offset-4 [&_h2]:mt-12 [&_h2]:font-serif [&_h2]:text-4xl [&_h2]:leading-none [&_h2]:text-foreground [&_p]:mt-5 [&_strong]:text-foreground">
+				<PortableText value={entry.data.body} />
+			</div>
+		)}
+	</article>
+</Layout>

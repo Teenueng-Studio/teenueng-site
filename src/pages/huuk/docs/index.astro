@@ -19,26 +19,27 @@ for (const entry of sorted) {
 ---
 
 <DocsLayout title="Documentation" description="Guides for planning, publishing, reviewing and measuring content with Huuk.">
-	<header class="docs-header">
-		<p class="eyebrow">Documentation</p>
-		<h1 class="display">How Huuk works</h1>
-		<p class="docs-lead">
-			Short, practical guides for setting up a workspace, planning a month, running client reviews and
-			measuring the result.
+	<header class="flex max-w-3xl flex-col gap-4">
+		<h1 class="text-balance text-[clamp(44px,6vw,76px)] leading-[0.96]">How Huuk works</h1>
+		<p class="max-w-2xl text-[15px] leading-7 text-muted-foreground">
+			Short, practical guides for setting up a workspace, planning a month, running client reviews and measuring the result.
 		</p>
 	</header>
 
-	<div class="docs-home">
+	<div class="mt-14 flex flex-col gap-12">
 		{
 			[...groups.entries()].map(([section, items]) => (
-				<section class="docs-home__section">
-					<h2>{section}</h2>
-					<div class="docs-home__grid">
+				<section>
+					<h2 class="font-serif text-3xl leading-none">{section}</h2>
+					<div class="mt-5 grid gap-3 sm:grid-cols-2">
 						{items.map((entry) => (
-							<a class="docs-card" href={`${base}docs/${entry.id}`}>
-								<span class="docs-card__title">{entry.data.title}</span>
+							<a
+								class="flex flex-col gap-2 rounded-xl border border-border bg-card p-5 transition-colors hover:bg-secondary/40"
+								href={`${base}docs/${entry.id}`}
+							>
+								<span class="text-[15px] font-medium">{entry.data.title}</span>
 								{entry.data.description && (
-									<span class="docs-card__description">{entry.data.description}</span>
+									<span class="text-sm leading-6 text-muted-foreground">{entry.data.description}</span>
 								)}
 							</a>
 						))}
@@ -48,52 +49,3 @@ for (const entry of sorted) {
 		}
 	</div>
 </DocsLayout>
-
-<style>
-	.docs-home {
-		display: flex;
-		flex-direction: column;
-		gap: 36px;
-	}
-	.docs-home__section h2 {
-		margin: 0 0 14px;
-		font-family: var(--font-display);
-		font-size: 28px;
-		font-weight: 400;
-		color: var(--color-text);
-	}
-	.docs-home__grid {
-		display: grid;
-		grid-template-columns: repeat(2, minmax(0, 1fr));
-		gap: 12px;
-	}
-	.docs-card {
-		display: flex;
-		flex-direction: column;
-		gap: 6px;
-		padding: 18px;
-		border: 1px solid var(--color-border);
-		border-radius: 16px;
-		background: var(--color-surface);
-		text-decoration: none;
-		transition: border-color 0.15s, transform 0.15s;
-	}
-	.docs-card:hover {
-		border-color: var(--color-border-strong);
-		transform: translateY(-2px);
-	}
-	.docs-card__title {
-		font-weight: 600;
-		color: var(--color-text);
-	}
-	.docs-card__description {
-		font-size: 14px;
-		line-height: 1.5;
-		color: var(--color-text-secondary);
-	}
-	@media (max-width: 700px) {
-		.docs-home__grid {
-			grid-template-columns: minmax(0, 1fr);
-		}
-	}
-</style>

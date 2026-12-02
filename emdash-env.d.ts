@@ -5,6 +5,75 @@
 
 import type { BylineSummary, ContentBylineCredit, TaxonomyTerm, PortableTextBlock } from "emdash";
 
+export interface Product {
+  id: string;
+  slug: string | null;
+  status: string;
+  name: string;
+  summary?: string;
+  content?: unknown;
+  link?: string;
+  sort_order?: number;
+  createdAt: Date;
+  updatedAt: Date;
+  publishedAt: Date | null;
+  byline?: BylineSummary | null;
+  bylines?: ContentBylineCredit[];
+  terms?: Record<string, TaxonomyTerm[]>;
+}
+
+export interface TeenuengPage {
+  id: string;
+  slug: string | null;
+  status: string;
+  title: string;
+  description?: string;
+  content?: unknown;
+  createdAt: Date;
+  updatedAt: Date;
+  publishedAt: Date | null;
+  byline?: BylineSummary | null;
+  bylines?: ContentBylineCredit[];
+  terms?: Record<string, TaxonomyTerm[]>;
+}
+
+export interface Post {
+  id: string;
+  slug: string | null;
+  status: string;
+  title: string;
+  excerpt?: string;
+  cover?: { id: string; src?: string; alt?: string; width?: number; height?: number } | null;
+  author?: string;
+  published_on?: string;
+  body?: PortableTextBlock[];
+  createdAt: Date;
+  updatedAt: Date;
+  publishedAt: Date | null;
+  byline?: BylineSummary | null;
+  bylines?: ContentBylineCredit[];
+  terms?: Record<string, TaxonomyTerm[]>;
+}
+
+export interface Announcement {
+  id: string;
+  slug: string | null;
+  status: string;
+  title: string;
+  release_version: string;
+  summary?: string;
+  released_at?: string;
+  channel?: "stable" | "beta";
+  changes?: { type: "feature" | "improvement" | "fix"; text: string }[];
+  body?: PortableTextBlock[];
+  createdAt: Date;
+  updatedAt: Date;
+  publishedAt: Date | null;
+  byline?: BylineSummary | null;
+  bylines?: ContentBylineCredit[];
+  terms?: Record<string, TaxonomyTerm[]>;
+}
+
 export interface Doc {
   id: string;
   slug: string | null;
@@ -190,5 +259,9 @@ declare module "emdash" {
   interface EmDashCollections {
     docs: Doc;
     pages: Page;
+    teenueng_pages: TeenuengPage;
+    posts: Post;
+    announcements: Announcement;
+    products: Product;
   }
 }

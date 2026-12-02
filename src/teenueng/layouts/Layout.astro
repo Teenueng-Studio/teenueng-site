@@ -1,76 +1,133 @@
 ---
-import "@fontsource/tinos/400.css";
-import "@fontsource/tinos/400-italic.css";
-import "@fontsource/tinos/700.css";
 import "@fontsource-variable/inter";
-import "../styles/global.css";
-import "../styles/kit.css";
+import { getEmDashCollection, getMenuWithCacheHint, getSiteSettingsWithCacheHint } from "emdash";
+import { createPublicPageContext } from "emdash/page";
+import { EmDashBodyEnd, EmDashBodyStart, EmDashHead } from "emdash/ui";
+import DocsHeader from "../components/DocsHeader.astro";
+import Footer from "../components/Footer.astro";
+import Navbar from "../components/Navbar";
+import "../../styles/shadcn.css";
 
-interface Props {
-  title: string;
-  description: string;
+interface SeoProps {
+	title?: string | null;
+	description?: string | null;
+	ogTitle?: string | null;
+	ogDescription?: string | null;
+	ogImage?: string | null;
+	canonical?: string | null;
+	robots?: string | null;
 }
 
-const { title, description } = Astro.props;
+interface Props {
+	title: string;
+	description: string;
+	seo?: SeoProps | null;
+	content?: { collection: string; id: string; slug?: string | null };
+	pageType?: "website" | "article";
+	nav?: "site" | "docs";
+	articleMeta?: {
+		publishedTime?: string | null;
+		modifiedTime?: string | null;
+		author?: string | null;
+	};
+}
+
+const {
+	title,
+	description,
+	seo = null,
+	content,
+	pageType = "website",
+	articleMeta,
+	nav = "site",
+} = Astro.props;
+const SITE_NAME = "Teenueng";
+const [settingsResult, menuResult, footerResult, productResult] = await Promise.all([
+	getSiteSettingsWithCacheHint(),
+	getMenuWithCacheHint("teenueng_primary"),
+	getMenuWithCacheHint("teenueng_footer"),
+	getEmDashCollection("products"),
+]);
+
+if (Astro.cache?.enabled) {
+	for (const result of [settingsResult, menuResult, footerResult, productResult]) {
+		Astro.cache.set(result.cacheHint);
+	}
+}
+
+const titleSeparator = settingsResult.data.seo?.titleSeparator?.trim() || "—";
+const pageTitle = seo?.title?.trim() || title;
+const fullTitle = pageTitle.includes(SITE_NAME)
+	? pageTitle
+	: `${pageTitle} ${titleSeparator} ${SITE_NAME}`;
+const resolvedDescription =
+	seo?.description?.trim() || description || settingsResult.data.tagline?.trim() || undefined;
+const canonical = seo?.canonical || Astro.url.href;
+const navItems = menuResult.data?.items ?? [];
+const footerItems = footerResult.data?.items ?? [];
+const productCards = [...productResult.entries]
+	.sort((a, b) => (a.data.sort_order ?? 100) - (b.data.sort_order ?? 100))
+	.map((entry) => {
+		const view = {
+			name: entry.data.name,
+			description:
+				typeof entry.data.content === "object" && entry.data.content
+					? (entry.data.content as { description?: { en?: string; th?: string } }).description
+					: undefined,
+			href: entry.data.link || "/#work",
+		};
+		const text =
+			typeof view.description === "string"
+				? view.description
+				: view.description?.en || "";
+		return { name: view.name, description: text, href: view.href };
+	});
+
+const pageCtx = createPublicPageContext({
+	Astro,
+	kind: content ? "content" : "custom",
+	pageType,
+	title: fullTitle,
+	pageTitle,
+	description: resolvedDescription,
+	canonical,
+	image: seo?.ogImage,
+	content,
+	seo: {
+		ogTitle: seo?.ogTitle ?? pageTitle,
+		ogDescription: seo?.ogDescription ?? resolvedDescription,
+		ogImage: seo?.ogImage,
+		robots: seo?.robots,
+	},
+	articleMeta,
+	siteName: SITE_NAME,
+	siteUrl: Astro.url.origin,
+});
 ---
 
 <!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>{title}</title>
-    <meta name="description" content={description} />
-    <meta name="theme-color" content="#000000" />
-    <link rel="canonical" href={Astro.url.href} />
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <meta property="og:title" content={title} />
-    <meta property="og:description" content={description} />
-    <meta property="og:type" content="website" />
-    <script is:inline>
-      document.documentElement.classList.add("js");
-    </script>
-  </head>
-  <body>
-    <slot />
-
-    <script>
-      import { dict, type Lang } from "../portfolio-data/i18n";
-
-      const STORAGE_KEY = "teenueng-lang";
-      const year = String(new Date().getFullYear());
-
-      const apply = (lang: Lang) => {
-        document.documentElement.lang = lang;
-        document.querySelectorAll<HTMLElement>("[data-key]").forEach((el) => {
-          const entry = dict[el.dataset.key ?? ""];
-          if (!entry) return;
-          el.innerHTML = entry[lang].replace(/\{year\}/g, year);
-        });
-        document.querySelectorAll<HTMLButtonElement>("[data-lang]").forEach((btn) => {
-          const active = btn.dataset.lang === lang;
-          btn.setAttribute("aria-pressed", String(active));
-        });
-        try {
-          localStorage.setItem(STORAGE_KEY, lang);
-        } catch {
-          /* ignore */
-        }
-      };
-
-      let saved: Lang = "en";
-      try {
-        const stored = localStorage.getItem(STORAGE_KEY);
-        if (stored === "en" || stored === "th") saved = stored;
-      } catch {
-        /* ignore */
-      }
-
-      apply(saved);
-
-      document.querySelectorAll<HTMLButtonElement>("[data-lang]").forEach((btn) => {
-        btn.addEventListener("click", () => apply(btn.dataset.lang as Lang));
-      });
-    </script>
-  </body>
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<title>{fullTitle}</title>
+		<EmDashHead page={pageCtx} />
+		<meta name="theme-color" content="#fbfbf9" />
+		<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+	</head>
+	<body class="min-h-screen bg-background text-foreground">
+		<EmDashBodyStart page={pageCtx} />
+		<a
+			href="#main"
+			class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-primary focus:px-4 focus:py-2 focus:text-sm focus:text-primary-foreground"
+		>
+			Skip to content
+		</a>
+		{nav === "docs" ? <DocsHeader /> : <Navbar client:load items={navItems} products={productCards} brand={SITE_NAME} />}
+		<main id="main">
+			<slot />
+		</main>
+		<Footer items={footerItems} siteTitle={SITE_NAME} />
+		<EmDashBodyEnd page={pageCtx} />
+	</body>
 </html>

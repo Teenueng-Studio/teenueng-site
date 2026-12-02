@@ -1,75 +1,249 @@
 ---
-export const prerender = true;
+import { getEmDashCollection, getEmDashEntry, getSeoMeta } from "emdash";
+import { buttonVariants } from "@/components/ui/button";
+import { homeView, productPageView } from "../teenueng/cms";
+import ProductShowcase from "../teenueng/components/ProductShowcase.astro";
 import Layout from "../teenueng/layouts/Layout.astro";
-import Header from "../teenueng/components/Header.astro";
-import Hero from "../teenueng/components/Hero.astro";
-import Work from "../teenueng/components/Work.astro";
-import Principles from "../teenueng/components/Principles.astro";
-import Capabilities from "../teenueng/components/Capabilities.astro";
-import Team from "../teenueng/components/Team.astro";
-import Contact from "../teenueng/components/Contact.astro";
-import Footer from "../teenueng/components/Footer.astro";
+
+const lang = "en" as const;
+const [{ entry, cacheHint }, productResult] = await Promise.all([
+	getEmDashEntry("teenueng_pages", "home"),
+	getEmDashCollection("products"),
+]);
+if (Astro.cache?.enabled) {
+	Astro.cache.set(cacheHint);
+	Astro.cache.set(productResult.cacheHint);
+}
+
+const view = homeView(entry?.data.content, lang);
+const products = [...productResult.entries]
+	.sort((a, b) => (a.data.sort_order ?? 100) - (b.data.sort_order ?? 100))
+	.map((product) => {
+		const card = productPageView({ product: product.data.content }, lang).product;
+		return { ...card, href: product.data.link || card.href };
+	});
+const workProducts = products.length > 0 ? products : view.work.products;
+const title = "Teenueng: Software for content creators & marketers";
+const description =
+	"Teenueng is an independent software studio in Thailand. We build calm, useful tools for content creators and content marketers: planning, publishing, and everything around it.";
+const seo = entry
+	? getSeoMeta(entry, {
+			siteUrl: Astro.url.origin,
+			path: Astro.url.pathname,
+			defaultTitle: "Software for content creators & marketers",
+			defaultDescription: entry.data.description || description,
+		})
+	: null;
 ---
 
 <Layout
-  title="Teenueng: Software for content creators & marketers"
-  description="Teenueng is an independent software studio in Thailand. We build calm, useful tools for content creators and content marketers: planning, publishing, and everything around it."
+	title={title}
+	description={description}
+	seo={seo}
+	content={entry ? { collection: "teenueng_pages", id: entry.data.id, slug: entry.id } : undefined}
 >
-  <a class="skip" href="#contact" data-key="a11y.skip">Skip to contact</a>
+	<section class="relative overflow-hidden">
+		<div class="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[760px] bg-[linear-gradient(180deg,transparent_52%,#ffffff_100%),radial-gradient(ellipse_at_0%_0%,#20E6AE_0%,transparent_42%),radial-gradient(ellipse_at_100%_0%,#FAD43D_0%,transparent_42%),radial-gradient(ellipse_at_0%_100%,#ED2DA4_0%,transparent_42%),radial-gradient(ellipse_at_100%_100%,#610CE1_0%,transparent_42%)]"></div>
+		<div class="mx-auto flex w-full max-w-[1240px] flex-col items-center px-5 pt-32 text-center md:px-8 md:pt-40">
+			<h1
+				class="max-w-[930px] text-balance font-serif text-[clamp(48px,8.2vw,104px)] leading-[0.94] tracking-[-0.045em]"
+				aria-label="Software for content creators and marketers."
+			>
+				<span class="sr-only">Software for content creators and marketers.</span>
+				<span aria-hidden="true" class="block">
+					<span class="block font-sans font-normal tracking-[-0.045em] text-foreground">Software for</span>
+					<span class="hero-rotator">
+						<span class="hero-rotator__track">
+							<span>content creators.</span>
+							<span>marketers.</span>
+							<span>content creators.</span>
+						</span>
+					</span>
+				</span>
+			</h1>
+			<p class="mt-7 max-w-[960px] text-balance text-[15px] leading-7 text-muted-foreground md:text-[17px]">
+				{view.hero.lede}
+			</p>
+			<div class="mt-8 flex flex-wrap items-center justify-center gap-3">
+				<a class={buttonVariants({ size: "lg" })} href={view.hero.primaryUrl}>{view.hero.primaryLabel}</a>
+				<a class={buttonVariants({ variant: "outline", size: "lg" })} href={view.hero.secondaryUrl}>{view.hero.secondaryLabel}</a>
+			</div>
 
-  <Header />
+			<div class="relative mt-16 w-full max-w-[1040px] pb-10 md:mt-20">
+				<div class="pointer-events-none absolute inset-x-[14%] top-10 -z-10 h-64 rounded-full bg-[linear-gradient(90deg,oklch(0.84_0.09_250),oklch(0.92_0.05_40),oklch(0.88_0.06_300))] opacity-30 blur-3xl"></div>
+				<div class="rounded-[26px] border border-border bg-card/80 p-2 backdrop-blur">
+					<div class="overflow-hidden rounded-[20px] border border-border bg-background">
+						<div class="flex h-10 items-center gap-1.5 border-b border-border px-4">
+							<span class="size-2 rounded-full bg-border"></span>
+							<span class="size-2 rounded-full bg-border"></span>
+							<span class="size-2 rounded-full bg-border"></span>
+							<span class="ml-3 rounded-md bg-secondary px-3 py-1 text-[10px] text-muted-foreground">app.teenueng.com/huuk</span>
+						</div>
+						<div class="grid min-h-[420px] md:grid-cols-[188px_1fr]">
+							<aside class="hidden flex-col border-r border-border bg-secondary/25 p-4 md:flex" aria-hidden="true">
+								<div class="flex items-center gap-2">
+									<span class="grid size-6 place-items-center rounded-md bg-primary text-[10px] font-semibold text-primary-foreground">H</span>
+									<span class="text-sm font-semibold">Huuk</span>
+									<span class="ml-auto rounded-full border border-border px-1.5 py-0.5 text-[9px] text-muted-foreground">Pro</span>
+								</div>
+								<div class="mt-6 grid gap-1 text-[11px]">
+									{["Dashboard", "Plan", "Content", "Promote", "Branding"].map((label, index) => (
+										<div class={index === 1 ? "flex items-center gap-2 rounded-md bg-background px-2.5 py-2 font-medium" : "flex items-center gap-2 rounded-md px-2.5 py-2 text-muted-foreground"}>
+											<span class="size-1.5 rounded-full bg-current opacity-40"></span>
+											{label}
+										</div>
+									))}
+								</div>
+								<div class="mt-auto rounded-lg border border-border bg-background p-3">
+									<p class="text-[9px] uppercase tracking-[0.14em] text-muted-foreground">Workspace</p>
+									<p class="mt-1 text-[11px] font-medium">Teenueng Studio</p>
+								</div>
+							</aside>
+							<div class="p-4 md:p-6" aria-hidden="true">
+								<div class="flex flex-wrap items-center justify-between gap-3">
+									<div>
+										<p class="text-[9px] uppercase tracking-[0.16em] text-muted-foreground">Monthly planner</p>
+										<h3 class="mt-1 font-serif text-2xl leading-none">December 2026</h3>
+									</div>
+									<div class="flex items-center gap-1.5">
+										<span class="rounded-md bg-primary px-2.5 py-1.5 text-[10px] font-medium text-primary-foreground">Today</span>
+										<span class="rounded-md border border-border bg-background px-2.5 py-1.5 text-[10px] text-muted-foreground">Calendar</span>
+										<span class="grid size-7 place-items-center rounded-full bg-secondary text-[10px]">2</span>
+									</div>
+								</div>
+								<div class="mt-5 grid grid-cols-7 gap-1 text-center text-[9px] uppercase tracking-[0.08em] text-muted-foreground">
+									{["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"].map((day) => <span>{day}</span>)}
+								</div>
+								<div class="mt-1 grid grid-cols-7 gap-1">
+									{Array.from({ length: 35 }, (_, index) => {
+										const day = index - 1;
+										const active = day === 13;
+										return (
+											<div class={active ? "relative min-h-[54px] rounded-md bg-primary p-1.5 text-left text-primary-foreground" : day > 0 && day < 32 ? "min-h-[54px] rounded-md border border-border/70 bg-background p-1.5 text-left" : "min-h-[54px] rounded-md bg-secondary/20 p-1.5"}>
+												<span class="text-[10px]">{day > 0 && day < 32 ? day : ""}</span>
+												{active && <span class="mt-1 block rounded bg-white/15 px-1 py-0.5 text-[8px]">Review · 3pm</span>}
+												{day === 17 && <span class="mt-1 block rounded bg-secondary px-1 py-0.5 text-[8px] text-muted-foreground">Post</span>}
+											</div>
+										);
+									})}
+								</div>
+								<div class="mt-4 grid gap-2 sm:grid-cols-3">
+									{[["Review links", "4 pending"], ["This month", "18 topics"], ["Published", "12 posts"]].map(([label, value]) => (
+										<div class="rounded-lg border border-border bg-secondary/20 p-2.5">
+											<p class="text-[9px] text-muted-foreground">{label}</p>
+											<p class="mt-0.5 text-[12px] font-medium">{value}</p>
+										</div>
+									))}
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</section>
 
-  <main id="top">
-    <Hero />
-    <Work />
-    <Principles />
-    <Capabilities />
-    <Team />
-    <Contact />
-  </main>
+	<ProductShowcase title={view.work.title} products={workProducts} />
 
-  <Footer />
+	<section class="border-y border-border/70 bg-secondary/25">
+		<div class="mx-auto w-full max-w-[1240px] px-5 py-20 md:px-8 md:py-28">
+			<div class="max-w-2xl">
+				<h2 class="text-balance text-[clamp(38px,5vw,64px)] leading-[0.98]">{view.principles.title}</h2>
+			</div>
+			<div class="mt-12 grid gap-px overflow-hidden rounded-2xl border border-border bg-border md:grid-cols-3">
+				{
+					view.principles.items.map((principle, index) => (
+						<article class="bg-background p-7 md:p-8">
+							<span class={["mb-6 block h-1 w-8 rounded-full bg-brand-mint", "mb-6 block h-1 w-8 rounded-full bg-brand-yellow", "mb-6 block h-1 w-8 rounded-full bg-brand-pink", "mb-6 block h-1 w-8 rounded-full bg-brand-violet"][index % 4]} />
+							<h3 class="font-serif text-3xl leading-[1.05]">{principle.title}</h3>
+							<p class="mt-4 text-sm leading-6 text-muted-foreground">{principle.body}</p>
+						</article>
+					))
+				}
+			</div>
+		</div>
+	</section>
+
+	<section class="mx-auto grid w-full max-w-[1240px] gap-10 px-5 py-20 md:grid-cols-[0.9fr_1.1fr] md:items-center md:px-8 md:py-28">
+		<div>
+			<h2 class=" max-w-md text-balance text-[clamp(36px,4.5vw,58px)] leading-[1.02]">
+				{view.capabilities.title}
+			</h2>
+			<p class="mt-5 max-w-md text-sm leading-6 text-muted-foreground">
+				We design, build, and operate the whole product: from the first interface to the deployment that keeps it alive.
+			</p>
+		</div>
+		<ul class="divide-y divide-border overflow-hidden rounded-2xl border border-border bg-card">
+			{
+				view.capabilities.items.map((capability, index) => (
+					<li class="flex items-center gap-3 px-5 py-4 text-sm md:px-6">
+						<span class={["size-1.5 rounded-full bg-brand-mint", "size-1.5 rounded-full bg-brand-yellow", "size-1.5 rounded-full bg-brand-pink", "size-1.5 rounded-full bg-brand-violet"][index % 4]} />
+						{capability}
+					</li>
+				))
+			}
+		</ul>
+	</section>
+
+	<section class="mx-auto w-full max-w-[1240px] px-5 pb-20 md:px-8 md:pb-28">
+		<div class="relative mx-auto flex min-h-[560px] w-full flex-col items-center justify-center overflow-hidden rounded-[32px] bg-[radial-gradient(circle_at_10%_18%,#20E6AE_0%,transparent_34%),radial-gradient(circle_at_38%_8%,#FAD43D_0%,transparent_30%),radial-gradient(circle_at_58%_45%,#ED2DA4_0%,transparent_38%),radial-gradient(circle_at_88%_38%,#610CE1_0%,transparent_40%),radial-gradient(circle_at_58%_94%,#20E6AE_0%,transparent_40%),radial-gradient(circle_at_92%_86%,#FAD43D_0%,transparent_28%),radial-gradient(circle_at_8%_84%,#ED2DA4_0%,transparent_32%),linear-gradient(135deg,#20E6AE_0%,#ED2DA4_42%,#610CE1_72%,#20E6AE_100%)] px-6 py-20 text-center md:min-h-[680px]">
+			<div class="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(30,30,30,0.34),rgba(30,30,30,0.08)_58%,rgba(30,30,30,0.28))]"></div>
+			<div class="relative z-10 flex max-w-4xl flex-col items-center gap-7">
+				<h2 class="text-balance font-serif text-[clamp(56px,8.4vw,118px)] leading-[0.9] tracking-[-0.045em] text-white">
+					{view.contact.title}
+				</h2>
+				<p class="max-w-xl text-balance text-[15px] leading-7 text-white/75">{view.contact.lede}</p>
+				<a
+					class="inline-flex h-12 items-center justify-center rounded-full bg-white px-7 text-sm font-medium text-[#1E1E1E] transition-transform hover:scale-[1.02]"
+					href={`mailto:${view.contact.email}`}
+				>
+					{view.contact.email}
+				</a>
+			</div>
+		</div>
+	</section>
+
+<style>
+	.hero-rotator {
+		display: inline-flex;
+		height: 1em;
+		overflow: hidden;
+		vertical-align: bottom;
+	}
+
+	.hero-rotator__track {
+		display: flex;
+		flex-direction: column;
+		animation: hero-rotator 6.4s cubic-bezier(0.76, 0, 0.24, 1) infinite;
+	}
+
+	.hero-rotator__track > span {
+		display: block;
+		height: 1em;
+		line-height: 1;
+		white-space: nowrap;
+	}
+
+	@keyframes hero-rotator {
+		0%,
+		34% {
+			transform: translateY(0);
+		}
+		44%,
+		78% {
+			transform: translateY(-1em);
+		}
+		88%,
+		100% {
+			transform: translateY(-2em);
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.hero-rotator__track {
+			animation: none;
+		}
+	}
+</style>
+
 </Layout>
-
-<script>
-  import { animate, inView, stagger } from "motion";
-
-  const EASE = [0.22, 1, 0.36, 1] as const;
-  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const reveal = (el: Element) => ((el as HTMLElement).style.opacity = "1");
-
-  const hero = document.querySelector<HTMLElement>("[data-hero]");
-  if (hero) {
-    const items = hero.querySelectorAll<HTMLElement>("[data-hero-item]");
-    if (reduced) {
-      items.forEach(reveal);
-    } else {
-      animate(
-        items,
-        { opacity: [0, 1], y: [28, 0] },
-        { duration: 0.7, delay: stagger(0.09), ease: EASE },
-      );
-    }
-  }
-
-  document.querySelectorAll<HTMLElement>("[data-reveal]").forEach((el) => {
-    if (reduced) {
-      reveal(el);
-      return;
-    }
-
-    inView(
-      el,
-      () => {
-        if (el.dataset.revealed) return;
-        el.dataset.revealed = "true";
-        animate(
-          el,
-          { opacity: [0, 1], y: [24, 0] },
-          { duration: 0.6, ease: EASE },
-        );
-      },
-      { margin: "0px 0px -12% 0px" },
-    );
-  });
-</script>

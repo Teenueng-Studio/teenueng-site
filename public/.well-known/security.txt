@@ -1,0 +1,5 @@
+Contact: mailto:info@teenueng.com
+Expires: 2027-12-02T00:00:00.000Z
+Policy: https://www.teenueng.com/security
+Preferred-Languages: en, th
+Canonical: https://www.teenueng.com/.well-known/security.txt

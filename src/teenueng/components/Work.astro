@@ -1,50 +1,67 @@
 ---
+import type { ImageMetadata } from "astro";
 import { Image } from "astro:assets";
+import type { HomeView } from "../cms";
 import Badge from "./kit/Badge.vue";
-import { products } from "../portfolio-data/content";
+
+interface Props {
+	work: HomeView["work"];
+}
+
+const { work } = Astro.props;
 
 const imageProps = (img: ImageMetadata) =>
-  img.format === "svg"
-    ? {}
-    : { widths: [400, 700, 1000], sizes: "(max-width: 860px) 92vw, 30vw" };
+	img.format === "svg"
+		? {}
+		: { widths: [400, 700, 1000], sizes: "(max-width: 860px) 92vw, 30vw" };
 ---
 
 <section class="band wrap" id="work" aria-labelledby="work-title">
-  <div class="band-head">
-    <h2 id="work-title" data-key="work.title">What we build</h2>
-  </div>
+	<div class="band-head">
+		<h2 id="work-title">{work.title}</h2>
+	</div>
 
-  <div class="work-grid">
-    {
-      products.map((product, i) => (
-        <article class="work-col" data-reveal aria-label={product.name}>
-          <figure class="work-col-media">
-            <Image
-              src={product.image}
-              alt={product.alt}
-              loading="lazy"
-              decoding="async"
-              draggable="false"
-              {...imageProps(product.image)}
-            />
-          </figure>
-          <h3>{product.name}</h3>
-          <p class="meta" data-key={`product.${i}.meta`}>{product.meta}</p>
-          <p class="desc" data-key={`product.${i}.desc`}>{product.description}</p>
-          <ul class="features">
-            {product.features.map((feature, j) => (
-              <li>
-                <Badge data-key={`product.${i}.feature.${j}`}>{feature}</Badge>
-              </li>
-            ))}
-          </ul>
-          {i < 2 && (
-            <p style="margin: 0;">
-              <a class="navlink" href={i === 0 ? "/pugu" : "/huuk"} data-key="page.open">Open page →</a>
-            </p>
-          )}
-        </article>
-      ))
-    }
-  </div>
+	<div class="work-grid">
+		{
+			work.products.map((product) => (
+				<article class="work-col" data-reveal aria-label={product.name}>
+					<figure class="work-col-media">
+						{typeof product.image === "string" ? (
+							<img
+								src={product.image}
+								alt={product.alt}
+								loading="lazy"
+								decoding="async"
+								draggable="false"
+							/>
+						) : (
+							<Image
+								src={product.image}
+								alt={product.alt}
+								loading="lazy"
+								decoding="async"
+								draggable="false"
+								{...imageProps(product.image)}
+							/>
+						)}
+					</figure>
+					<h3>{product.name}</h3>
+					<p class="meta">{product.meta}</p>
+					<p class="desc">{product.description}</p>
+					<ul class="features">
+						{product.features.map((feature) => (
+							<li>
+								<Badge>{feature}</Badge>
+							</li>
+						))}
+					</ul>
+					{product.href && (
+						<p style="margin: 0;">
+							<a class="navlink" href={product.href}>Open page →</a>
+						</p>
+					)}
+				</article>
+			))
+		}
+	</div>
 </section>
