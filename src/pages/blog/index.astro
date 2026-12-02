@@ -18,6 +18,13 @@ const formatDate = (value: string | null | undefined) =>
 const title = "Blog — Teenueng";
 const description =
 	"Essays, product notes and studio writing from Teenueng: content operations, calm software, and the tools we build.";
+
+const cardStyles = [
+	{ card: "border-black/10 bg-brand-mint text-[#1E1E1E] hover:brightness-95", muted: "text-black/60" },
+	{ card: "border-black/10 bg-brand-yellow text-[#1E1E1E] hover:brightness-95", muted: "text-black/60" },
+	{ card: "border-white/15 bg-brand-pink text-white hover:brightness-95", muted: "text-white/75" },
+	{ card: "border-white/15 bg-brand-violet text-white hover:brightness-95", muted: "text-white/75" },
+];
 ---
 
 <Layout title={title} description={description}>
@@ -33,34 +40,36 @@ const description =
 
 		{posts.length > 0 ? (
 			<div class="mt-14 grid gap-4 md:grid-cols-2">
-				{posts.map((post, index) => (
-					<a
-						class="group flex flex-col overflow-hidden rounded-2xl border border-border bg-card transition-colors hover:border-brand-pink/40 hover:bg-secondary/30"
-						href={`/blog/${post.id}`}
-					>
-						{post.data.cover?.src && (
-							<img
-								class="aspect-[16/9] w-full object-cover"
-								src={post.data.cover.src}
-								alt={post.data.cover.alt ?? ""}
-							/>
-						)}
-						<div class="flex flex-1 flex-col gap-3 p-6">
-							<span class={["mb-1 block h-1 w-8 rounded-full bg-brand-mint", "mb-1 block h-1 w-8 rounded-full bg-brand-yellow", "mb-1 block h-1 w-8 rounded-full bg-brand-pink", "mb-1 block h-1 w-8 rounded-full bg-brand-violet"][index % 4]} />
-							<p class="text-[10px] font-medium uppercase tracking-[0.14em] text-muted-foreground">
-								{formatDate(post.data.published_on)}
-								{post.data.author ? ` · ${post.data.author}` : ""}
-							</p>
-							<h2 class="text-balance font-serif text-3xl leading-[1.05]">{post.data.title}</h2>
-							{post.data.excerpt && (
-								<p class="line-clamp-3 text-sm leading-6 text-muted-foreground">{post.data.excerpt}</p>
+				{posts.map((post, index) => {
+					const accent = cardStyles[index % cardStyles.length];
+					return (
+						<a
+							class:list={["group flex flex-col overflow-hidden rounded-2xl border transition", accent.card]}
+							href={`/blog/${post.id}`}
+						>
+							{post.data.cover?.src && (
+								<img
+									class="aspect-[16/9] w-full object-cover"
+									src={post.data.cover.src}
+									alt={post.data.cover.alt ?? ""}
+								/>
 							)}
-							<span class="mt-auto pt-3 text-xs font-medium text-muted-foreground transition-colors group-hover:text-foreground">
-								Read post →
-							</span>
-						</div>
-					</a>
-				))}
+							<div class="flex flex-1 flex-col gap-3 p-6">
+								<p class:list={["text-[10px] font-medium uppercase tracking-[0.14em]", accent.muted]}>
+									{formatDate(post.data.published_on)}
+									{post.data.author ? ` · ${post.data.author}` : ""}
+								</p>
+								<h2 class="text-balance font-serif text-3xl leading-[1.05]">{post.data.title}</h2>
+								{post.data.excerpt && (
+									<p class:list={["line-clamp-3 text-sm leading-6", accent.muted]}>{post.data.excerpt}</p>
+								)}
+								<span class:list={["mt-auto pt-3 text-xs font-medium transition-opacity group-hover:opacity-70", accent.muted]}>
+									Read post →
+								</span>
+							</div>
+						</a>
+					);
+				})}
 			</div>
 		) : (
 			<p class="mt-12 text-muted-foreground">No posts yet.</p>

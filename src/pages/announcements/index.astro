@@ -17,6 +17,13 @@ const formatDate = (value: string | null | undefined) =>
 
 const title = "Announcements — Teenueng";
 const description = "Version updates and release notes for Teenueng products.";
+
+const cardStyles = [
+	{ card: "border-black/10 bg-brand-mint text-[#1E1E1E] hover:brightness-95", muted: "text-black/60", chip: "border-black/20 text-black/65" },
+	{ card: "border-black/10 bg-brand-yellow text-[#1E1E1E] hover:brightness-95", muted: "text-black/60", chip: "border-black/20 text-black/65" },
+	{ card: "border-white/15 bg-brand-pink text-white hover:brightness-95", muted: "text-white/75", chip: "border-white/30 text-white/80" },
+	{ card: "border-white/15 bg-brand-violet text-white hover:brightness-95", muted: "text-white/75", chip: "border-white/30 text-white/80" },
+];
 ---
 
 <Layout title={title} description={description}>
@@ -30,41 +37,43 @@ const description = "Version updates and release notes for Teenueng products.";
 
 		{releases.length > 0 ? (
 			<div class="mt-14 grid gap-3">
-				{releases.map((release, index) => (
-					<a
-						class="group grid gap-5 rounded-2xl border border-border bg-card p-6 transition-colors hover:border-brand-violet/40 hover:bg-secondary/30 md:grid-cols-[170px_1fr] md:p-8"
-						href={`/announcements/${release.id}`}
-					>
-						<div class="flex flex-wrap items-center gap-2 md:block">
-							<span class={["mb-2 block h-1 w-8 rounded-full bg-brand-mint", "mb-2 block h-1 w-8 rounded-full bg-brand-yellow", "mb-2 block h-1 w-8 rounded-full bg-brand-pink", "mb-2 block h-1 w-8 rounded-full bg-brand-violet"][index % 4]} />
-							<span class="font-serif text-3xl leading-none">{release.data.release_version}</span>
-							<p class="mt-2 text-[10px] uppercase tracking-[0.12em] text-muted-foreground">
-								{release.data.channel ?? "stable"}
-							</p>
-							<p class="mt-3 text-[10px] uppercase tracking-[0.12em] text-muted-foreground">
-								{formatDate(release.data.released_at)}
-							</p>
-						</div>
-						<div>
-							<h2 class="font-serif text-3xl leading-[1.05]">{release.data.title}</h2>
-							{release.data.summary && (
-								<p class="mt-3 max-w-2xl text-sm leading-6 text-muted-foreground">{release.data.summary}</p>
-							)}
-							{release.data.changes && release.data.changes.length > 0 && (
-								<ul class="mt-4 grid gap-1.5">
-									{release.data.changes.slice(0, 3).map((change) => (
-										<li class="flex items-baseline gap-2 text-sm text-muted-foreground">
-											<span class="rounded-full border border-border px-2 py-0.5 text-[10px] uppercase tracking-[0.08em]">
-												{change.type}
-											</span>
-											<span>{change.text}</span>
-										</li>
-									))}
-								</ul>
-							)}
-						</div>
-					</a>
-				))}
+				{releases.map((release, index) => {
+					const accent = cardStyles[index % cardStyles.length];
+					return (
+						<a
+							class:list={["group grid gap-5 rounded-2xl border p-6 transition md:grid-cols-[170px_1fr] md:p-8", accent.card]}
+							href={`/announcements/${release.id}`}
+						>
+							<div class="flex flex-wrap items-center gap-2 md:block">
+								<span class="font-serif text-3xl leading-none">{release.data.release_version}</span>
+								<p class:list={["mt-2 text-[10px] uppercase tracking-[0.12em]", accent.muted]}>
+									{release.data.channel ?? "stable"}
+								</p>
+								<p class:list={["mt-3 text-[10px] uppercase tracking-[0.12em]", accent.muted]}>
+									{formatDate(release.data.released_at)}
+								</p>
+							</div>
+							<div>
+								<h2 class="font-serif text-3xl leading-[1.05]">{release.data.title}</h2>
+								{release.data.summary && (
+									<p class:list={["mt-3 max-w-2xl text-sm leading-6", accent.muted]}>{release.data.summary}</p>
+								)}
+								{release.data.changes && release.data.changes.length > 0 && (
+									<ul class="mt-4 grid gap-1.5">
+										{release.data.changes.slice(0, 3).map((change) => (
+											<li class:list={["flex items-baseline gap-2 text-sm", accent.muted]}>
+												<span class:list={["rounded-full border px-2 py-0.5 text-[10px] uppercase tracking-[0.08em]", accent.chip]}>
+													{change.type}
+												</span>
+												<span>{change.text}</span>
+											</li>
+										))}
+									</ul>
+								)}
+							</div>
+						</a>
+					);
+				})}
 			</div>
 		) : (
 			<p class="mt-12 text-muted-foreground">No announcements yet.</p>
