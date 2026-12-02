@@ -1,13 +1,13 @@
 ---
-import ArtibitionLayout from "../teenueng/layouts/ArtibitionLayout.astro";
+import RUUMLayout from "../teenueng/layouts/RUUMLayout.astro";
 import { artibitionExhibitions } from "../teenueng/artibition-data";
 
-const title = "Artibition — Global Art Exhibition Collector";
+const title = "RUUM — Global Art Exhibition Collector";
 const description =
-	"Never miss an exhibition that matters to you, anywhere in the world. Artibition connects art lovers with extraordinary physical and digital art exhibitions.";
+	"Never miss an exhibition that matters to you, anywhere in the world. RUUM connects art lovers with extraordinary physical and digital art exhibitions.";
 ---
 
-<ArtibitionLayout title={title} description={description} path="/artibition">
+<RUUMLayout title={title} description={description} path="/artibition">
 	<main class="art-home">
 		{artibitionExhibitions.map((exhibition, index) => (
 			<section class:list={["art-home-slide", index % 2 !== 0 && "is-reverse"]}>
@@ -28,7 +28,7 @@ const description =
 			</section>
 		))}
 	</main>
-</ArtibitionLayout>
+</RUUMLayout>
 
 <style>
 	.art-home {

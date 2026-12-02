@@ -13,7 +13,7 @@ export interface Product {
 
 export const products: Product[] = [
   {
-    name: "Pugu",
+    name: "PUGU",
     meta: "Productivity · Second brain · AI",
     description:
       "A private AI secretary that turns daily life into an RPG quest board: a structured database, a block-based editor, and an assistant that keeps your data entirely your own.",
@@ -24,10 +24,10 @@ export const products: Product[] = [
       "Webhooks & REST API",
     ],
     image: mockImage,
-    alt: "Pugu workspace configuration screen",
+    alt: "PUGU workspace configuration screen",
   },
   {
-    name: "Huuk",
+    name: "HUUK",
     meta: "Productivity · Content planning",
     description:
       "A bilingual content planner for Thai and English teams, rebuilt from a spreadsheet people already trusted: plan, review, measure, and budget in one place.",
@@ -38,10 +38,10 @@ export const products: Product[] = [
       "Performance & budget",
     ],
     image: mockImage,
-    alt: "Huuk content planner application",
+    alt: "HUUK content planner application",
   },
   {
-    name: "Artibition",
+    name: "RUUM",
     meta: "Community · Culture",
     description:
       "A global platform for discovering art exhibitions anywhere in the world, with a light publishing CMS and a bilingual public site quietly behind it.",
@@ -52,7 +52,7 @@ export const products: Product[] = [
       "Exhibition galleries",
     ],
     image: mockImage,
-    alt: "Artibition exhibition discovery platform",
+    alt: "RUUM exhibition discovery platform",
   },
 ];
 

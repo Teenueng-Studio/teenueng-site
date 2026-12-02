@@ -107,8 +107,8 @@ export const dict: Record<string, Entry> = {
   "components.eyebrow": { en: "Design system", th: "ดีไซน์ซิสเต็ม" },
   "components.title": { en: "Components", th: "คอมโพเนนต์" },
   "components.lede": {
-    en: "Every primitive below is the shared company kit — the same Vue files Huuk and Pugu render in production. Fully interactive.",
-    th: "ทุกชิ้นด้านล่างคือ Kit กลางของบริษัท — ไฟล์ Vue ชุดเดียวกับที่ Huuk และ Pugu ใช้ในโปรดักชัน ทุกชิ้นกดเล่นได้จริง",
+    en: "Every primitive below is the shared company kit — the same Vue files HUUK and PUGU render in production. Fully interactive.",
+    th: "ทุกชิ้นด้านล่างคือ Kit กลางของบริษัท — ไฟล์ Vue ชุดเดียวกับที่ HUUK และ PUGU ใช้ในโปรดักชัน ทุกชิ้นกดเล่นได้จริง",
   },
 
   "page.back": { en: "Back to home", th: "กลับหน้าแรก" },

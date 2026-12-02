@@ -252,7 +252,7 @@ export function defaultProductPageContent(): ProductPageContent {
 	return {
 		product,
 		siblingHref: "/huuk",
-		siblingLabel: { en: "See Huuk →", th: "ดู Huuk →" },
+		siblingLabel: { en: "See HUUK →", th: "ดู HUUK →" },
 		featuresTitle: localized("page.features"),
 		backLabel: localized("page.back"),
 		ctaLabel: localized("cta.contact"),

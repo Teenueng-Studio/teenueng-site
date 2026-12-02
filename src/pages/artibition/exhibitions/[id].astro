@@ -1,5 +1,5 @@
 ---
-import ArtibitionLayout from "../../../teenueng/layouts/ArtibitionLayout.astro";
+import RUUMLayout from "../../../teenueng/layouts/RUUMLayout.astro";
 import { artibitionExhibitions } from "../../../teenueng/artibition-data";
 
 const { id } = Astro.params;
@@ -7,8 +7,8 @@ const exhibition = artibitionExhibitions.find((entry) => entry.id === id);
 if (!exhibition) return Astro.rewrite("/404");
 ---
 
-<ArtibitionLayout
-	title={`${exhibition.title} — Artibition`}
+<RUUMLayout
+	title={`${exhibition.title} — RUUM`}
 	description={exhibition.description}
 	path={`/artibition/exhibitions/${exhibition.id}`}
 >
@@ -26,7 +26,7 @@ if (!exhibition) return Astro.rewrite("/404");
 			<img src={exhibition.imageUrl} alt={exhibition.title} />
 		</figure>
 	</main>
-</ArtibitionLayout>
+</RUUMLayout>
 
 <style>
 	.art-detail {

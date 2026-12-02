@@ -1,6 +1,6 @@
 # kit/ — vendored company Kit (source: `components/huuk/`)
 
-Verbatim copies of the shared Huuk/Pugu Kit, kept inside this Astro project so
+Verbatim copies of the shared HUUK/PUGU Kit, kept inside this Astro project so
 `astro check` / Vite resolve `@astrojs/vue` from our own `node_modules`
 (cross-root imports outside the project break the checker's renderer lookup).
 

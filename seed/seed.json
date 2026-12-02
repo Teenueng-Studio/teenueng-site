@@ -2,12 +2,12 @@
   "$schema": "https://emdashcms.com/seed.schema.json",
   "version": "1",
   "meta": {
-    "name": "Huuk by teenueng",
+    "name": "HUUK by teenueng",
     "description": "Plan, review, publish and measure client content in one calm workspace.",
     "author": "Teenueng"
   },
   "settings": {
-    "title": "Huuk",
+    "title": "HUUK",
     "tagline": "Plan, review, publish and measure content in one calm workspace.",
     "seo": {
       "titleSeparator": "—"
@@ -821,7 +821,7 @@
           }
         }
       ],
-      "description": "Marketing pages for the Huuk site.",
+      "description": "Marketing pages for the HUUK site.",
       "group": "Website",
       "sortOrder": 10
     },
@@ -829,7 +829,7 @@
       "slug": "docs",
       "label": "Docs",
       "labelSingular": "Doc",
-      "description": "Guides for planning, publishing, reviewing and measuring content with Huuk.",
+      "description": "Guides for planning, publishing, reviewing and measuring content with HUUK.",
       "icon": "book-open",
       "supports": [
         "drafts",
@@ -1168,7 +1168,7 @@
         },
         {
           "type": "custom",
-          "label": "Open Huuk",
+          "label": "Open HUUK",
           "url": "https://huuk.teenueng.com/",
           "cssClasses": "button"
         }
@@ -1195,7 +1195,7 @@
         },
         {
           "type": "custom",
-          "label": "Open Huuk",
+          "label": "Open HUUK",
           "url": "https://huuk.teenueng.com/"
         }
       ]
@@ -1253,17 +1253,17 @@
           "children": [
             {
               "type": "custom",
-              "label": "Huuk",
+              "label": "HUUK",
               "url": "/huuk"
             },
             {
               "type": "custom",
-              "label": "Pugu",
+              "label": "PUGU",
               "url": "/pugu"
             },
             {
               "type": "custom",
-              "label": "Artibition",
+              "label": "RUUM",
               "url": "/#work"
             }
           ]
@@ -1307,12 +1307,12 @@
         },
         {
           "type": "custom",
-          "label": "Huuk",
+          "label": "HUUK",
           "url": "/huuk"
         },
         {
           "type": "custom",
-          "label": "Pugu",
+          "label": "PUGU",
           "url": "/pugu"
         },
         {
@@ -1335,7 +1335,7 @@
         "slug": "home",
         "status": "published",
         "data": {
-          "title": "Huuk",
+          "title": "HUUK",
           "content": [
             {
               "_type": "marketing_hero",
@@ -1343,8 +1343,8 @@
               "eyebrow": "New: client review links",
               "eyebrow_url": "/huuk/docs/review-links",
               "headline": "Plan the month. Publish with confidence.",
-              "subheadline": "Huuk brings your content calendar, studio, client reviews and performance into one calm workspace.",
-              "primary_cta_label": "Open Huuk",
+              "subheadline": "HUUK brings your content calendar, studio, client reviews and performance into one calm workspace.",
+              "primary_cta_label": "Open HUUK",
               "primary_cta_url": "https://huuk.teenueng.com/",
               "secondary_cta_label": "See plans",
               "secondary_cta_url": "/huuk/pricing",
@@ -1399,7 +1399,7 @@
               "anchor_id": "plan",
               "eyebrow": "Plan",
               "headline": "A month you can actually follow.",
-              "body": "Start with your pillars, formats and goals. Huuk turns them into a shared calendar the whole team can work from, without another spreadsheet.",
+              "body": "Start with your pillars, formats and goals. HUUK turns them into a shared calendar the whole team can work from, without another spreadsheet.",
               "points": "See every platform and status at a glance\nKeep ideas in a backlog until you need them\nMove a topic to the calendar in one step",
               "cta_label": "Explore the planner",
               "cta_url": "https://huuk.teenueng.com/",
@@ -1437,7 +1437,7 @@
               "subheadline": "Everything you need to know before you start.",
               "items": [
                 {
-                  "question": "Who is Huuk for?",
+                  "question": "Who is HUUK for?",
                   "answer": "Small content teams and agencies that plan, review and publish client content every month."
                 },
                 {
@@ -1463,8 +1463,8 @@
               "_type": "marketing_cta",
               "_key": "cta-home",
               "headline": "Ready to plan a calmer month?",
-              "body": "Open Huuk, create a workspace and start with your first content calendar.",
-              "primary_cta_label": "Open Huuk",
+              "body": "Open HUUK, create a workspace and start with your first content calendar.",
+              "primary_cta_label": "Open HUUK",
               "primary_cta_url": "https://huuk.teenueng.com/",
               "secondary_cta_label": "Talk to us",
               "secondary_cta_url": "mailto:support@teenueng.com",
@@ -1498,7 +1498,7 @@
                   "name": "Free",
                   "price": "฿0",
                   "period": "forever",
-                  "description": "For trying Huuk on one brand.",
+                  "description": "For trying HUUK on one brand.",
                   "features": "1 workspace\n1 user\nMonthly planner\nContent studio\nClient review links",
                   "cta_label": "Start free",
                   "cta_url": "https://huuk.teenueng.com/"
@@ -1509,7 +1509,7 @@
                   "period": "/ month",
                   "description": "For small marketing teams.",
                   "features": "5 workspaces\n5 members\nEverything in Free\nPerformance and finance\nBrand kit",
-                  "cta_label": "Open Huuk",
+                  "cta_label": "Open HUUK",
                   "cta_url": "https://huuk.teenueng.com/#/plans",
                   "highlighted": true,
                   "badge": "Most popular"
@@ -1575,7 +1575,7 @@
             {
               "_type": "marketing_hero",
               "_key": "hero-contact",
-              "headline": "Talk to the Huuk team",
+              "headline": "Talk to the HUUK team",
               "subheadline": "Questions, a demo, or a workspace you want us to look at? We reply within one working day.",
               "centered": true,
               "_version": 1
@@ -1587,7 +1587,7 @@
                 {
                   "icon": "email",
                   "title": "General questions",
-                  "description": "Ask about Huuk, partnerships, press or a workspace you would like us to look at.",
+                  "description": "Ask about HUUK, partnerships, press or a workspace you would like us to look at.",
                   "link_label": "info@teenueng.com",
                   "link_url": "mailto:info@teenueng.com"
                 },
@@ -1641,7 +1641,7 @@
         "status": "published",
         "data": {
           "title": "Getting started",
-          "description": "Create your workspace and learn the main parts of Huuk.",
+          "description": "Create your workspace and learn the main parts of HUUK.",
           "section": "Get started",
           "order": 10,
           "body": [
@@ -1654,7 +1654,7 @@
                 {
                   "_type": "span",
                   "_key": "s000",
-                  "text": "Welcome to Huuk",
+                  "text": "Welcome to HUUK",
                   "marks": []
                 }
               ]
@@ -1668,7 +1668,7 @@
                 {
                   "_type": "span",
                   "_key": "s001",
-                  "text": "Huuk is a content operations workspace for small teams and agencies. It brings the monthly plan, the content studio, client reviews and performance into one place.",
+                  "text": "HUUK is a content operations workspace for small teams and agencies. It brings the monthly plan, the content studio, client reviews and performance into one place.",
                   "marks": []
                 }
               ]
@@ -1696,7 +1696,7 @@
                 {
                   "_type": "span",
                   "_key": "s003",
-                  "text": "Open Huuk and sign in. If your account has no workspace yet, you will be asked to create one. Give it the brand or client name you will be working on.",
+                  "text": "Open HUUK and sign in. If your account has no workspace yet, you will be asked to create one. Give it the brand or client name you will be working on.",
                   "marks": []
                 }
               ]
@@ -2015,7 +2015,7 @@
                 {
                   "_type": "span",
                   "_key": "s003",
-                  "text": "Huuk saves your draft as you work and keeps revisions. If someone else changes the same item, the editor warns you before overwriting their work.",
+                  "text": "HUUK saves your draft as you work and keeps revisions. If someone else changes the same item, the editor warns you before overwriting their work.",
                   "marks": []
                 }
               ]
@@ -2112,7 +2112,7 @@
                 {
                   "_type": "span",
                   "_key": "s003",
-                  "text": "Clients can read the content, leave comments and choose Approve or Request changes. They do not need a Huuk account.",
+                  "text": "Clients can read the content, leave comments and choose Approve or Request changes. They do not need a HUUK account.",
                   "marks": []
                 }
               ]
@@ -2306,7 +2306,7 @@
                 {
                   "_type": "span",
                   "_key": "s003",
-                  "text": "For Facebook Page publishing, connect the Page in Branding > Connections. Huuk stores the token securely and only publishes when you ask it to.",
+                  "text": "For Facebook Page publishing, connect the Page in Branding > Connections. HUUK stores the token securely and only publishes when you ask it to.",
                   "marks": []
                 }
               ]
@@ -2595,7 +2595,7 @@
               },
               "products": [
                 {
-                  "name": "Pugu",
+                  "name": "PUGU",
                   "meta": {
                     "en": "Productivity · Second brain · AI",
                     "th": "เครื่องมือทำงาน · สมองที่สอง · AI"
@@ -2623,14 +2623,14 @@
                     }
                   ],
                   "alt": {
-                    "en": "Pugu workspace configuration screen",
-                    "th": "Pugu workspace configuration screen"
+                    "en": "PUGU workspace configuration screen",
+                    "th": "PUGU workspace configuration screen"
                   },
                   "imageKey": "pugu",
                   "href": "/pugu"
                 },
                 {
-                  "name": "Huuk",
+                  "name": "HUUK",
                   "meta": {
                     "en": "Productivity · Content planning",
                     "th": "เครื่องมือทำงาน · วางแผนคอนเทนต์"
@@ -2658,14 +2658,14 @@
                     }
                   ],
                   "alt": {
-                    "en": "Huuk content planner application",
-                    "th": "Huuk content planner application"
+                    "en": "HUUK content planner application",
+                    "th": "HUUK content planner application"
                   },
                   "imageKey": "huuk",
                   "href": "/huuk"
                 },
                 {
-                  "name": "Artibition",
+                  "name": "RUUM",
                   "meta": {
                     "en": "Community · Culture",
                     "th": "คอมมูนิตี้ · วัฒนธรรม"
@@ -2693,8 +2693,8 @@
                     }
                   ],
                   "alt": {
-                    "en": "Artibition exhibition discovery platform",
-                    "th": "Artibition exhibition discovery platform"
+                    "en": "RUUM exhibition discovery platform",
+                    "th": "RUUM exhibition discovery platform"
                   },
                   "imageKey": "artibition"
                 }
@@ -2821,11 +2821,11 @@
         "slug": "pugu",
         "status": "published",
         "data": {
-          "title": "Pugu",
-          "description": "Pugu is a private AI secretary that turns daily life into an RPG quest board.",
+          "title": "PUGU",
+          "description": "PUGU is a private AI secretary that turns daily life into an RPG quest board.",
           "content": {
             "product": {
-              "name": "Pugu",
+              "name": "PUGU",
               "meta": {
                 "en": "Productivity · Second brain · AI",
                 "th": "เครื่องมือทำงาน · สมองที่สอง · AI"
@@ -2853,16 +2853,16 @@
                 }
               ],
               "alt": {
-                "en": "Pugu workspace configuration screen",
-                "th": "Pugu workspace configuration screen"
+                "en": "PUGU workspace configuration screen",
+                "th": "PUGU workspace configuration screen"
               },
               "imageKey": "pugu",
               "href": "/pugu"
             },
             "siblingHref": "/huuk",
             "siblingLabel": {
-              "en": "See Huuk →",
-              "th": "ดู Huuk →"
+              "en": "See HUUK →",
+              "th": "ดู HUUK →"
             },
             "featuresTitle": {
               "en": "Features",
@@ -2886,7 +2886,7 @@
         "slug": "rebuilding-huuk-from-the-spreadsheet-up",
         "status": "published",
         "data": {
-          "title": "Rebuilding Huuk from the spreadsheet up",
+          "title": "Rebuilding HUUK from the spreadsheet up",
           "excerpt": "Why we started from the spreadsheet content teams already trusted, then rebuilt the workflow around it.",
           "author": "Teenueng",
           "body": [
@@ -2899,7 +2899,7 @@
                 {
                   "_type": "span",
                   "_key": "p0s",
-                  "text": "Huuk did not start with a blank canvas. It started with the spreadsheet content teams already used every month.",
+                  "text": "HUUK did not start with a blank canvas. It started with the spreadsheet content teams already used every month.",
                   "marks": []
                 }
               ]
@@ -3066,7 +3066,7 @@
                 {
                   "_type": "span",
                   "_key": "c5s",
-                  "text": "That is the standard we use for Huuk: calm surfaces, sharp edges, and data that stays owned by the team.",
+                  "text": "That is the standard we use for HUUK: calm surfaces, sharp edges, and data that stays owned by the team.",
                   "marks": []
                 }
               ]
@@ -3082,7 +3082,7 @@
         "slug": "huuk-1-4-0",
         "status": "published",
         "data": {
-          "title": "Huuk 1.4.0",
+          "title": "HUUK 1.4.0",
           "summary": "Announcements, cleaner reviews and a faster monthly planner.",
           "released_at": "2026-11-30T09:00:00.000Z",
           "channel": "stable",
@@ -3180,7 +3180,7 @@
         "slug": "huuk-1-3-2",
         "status": "published",
         "data": {
-          "title": "Huuk 1.3.2",
+          "title": "HUUK 1.3.2",
           "summary": "Publishing reliability and permission fixes.",
           "released_at": "2026-11-20T09:00:00.000Z",
           "channel": "stable",
@@ -3220,13 +3220,13 @@
         "slug": "pugu",
         "status": "published",
         "data": {
-          "name": "Pugu",
+          "name": "PUGU",
           "summary": {
             "en": "A private AI secretary that turns daily life into an RPG quest board: a structured database, a block-based editor, and an assistant that keeps your data entirely your own.",
             "th": "เลขาส่วนตัว AI ที่เปลี่ยนชีวิตประจำวันให้เป็นกระดานเควสต์สไตล์ RPG: ฐานข้อมูลแบบมีโครงสร้าง เอดิเตอร์แบบบล็อก และผู้ช่วยที่เก็บข้อมูลของคุณไว้เป็นของคุณเองทั้งหมด"
           },
           "content": {
-            "name": "Pugu",
+            "name": "PUGU",
             "meta": {
               "en": "Productivity · Second brain · AI",
               "th": "เครื่องมือทำงาน · สมองที่สอง · AI"
@@ -3254,8 +3254,8 @@
               }
             ],
             "alt": {
-              "en": "Pugu workspace configuration screen",
-              "th": "Pugu workspace configuration screen"
+              "en": "PUGU workspace configuration screen",
+              "th": "PUGU workspace configuration screen"
             },
             "imageKey": "pugu",
             "href": "/pugu"
@@ -3269,13 +3269,13 @@
         "slug": "huuk",
         "status": "published",
         "data": {
-          "name": "Huuk",
+          "name": "HUUK",
           "summary": {
             "en": "A bilingual content planner for Thai and English teams, rebuilt from a spreadsheet people already trusted: plan, review, measure, and budget in one place.",
             "th": "เครื่องมือวางแผนคอนเทนต์สองภาษาไทยและอังกฤษ สร้างใหม่จากสเปรดชีตที่ทีมเชื่อถืออยู่แล้ว: วางแผน รีวิว วัดผล และคุมงบในที่เดียว"
           },
           "content": {
-            "name": "Huuk",
+            "name": "HUUK",
             "meta": {
               "en": "Productivity · Content planning",
               "th": "เครื่องมือทำงาน · วางแผนคอนเทนต์"
@@ -3303,8 +3303,8 @@
               }
             ],
             "alt": {
-              "en": "Huuk content planner application",
-              "th": "Huuk content planner application"
+              "en": "HUUK content planner application",
+              "th": "HUUK content planner application"
             },
             "imageKey": "huuk",
             "href": "/huuk"
@@ -3318,13 +3318,13 @@
         "slug": "artibition",
         "status": "published",
         "data": {
-          "name": "Artibition",
+          "name": "RUUM",
           "summary": {
             "en": "A global platform for discovering art exhibitions anywhere in the world, with a light publishing CMS and a bilingual public site quietly behind it.",
             "th": "แพลตฟอร์มระดับโลกสำหรับค้นหานิทรรศการศิลปะได้ทุกที่ทั่วโลก พร้อมระบบ CMS เบา ๆ และเว็บสาธารณะสองภาษาที่ทำงานอยู่เบื้องหลัง"
           },
           "content": {
-            "name": "Artibition",
+            "name": "RUUM",
             "meta": {
               "en": "Community · Culture",
               "th": "คอมมูนิตี้ · วัฒนธรรม"
@@ -3352,8 +3352,8 @@
               }
             ],
             "alt": {
-              "en": "Artibition exhibition discovery platform",
-              "th": "Artibition exhibition discovery platform"
+              "en": "RUUM exhibition discovery platform",
+              "th": "RUUM exhibition discovery platform"
             },
             "imageKey": "artibition"
           },
@@ -3366,10 +3366,10 @@
         "slug": "ruum",
         "status": "published",
         "data": {
-          "name": "RUUM",
+          "name": "PUP",
           "summary": "A self-hosted social space for rooms, realtime chat, friends and notifications. Coming soon at pup.teenueng.com.",
           "content": {
-            "name": "RUUM",
+            "name": "PUP",
             "meta": "Community · Rooms · Chat",
             "description": "A self-hosted social space for rooms, realtime chat, friends and notifications. Coming soon at pup.teenueng.com.",
             "features": [
@@ -3379,7 +3379,7 @@
               "Self-hosted"
             ],
             "imageKey": "mock",
-            "alt": "RUUM social space",
+            "alt": "PUP social space",
             "href": "https://pup.teenueng.com"
           },
           "link": "https://pup.teenueng.com",
@@ -3394,14 +3394,14 @@
       "slug": "artibition-live",
       "status": "published",
       "data": {
-        "title": "Artibition is now on Astro",
-        "summary": "Artibition now runs on the shared Teenueng Astro + EmDash platform at www.teenueng.com/artibition.",
+        "title": "RUUM is now on Astro",
+        "summary": "RUUM now runs on the shared Teenueng Astro + EmDash platform at www.teenueng.com/artibition.",
         "released_at": "2026-12-02T15:00:00.000Z",
         "channel": "stable",
         "changes": [
           {
             "type": "change",
-            "text": "Artibition moved from Next.js to the shared Teenueng Astro + EmDash site."
+            "text": "RUUM moved from Next.js to the shared Teenueng Astro + EmDash site."
           },
           {
             "type": "change",
@@ -3422,7 +3422,7 @@
               {
                 "_type": "span",
                 "_key": "a0s",
-                "text": "Artibition is now part of the shared Teenueng publishing platform. The Astro site and EmDash CMS are used together, so Artibition content can live alongside the studio and other products.",
+                "text": "RUUM is now part of the shared Teenueng publishing platform. The Astro site and EmDash CMS are used together, so RUUM content can live alongside the studio and other products.",
                 "marks": []
               }
             ]
@@ -3450,7 +3450,7 @@
               {
                 "_type": "span",
                 "_key": "a2s",
-                "text": "The old Next.js application is archived. The Artibition domain redirects to the new section, and the shared CMS now owns the pages.",
+                "text": "The old Next.js application is archived. The RUUM domain redirects to the new section, and the shared CMS now owns the pages.",
                 "marks": []
               }
             ]
@@ -3464,14 +3464,14 @@
       "slug": "pugu-0-1",
       "status": "published",
       "data": {
-        "title": "Pugu 0.1 is live",
-        "summary": "Pugu is now live at pugu.teenueng.com with its own API, workspace and deployment.",
+        "title": "PUGU 0.1 is live",
+        "summary": "PUGU is now live at pugu.teenueng.com with its own API, workspace and deployment.",
         "released_at": "2026-12-02T11:00:00.000Z",
         "channel": "beta",
         "changes": [
           {
             "type": "launch",
-            "text": "Pugu is live at pugu.teenueng.com."
+            "text": "PUGU is live at pugu.teenueng.com."
           },
           {
             "type": "feature",
@@ -3492,7 +3492,7 @@
               {
                 "_type": "span",
                 "_key": "p0s",
-                "text": "Pugu is live. The workspace is available at pugu.teenueng.com with its own API, database and deployment.",
+                "text": "PUGU is live. The workspace is available at pugu.teenueng.com with its own API, database and deployment.",
                 "marks": []
               }
             ]
@@ -3506,14 +3506,14 @@
       "slug": "ruum-0-1",
       "status": "published",
       "data": {
-        "title": "RUUM is coming soon",
-        "summary": "RUUM is being built at pup.teenueng.com. The room and realtime tools are not open yet.",
+        "title": "PUP is coming soon",
+        "summary": "PUP is being built at pup.teenueng.com. The room and realtime tools are not open yet.",
         "released_at": "2026-12-02T09:00:00.000Z",
         "channel": "alpha",
         "changes": [
           {
             "type": "change",
-            "text": "RUUM is moving to pup.teenueng.com."
+            "text": "PUP is moving to pup.teenueng.com."
           },
           {
             "type": "improvement",
@@ -3534,7 +3534,7 @@
               {
                 "_type": "span",
                 "_key": "r0s",
-                "text": "RUUM is still being built. The rooms, realtime conversation and small-community tools will open at pup.teenueng.com when they are ready.",
+                "text": "PUP is still being built. The rooms, realtime conversation and small-community tools will open at pup.teenueng.com when they are ready.",
                 "marks": []
               }
             ]

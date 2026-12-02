@@ -49,7 +49,7 @@ export default {
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <meta name="robots" content="noindex" />
-<title>RUUM — Coming soon</title>
+<title>PUP — Coming soon</title>
 <style>
   :root { color-scheme: light; --ink: #161616; --muted: #6b7280; --line: #e5e7eb; }
   * { box-sizing: border-box; }
@@ -67,8 +67,8 @@ export default {
 <main>
   <img class="mark" src="https://www.teenueng.com/teenueng-logo.svg" alt="Teenueng Studio" />
   <p class="eyebrow">Teenueng Studio · Coming soon</p>
-  <h1>RUUM</h1>
-  <p>RUUM is still being built. The rooms, realtime conversation and small-community tools will open here when they are ready.</p>
+  <h1>PUP</h1>
+  <p>PUP is still being built. The rooms, realtime conversation and small-community tools will open here when they are ready.</p>
   <footer>
     <a href="https://www.teenueng.com">Teenueng Studio</a>
     <a href="mailto:hello@teenueng.com">hello@teenueng.com</a>

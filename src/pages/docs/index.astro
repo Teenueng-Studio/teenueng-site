@@ -43,9 +43,10 @@ const cardStyles = [
 	{ card: "border-white/15 bg-brand-violet text-white hover:brightness-95", muted: "text-white/75" },
 ];
 const products = [
-	{ name: "Huuk", description: "Content planning, review links, publishing and performance.", href: "/huuk/docs", label: "Open Huuk docs" },
-	{ name: "Pugu", description: "A private AI secretary for daily life and personal systems.", href: "/pugu", label: "Visit Pugu" },
-	{ name: "RUUM", description: "A self-hosted social space for rooms, chat and friends.", href: "https://pup.teenueng.com", label: "Visit RUUM" },
+	{ name: "HUUK", description: "Content planning, review links, publishing and performance.", href: "/huuk/docs", label: "Open HUUK docs" },
+	{ name: "PUGU", description: "A private AI secretary for daily life and personal systems.", href: "/pugu", label: "Visit PUGU" },
+	{ name: "RUUM", description: "A global art exhibition collector with a shared publishing CMS.", href: "/artibition", label: "Visit RUUM" },
+	{ name: "PUP", description: "A self-hosted social space for rooms, chat and friends.", href: "https://pup.teenueng.com", label: "Visit PUP" },
 ];
 ---
 
@@ -102,7 +103,7 @@ const products = [
 					<section id="all-guides" class="mt-14 scroll-mt-24">
 						<div class="flex items-end justify-between gap-4">
 							<h2 class="font-sans text-2xl font-semibold tracking-[-0.02em]">All guides</h2>
-							<a class="text-xs text-muted-foreground hover:text-foreground" href="/huuk/docs">Open Huuk docs →</a>
+							<a class="text-xs text-muted-foreground hover:text-foreground" href="/huuk/docs">Open HUUK docs →</a>
 						</div>
 						<div class="mt-5 grid gap-3 md:grid-cols-2">
 							{[...groups.entries()].map(([section, items], groupIndex) => (
@@ -162,9 +163,9 @@ const products = [
 				<a class="hover:text-foreground" href="#help">Need help?</a>
 			</nav>
 			<div class="mt-8 rounded-xl border border-border bg-secondary/30 p-5">
-				<p class="font-sans text-sm font-semibold">Open Huuk</p>
+				<p class="font-sans text-sm font-semibold">Open HUUK</p>
 				<p class="mt-2 text-xs leading-5 text-muted-foreground">The content planner for teams that publish every week.</p>
-				<a class="mt-4 inline-flex h-8 items-center rounded-md bg-primary px-3 text-xs font-medium text-primary-foreground" href="https://huuk.teenueng.com">Open Huuk →</a>
+				<a class="mt-4 inline-flex h-8 items-center rounded-md bg-primary px-3 text-xs font-medium text-primary-foreground" href="https://huuk.teenueng.com">Open HUUK →</a>
 			</div>
 		</aside>
 	</div>

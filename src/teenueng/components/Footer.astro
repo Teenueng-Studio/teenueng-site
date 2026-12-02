@@ -14,7 +14,7 @@ interface Props {
 const { items = [], siteTitle = "Teenueng", email = "info@teenueng.com" } = Astro.props;
 const year = new Date().getFullYear();
 const productPaths = new Set(["/huuk", "/pugu", "/artibition"]);
-const productLabels = new Set(["Huuk", "Pugu", "Artibition"]);
+const productLabels = new Set(["HUUK", "PUGU", "RUUM"]);
 const companyItems = items.filter(
 	(item) => !productPaths.has(item.url) && !productLabels.has(item.label),
 );
@@ -42,10 +42,10 @@ const companyItems = items.filter(
 			<div>
 				<p class="text-[10px] font-semibold uppercase tracking-[0.16em] text-muted-foreground">Products</p>
 				<ul class="mt-4 grid gap-2.5 text-sm">
-					<li><a class="text-foreground/75 transition-colors hover:text-brand-violet" href="/huuk">Huuk</a></li>
-					<li><a class="text-foreground/75 transition-colors hover:text-brand-violet" href="/pugu">Pugu</a></li>
-					<li><a class="text-foreground/75 transition-colors hover:text-brand-violet" href="/artibition">Artibition</a></li>
-					<li><a class="text-foreground/75 transition-colors hover:text-brand-violet" href="https://pup.teenueng.com">RUUM</a></li>
+					<li><a class="text-foreground/75 transition-colors hover:text-brand-violet" href="/huuk">HUUK</a></li>
+					<li><a class="text-foreground/75 transition-colors hover:text-brand-violet" href="/pugu">PUGU</a></li>
+					<li><a class="text-foreground/75 transition-colors hover:text-brand-violet" href="/artibition">RUUM</a></li>
+					<li><a class="text-foreground/75 transition-colors hover:text-brand-violet" href="https://pup.teenueng.com">PUP</a></li>
 				</ul>
 			</div>
 			<div>

@@ -1,6 +1,6 @@
 /* Teenueng portfolio — page layout only.
    All component skin + tokens come from the company Kit (styles/kit.css,
-   vendored from components/huuk/style.css — the same file Pugu apps/vue
+   vendored from components/huuk/style.css — the same file PUGU apps/vue
    loads globally). This file keeps ONLY: layout grids/bands, the hero studio
    scene, and tiny glue where the Kit has no primitive (person names, lang
    width fix). Never re-skin .p-* here. */

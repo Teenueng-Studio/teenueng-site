@@ -1,4 +1,4 @@
-export interface ArtibitionExhibition {
+export interface RUUMExhibition {
 	id: string;
 	title: string;
 	categories: string[];
@@ -9,7 +9,7 @@ export interface ArtibitionExhibition {
 	imageUrl: string;
 }
 
-export const artibitionExhibitions: ArtibitionExhibition[] = [
+export const artibitionExhibitions: RUUMExhibition[] = [
 	{
 		id: "1",
 		title: "Echoes of Silence",
