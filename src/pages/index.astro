@@ -23,6 +23,11 @@ const products = [...productResult.entries]
 		return { ...card, href: product.data.link || card.href };
 	});
 const workProducts = products.length > 0 ? products : view.work.products;
+const principleStyles = [
+	{ card: "bg-brand-mint text-[#1E1E1E]", muted: "text-black/60" },
+	{ card: "bg-brand-yellow text-[#1E1E1E]", muted: "text-black/60" },
+	{ card: "bg-brand-pink text-white", muted: "text-white/75" },
+];
 const title = "Teenueng: Software for content creators & marketers";
 const description =
 	"Teenueng is an independent software studio in Thailand. We build calm, useful tools for content creators and content marketers: planning, publishing, and everything around it.";
@@ -152,13 +157,15 @@ const seo = entry
 			</div>
 			<div class="mt-12 grid gap-px overflow-hidden rounded-2xl border border-border bg-border md:grid-cols-3">
 				{
-					view.principles.items.map((principle, index) => (
-						<article class="bg-background p-7 md:p-8">
-							<span class={["mb-6 block h-1 w-8 rounded-full bg-brand-mint", "mb-6 block h-1 w-8 rounded-full bg-brand-yellow", "mb-6 block h-1 w-8 rounded-full bg-brand-pink", "mb-6 block h-1 w-8 rounded-full bg-brand-violet"][index % 4]} />
-							<h3 class="font-serif text-3xl leading-[1.05]">{principle.title}</h3>
-							<p class="mt-4 text-sm leading-6 text-muted-foreground">{principle.body}</p>
-						</article>
-					))
+					view.principles.items.map((principle, index) => {
+						const accent = principleStyles[index % principleStyles.length];
+						return (
+							<article class:list={["p-7 md:p-8", accent.card]}>
+								<h3 class="font-serif text-3xl leading-[1.05]">{principle.title}</h3>
+								<p class:list={["mt-4 text-sm leading-6", accent.muted]}>{principle.body}</p>
+							</article>
+						);
+					})
 				}
 			</div>
 		</div>
