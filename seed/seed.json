@@ -3390,6 +3390,48 @@
   },
   "announcements": [
     {
+      "id": "ann-artibition-live",
+      "slug": "artibition-live",
+      "status": "published",
+      "data": {
+        "title": "Artibition is live",
+        "summary": "Artibition is now live at artibition.teenueng.com with the public exhibition site and app.",
+        "released_at": "2026-12-02T12:00:00.000Z",
+        "channel": "beta",
+        "changes": [
+          {
+            "type": "launch",
+            "text": "Artibition is live at artibition.teenueng.com."
+          },
+          {
+            "type": "feature",
+            "text": "Browse exhibitions, stories and the public art platform."
+          },
+          {
+            "type": "improvement",
+            "text": "The site and app are deployed together on the Teenueng server."
+          }
+        ],
+        "body": [
+          {
+            "_type": "block",
+            "_key": "a0",
+            "style": "normal",
+            "markDefs": [],
+            "children": [
+              {
+                "_type": "span",
+                "_key": "a0s",
+                "text": "Artibition is live. The public exhibition platform is available at artibition.teenueng.com.",
+                "marks": []
+              }
+            ]
+          }
+        ],
+        "release_version": "0.1.0"
+      }
+    },
+    {
       "id": "ann-pugu-01",
       "slug": "pugu-0-1",
       "status": "published",
