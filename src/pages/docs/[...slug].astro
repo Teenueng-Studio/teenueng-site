@@ -45,7 +45,7 @@ const seo = getSeoMeta(entry, {
 	content={{ collection: "docs", id: entry.data.id, slug: entry.id }}
 	nav="docs"
 >
-	<div class="mx-auto grid w-full max-w-[1440px] gap-10 px-5 py-12 md:px-8 md:py-16 xl:grid-cols-[210px_minmax(0,1fr)_220px]">
+	<div class="grid w-full max-w-none gap-10 px-5 py-12 md:px-[120px] md:py-16 xl:grid-cols-[210px_minmax(0,1fr)_220px]">
 		<aside class="sticky top-[82px] hidden self-start xl:block">
 			<DocsSidebar groups={sidebarGroups} current={entry.id} base="/docs" />
 		</aside>
