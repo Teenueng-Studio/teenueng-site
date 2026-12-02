@@ -46,6 +46,8 @@ function TeenuengMark({ className }: { className?: string }) {
     <img
       src="/teenueng-logo.svg"
       alt="Teenueng"
+      width={665}
+      height={264}
       className={cn("h-12 w-auto", className)}
     />
   );

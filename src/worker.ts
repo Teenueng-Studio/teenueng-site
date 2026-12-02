@@ -65,7 +65,7 @@ export default {
 </head>
 <body>
 <main>
-  <img class="mark" src="https://www.teenueng.com/teenueng-logo.svg" alt="Teenueng Studio" />
+  <img class="mark" src="https://www.teenueng.com/teenueng-logo.svg" alt="Teenueng Studio" width="665" height="264" />
   <p class="eyebrow">Teenueng Studio · Coming soon</p>
   <h1>PUP</h1>
   <p>PUP is still being built. The rooms, realtime conversation and small-community tools will open here when they are ready.</p>
