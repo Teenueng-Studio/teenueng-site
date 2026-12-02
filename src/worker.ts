@@ -42,7 +42,55 @@ export default {
 			return Response.redirect(url.toString(), 301);
 		}
 
+		if (url.hostname === "pup.teenueng.com") {
+			const html = `<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="robots" content="noindex" />
+<title>RUUM — Coming soon</title>
+<style>
+  :root { color-scheme: light; --ink: #161616; --muted: #6b7280; --line: #e5e7eb; }
+  * { box-sizing: border-box; }
+  body { margin: 0; min-height: 100dvh; display: grid; place-items: center; padding: 28px; background: #fff; color: var(--ink); font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+  main { width: min(760px, 100%); }
+  .mark { width: 120px; height: auto; display: block; margin-bottom: 56px; }
+  .eyebrow { margin: 0 0 18px; color: var(--muted); font-size: 11px; font-weight: 700; letter-spacing: .22em; text-transform: uppercase; }
+  h1 { margin: 0; font-size: clamp(72px, 16vw, 180px); font-weight: 900; letter-spacing: -.08em; line-height: .78; text-transform: uppercase; }
+  p { max-width: 32rem; margin: 30px 0 0; color: var(--muted); font-size: 17px; font-weight: 400; line-height: 1.65; }
+  footer { display: flex; flex-wrap: wrap; gap: 18px; align-items: center; margin-top: 54px; border-top: 1px solid var(--line); padding-top: 20px; font-size: 12px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; }
+  a { color: var(--ink); text-underline-offset: 4px; }
+</style>
+</head>
+<body>
+<main>
+  <img class="mark" src="https://www.teenueng.com/teenueng-logo.svg" alt="Teenueng Studio" />
+  <p class="eyebrow">Teenueng Studio · Coming soon</p>
+  <h1>RUUM</h1>
+  <p>RUUM is still being built. The rooms, realtime conversation and small-community tools will open here when they are ready.</p>
+  <footer>
+    <a href="https://www.teenueng.com">Teenueng Studio</a>
+    <a href="mailto:hello@teenueng.com">hello@teenueng.com</a>
+  </footer>
+</main>
+</body>
+</html>`;
+			return new Response(html, {
+				status: 200,
+				headers: {
+					"content-type": "text/html; charset=utf-8",
+					"cache-control": "no-store",
+					"x-robots-tag": "noindex",
+				},
+			});
+		}
+
 		if (url.hostname === "artibition.teenueng.com") {
+			return Response.redirect(`https://ruum.teenueng.com${url.pathname}${url.search}`, 301);
+		}
+
+		if (url.hostname === "ruum.teenueng.com") {
 			let path = url.pathname.replace(/\/+$/, "") || "/";
 			if (path === "/en" || path === "/th") path = "/";
 			else if (path.startsWith("/en/") || path.startsWith("/th/")) path = path.slice(3);

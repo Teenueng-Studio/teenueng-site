@@ -8,7 +8,9 @@
 	"routes": [
 		{ "pattern": "www.teenueng.com/*", "zone_name": "teenueng.com" },
 		{ "pattern": "teenueng.com/*", "zone_name": "teenueng.com" },
-		{ "pattern": "artibition.teenueng.com/*", "zone_name": "teenueng.com" }
+		{ "pattern": "artibition.teenueng.com/*", "zone_name": "teenueng.com" },
+		{ "pattern": "ruum.teenueng.com/*", "zone_name": "teenueng.com" },
+		{ "pattern": "pup.teenueng.com/*", "zone_name": "teenueng.com" }
 	],
 	"d1_databases": [
 		{

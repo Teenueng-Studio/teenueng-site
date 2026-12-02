@@ -3367,11 +3367,11 @@
         "status": "published",
         "data": {
           "name": "RUUM",
-          "summary": "A self-hosted social space for rooms, realtime chat, friends and notifications. Live at ruum.teenueng.com.",
+          "summary": "A self-hosted social space for rooms, realtime chat, friends and notifications. Coming soon at pup.teenueng.com.",
           "content": {
             "name": "RUUM",
             "meta": "Community · Rooms · Chat",
-            "description": "A self-hosted social space for rooms, realtime chat, friends and notifications. Live at ruum.teenueng.com.",
+            "description": "A self-hosted social space for rooms, realtime chat, friends and notifications. Coming soon at pup.teenueng.com.",
             "features": [
               "Domes & rooms",
               "Realtime chat",
@@ -3380,9 +3380,9 @@
             ],
             "imageKey": "mock",
             "alt": "RUUM social space",
-            "href": "https://ruum.teenueng.com"
+            "href": "https://pup.teenueng.com"
           },
-          "link": "https://ruum.teenueng.com",
+          "link": "https://pup.teenueng.com",
           "sort_order": 40
         }
       }
@@ -3506,22 +3506,22 @@
       "slug": "ruum-0-1",
       "status": "published",
       "data": {
-        "title": "RUUM 0.1",
-        "summary": "RUUM is live at ruum.teenueng.com, with separate service repositories and a clean redirect from the old domain.",
+        "title": "RUUM is coming soon",
+        "summary": "RUUM is being built at pup.teenueng.com. The room and realtime tools are not open yet.",
         "released_at": "2026-12-02T09:00:00.000Z",
-        "channel": "stable",
+        "channel": "alpha",
         "changes": [
           {
-            "type": "launch",
-            "text": "RUUM is live at ruum.teenueng.com."
+            "type": "change",
+            "text": "RUUM is moving to pup.teenueng.com."
           },
           {
             "type": "improvement",
-            "text": "The API, web client, application and site now have separate repositories."
+            "text": "The new domain is a private coming-soon page while the product is unfinished."
           },
           {
             "type": "change",
-            "text": "The old room domain redirects to ruum.teenueng.com."
+            "text": "The old room domain now points to the coming-soon page."
           }
         ],
         "body": [
@@ -3534,7 +3534,7 @@
               {
                 "_type": "span",
                 "_key": "r0s",
-                "text": "RUUM is live. The social space has a new name, a new home at ruum.teenueng.com, and separate repositories for each service.",
+                "text": "RUUM is still being built. The rooms, realtime conversation and small-community tools will open at pup.teenueng.com when they are ready.",
                 "marks": []
               }
             ]
@@ -3548,7 +3548,7 @@
               {
                 "_type": "span",
                 "_key": "r1s",
-                "text": "What changed",
+                "text": "Current status",
                 "marks": []
               }
             ]
@@ -3562,7 +3562,7 @@
               {
                 "_type": "span",
                 "_key": "r2s",
-                "text": "The old room domain redirects to the new home. The API, web client, application and site can now evolve independently.",
+                "text": "The domain currently shows a coming-soon page. The product, API and repositories remain in development.",
                 "marks": []
               }
             ]
