@@ -105,6 +105,7 @@ const isExternal = (href: string | undefined) => href?.startsWith("http") ?? fal
 		document.documentElement.classList.add("product-focus-ready");
 		const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 		const revealed = new Set<HTMLElement>();
+		let initialPass = true;
 		let frame = 0;
 		const updateProductFocus = () => {
 			frame = 0;
@@ -114,7 +115,7 @@ const isExternal = (href: string | undefined) => href?.startsWith("http") ?? fal
 				const rect = item.getBoundingClientRect();
 				const distance = Math.abs(rect.top + rect.height / 2 - midpoint);
 				const measured = reduceMotion ? 1 : Math.max(0, Math.min(1, 1 - distance / range));
-				if (measured >= 0.9 || rect.top < window.innerHeight * 0.65) revealed.add(item);
+				if ((initialPass && rect.top < window.innerHeight * 0.5) || measured >= 0.98) revealed.add(item);
 				const progress = revealed.has(item) ? 1 : measured;
 				item.style.opacity = String(progress);
 				item.style.filter = progress > 0.995 ? "none" : `blur(${((1 - progress) * 8).toFixed(2)}px)`;
@@ -130,6 +131,7 @@ const isExternal = (href: string | undefined) => href?.startsWith("http") ?? fal
 		window.addEventListener("pageshow", schedule);
 		window.addEventListener("load", schedule);
 		updateProductFocus();
+		initialPass = false;
 		setTimeout(updateProductFocus, 80);
 	}
 </script>
