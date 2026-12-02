@@ -1,0 +1,7 @@
+Teenueng site
+Copyright (c) 2026 Teenueng Studio
+
+This project is built with open-source software, including Astro, EmDash,
+shadcn/ui, Tailwind CSS, and their dependencies. Those components remain
+under their respective licences. The Teenueng brand assets are not covered
+by the MIT licence; see TRADEMARK.md.

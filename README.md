@@ -23,6 +23,7 @@ Public Teenueng site, product pages, documentation and the shared Teenueng CMS. 
 | `/blog` | Blog |
 | `/announcements` | Version announcements |
 | `/huuk/pricing`, `/huuk/contact` | Huuk commercial pages |
+| `/privacy`, `/terms`, `/security` | Legal and security pages |
 | `/huuk/docs` | Legacy Huuk documentation |
 | `/_emdash/admin` | Teenueng CMS |
 
