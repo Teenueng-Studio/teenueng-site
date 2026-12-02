@@ -22,7 +22,7 @@ const accents = ["bg-brand-mint", "bg-brand-yellow", "bg-brand-pink", "bg-brand-
 const isExternal = (href: string | undefined) => href?.startsWith("http") ?? false;
 ---
 
-<section id="work" class="mx-auto w-full max-w-[1240px] px-5 py-20 md:px-8 md:py-28">
+<section id="work" data-focus-container class="mx-auto w-full max-w-[1240px] px-5 py-20 md:px-8 md:py-28">
 	<h2 class="text-balance text-[clamp(38px,5vw,64px)] leading-[0.98]">{title}</h2>
 
 	<div class="mt-14 flex flex-col">
@@ -100,26 +100,23 @@ const isExternal = (href: string | undefined) => href?.startsWith("http") ?? fal
 	</div>
 </section>
 <script>
-	const productFocusItems = Array.from(document.querySelectorAll("[data-product-focus]"));
+	const productFocusItems = Array.from(document.querySelectorAll<HTMLElement>("[data-product-focus]"));
 	if (productFocusItems.length > 0) {
 		document.documentElement.classList.add("product-focus-ready");
+		const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 		let frame = 0;
 		const updateProductFocus = () => {
 			frame = 0;
 			const midpoint = window.innerHeight / 2;
-			let active: Element | null = null;
-			let distance = Number.POSITIVE_INFINITY;
+			const range = Math.max(window.innerHeight * 0.72, 320);
 			for (const item of productFocusItems) {
 				const rect = item.getBoundingClientRect();
-				if (rect.bottom <= 0 || rect.top >= window.innerHeight) continue;
-				const next = Math.abs((rect.top + rect.bottom) / 2 - midpoint);
-				if (next < distance) {
-					distance = next;
-					active = item;
-				}
-			}
-			for (const item of productFocusItems) {
-				item.classList.toggle("is-in-focus", item === active);
+				const distance = Math.abs(rect.top + rect.height / 2 - midpoint);
+				const progress = reduceMotion ? 1 : Math.max(0, Math.min(1, 1 - distance / range));
+				item.style.opacity = String(progress);
+				item.style.filter = progress > 0.995 ? "none" : `blur(${((1 - progress) * 8).toFixed(2)}px)`;
+				item.style.pointerEvents = progress > 0.5 ? "auto" : "none";
+				item.classList.toggle("is-in-focus", progress >= 0.995);
 			}
 		};
 		const schedule = () => {
@@ -133,17 +130,13 @@ const isExternal = (href: string | undefined) => href?.startsWith("http") ?? fal
 
 <style is:global>
 	.product-focus-ready .product-focus-item {
-		transition: opacity 500ms ease;
-	}
-	.product-focus-ready .product-focus-item:not(.is-in-focus) {
-		pointer-events: none;
-		opacity: 0;
+		will-change: opacity, filter;
 	}
 	@media (prefers-reduced-motion: reduce) {
 		.product-focus-ready .product-focus-item {
 			pointer-events: auto !important;
 			opacity: 1 !important;
-			transition: none;
+			filter: none !important;
 		}
 	}
 </style>
