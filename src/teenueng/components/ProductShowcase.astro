@@ -28,7 +28,7 @@ const isExternal = (href: string | undefined) => href?.startsWith("http") ?? fal
 	<div class="mt-14 flex flex-col">
 		{
 			products.map((product, index) => (
-				<div>
+				<div data-product-focus class="product-focus-item">
 					<div class="grid gap-10 md:grid-cols-2 md:items-center md:gap-8">
 						<div class={cn(index % 2 === 1 && "md:order-2")}>
 							<h3 class="font-serif text-[clamp(40px,5vw,64px)] leading-[0.98]">{product.name}</h3>
@@ -99,3 +99,52 @@ const isExternal = (href: string | undefined) => href?.startsWith("http") ?? fal
 		}
 	</div>
 </section>
+<script>
+	const productFocusItems = Array.from(document.querySelectorAll("[data-product-focus]"));
+	if (productFocusItems.length > 0) {
+		document.documentElement.classList.add("product-focus-ready");
+		let frame = 0;
+		const updateProductFocus = () => {
+			frame = 0;
+			const midpoint = window.innerHeight / 2;
+			let active: Element | null = null;
+			let distance = Number.POSITIVE_INFINITY;
+			for (const item of productFocusItems) {
+				const rect = item.getBoundingClientRect();
+				if (rect.bottom <= 0 || rect.top >= window.innerHeight) continue;
+				const next = Math.abs((rect.top + rect.bottom) / 2 - midpoint);
+				if (next < distance) {
+					distance = next;
+					active = item;
+				}
+			}
+			for (const item of productFocusItems) {
+				item.classList.toggle("is-in-focus", item === active);
+			}
+		};
+		const schedule = () => {
+			if (!frame) frame = requestAnimationFrame(updateProductFocus);
+		};
+		window.addEventListener("scroll", schedule, { passive: true });
+		window.addEventListener("resize", schedule);
+		updateProductFocus();
+	}
+</script>
+
+<style is:global>
+	.product-focus-ready .product-focus-item {
+		transition: filter 500ms ease, opacity 500ms ease;
+	}
+	.product-focus-ready .product-focus-item:not(.is-in-focus) {
+		filter: blur(7px);
+		opacity: 0.42;
+	}
+	@media (prefers-reduced-motion: reduce) {
+		.product-focus-ready .product-focus-item {
+			filter: none !important;
+			opacity: 1 !important;
+			transition: none;
+		}
+	}
+</style>
+
