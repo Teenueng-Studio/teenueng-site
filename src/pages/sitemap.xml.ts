@@ -1,5 +1,6 @@
 import type { APIRoute } from "astro";
 import { getEmDashCollection, getSiteSettings } from "emdash";
+import { artibitionExhibitions } from "../teenueng/artibition-data";
 
 const escapeXml = (value: string) =>
 	value
@@ -26,6 +27,8 @@ export const GET: APIRoute = async ({ url }) => {
 		"/artibition/about",
 		"/artibition/exhibitions",
 		"/artibition/blog",
+		"/artibition/privacy",
+		"/artibition/terms",
 		"/docs",
 		"/blog",
 		"/announcements",
@@ -39,6 +42,9 @@ export const GET: APIRoute = async ({ url }) => {
 	];
 
 	const entries: { path: string; lastmod?: string }[] = staticPaths.map((path) => ({ path }));
+	for (const exhibition of artibitionExhibitions) {
+		entries.push({ path: `/artibition/exhibitions/${exhibition.id}` });
+	}
 
 	const [teenueng, pages, docs, posts, announcements] = await Promise.all([
 		getEmDashCollection("teenueng_pages"),

@@ -1,52 +1,198 @@
 ---
-import { getEmDashEntry, getSeoMeta } from "emdash";
-import { productPageView } from "../teenueng/cms";
-import ProductLanding from "../teenueng/components/ProductLanding.astro";
-import Layout from "../teenueng/layouts/Layout.astro";
+import ArtibitionLayout from "../teenueng/layouts/ArtibitionLayout.astro";
+import { artibitionExhibitions } from "../teenueng/artibition-data";
 
-const lang = "en" as const;
-const { entry, cacheHint } = await getEmDashEntry("products", "artibition");
-if (Astro.cache?.enabled) Astro.cache.set(cacheHint);
-if (!entry) return Astro.rewrite("/404");
-
-const view = productPageView(
-	{
-		product: entry.data.content,
-		siblingHref: "/huuk",
-		siblingLabel: "See Huuk →",
-		featuresTitle: "Features",
-		backLabel: "Back to home",
-		ctaLabel: "Explore Artibition",
-	},
-	lang,
-);
-const title = "Artibition — exhibition discovery by Teenueng";
+const title = "Artibition — Global Art Exhibition Collector";
 const description =
-	view.product.description ||
-	"A global platform for discovering art exhibitions anywhere in the world.";
-const seo = getSeoMeta(entry, {
-	siteUrl: Astro.url.origin,
-	path: Astro.url.pathname,
-	defaultTitle: "Artibition — exhibition discovery",
-	defaultDescription: description,
-});
+	"Never miss an exhibition that matters to you, anywhere in the world. Artibition connects art lovers with extraordinary physical and digital art exhibitions.";
 ---
 
-<Layout
-	title={title}
-	description={description}
-	seo={seo}
-	content={{ collection: "products", id: entry.data.id, slug: entry.id }}
->
-	<ProductLanding
-		page={view}
-		primaryHref="/artibition/exhibitions"
-		links={[
-			{ label: "About Artibition", href: "/artibition/about" },
-			{ label: "Exhibitions", href: "/artibition/exhibitions" },
-			{ label: "Journal", href: "/artibition/blog" },
-			{ label: "Privacy", href: "/privacy" },
-			{ label: "Terms", href: "/terms" },
-		]}
-	/>
-</Layout>
+<ArtibitionLayout title={title} description={description} path="/artibition">
+	<main class="art-home">
+		{artibitionExhibitions.map((exhibition, index) => (
+			<section class:list={["art-home-slide", index % 2 !== 0 && "is-reverse"]}>
+				<div class="art-home-index">
+					<span>{String(index + 1).padStart(2, "0")} <em>/ {String(artibitionExhibitions.length).padStart(2, "0")}</em></span>
+					<span class="art-home-scroll">Scroll <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m19.5 8.25-7.5 7.5-7.5-7.5" /></svg></span>
+				</div>
+				<figure class="art-home-image">
+					<img src={exhibition.imageUrl} alt={exhibition.title} loading={index === 0 ? "eager" : "lazy"} />
+				</figure>
+				<div class="art-home-copy">
+					<p class="art-home-meta">{exhibition.date}<br />{exhibition.location}</p>
+					<h1>{exhibition.title}</h1>
+					<p class="art-home-categories">{exhibition.categories.join(" · ")}</p>
+					<p class="art-home-description">{exhibition.description}</p>
+					<a class="art-home-cta" href={`/artibition/exhibitions/${exhibition.id}`}>Discover</a>
+				</div>
+			</section>
+		))}
+	</main>
+</ArtibitionLayout>
+
+<style>
+	.art-home {
+		height: 100dvh;
+		overflow-y: auto;
+		scroll-snap-type: y mandatory;
+		scrollbar-width: none;
+	}
+	.art-home::-webkit-scrollbar {
+		display: none;
+	}
+	.art-home-slide {
+		display: grid;
+		grid-template-columns: 1fr;
+		min-height: 100dvh;
+		scroll-snap-align: start;
+		scroll-snap-stop: always;
+		padding: 96px 20px 28px;
+	}
+	.art-home-index {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		font-size: 11px;
+		font-weight: 700;
+		letter-spacing: 0.16em;
+		text-transform: uppercase;
+	}
+	.art-home-index em {
+		color: var(--art-muted);
+		font-style: normal;
+	}
+	.art-home-scroll {
+		display: flex;
+		align-items: center;
+		gap: 8px;
+		color: var(--art-muted);
+	}
+	.art-home-scroll svg {
+		width: 18px;
+		height: 18px;
+		animation: art-bounce 1.6s infinite;
+	}
+	@keyframes art-bounce {
+		0%,
+		100% { transform: translateY(0); }
+		50% { transform: translateY(4px); }
+	}
+	.art-home-image {
+		overflow: hidden;
+		margin: 16px 0;
+		background: #f3f4f6;
+	}
+	.art-home-image img {
+		width: 100%;
+		height: 100%;
+		min-height: 38vh;
+		object-fit: cover;
+		transition: transform 2s ease-out;
+	}
+	.art-home-slide:hover .art-home-image img {
+		transform: scale(1.025);
+	}
+	.art-home-copy {
+		display: flex;
+		flex-direction: column;
+		align-items: flex-start;
+		justify-content: center;
+		padding: 8px 4px;
+	}
+	.art-home-meta {
+		color: var(--art-muted);
+		font-size: 11px;
+		font-weight: 700;
+		letter-spacing: 0.22em;
+		line-height: 1.9;
+		text-transform: uppercase;
+	}
+	.art-home-copy h1 {
+		max-width: 11ch;
+		margin-top: 14px;
+		font-size: clamp(44px, 13vw, 88px);
+		font-weight: 900;
+		letter-spacing: -0.055em;
+		line-height: 0.86;
+		text-transform: uppercase;
+	}
+	.art-home-categories {
+		margin-top: 14px;
+		color: var(--art-muted);
+		font-size: 10px;
+		font-weight: 700;
+		letter-spacing: 0.16em;
+		text-transform: uppercase;
+	}
+	.art-home-description {
+		max-width: 32rem;
+		margin-top: 18px;
+		color: #6b7280;
+		font-size: 14px;
+		font-weight: 300;
+		line-height: 1.6;
+	}
+	.art-home-cta {
+		margin-top: 24px;
+		border-bottom: 3px solid var(--art-ink);
+		padding-bottom: 4px;
+		font-size: 12px;
+		font-weight: 800;
+		letter-spacing: 0.18em;
+		text-transform: uppercase;
+	}
+	.art-home-cta:hover {
+		border-color: var(--art-muted);
+		color: var(--art-muted);
+	}
+	@media (min-width: 900px) {
+		.art-home-slide {
+			grid-template-columns: 0.55fr 2.2fr 1.25fr;
+			align-items: center;
+			gap: 0;
+			padding: 0 40px;
+		}
+		.art-home-index {
+			align-self: stretch;
+			flex-direction: column;
+			align-items: flex-start;
+			justify-content: space-between;
+			border-left: 1px solid var(--art-line);
+			padding: 40px 0 40px 16px;
+		}
+		.art-home-scroll {
+			flex-direction: column;
+			align-items: flex-start;
+			transform: rotate(-90deg) translateX(20px);
+			transform-origin: left bottom;
+		}
+		.art-home-image {
+			height: 100dvh;
+			margin: 0;
+		}
+		.art-home-image img {
+			min-height: 100dvh;
+		}
+		.art-home-copy {
+			padding: 80px 64px;
+		}
+		.art-home-slide.is-reverse {
+			grid-template-columns: 0.55fr 1.25fr 2.2fr;
+		}
+		.art-home-slide.is-reverse .art-home-image {
+			order: 3;
+		}
+		.art-home-slide.is-reverse .art-home-copy {
+			order: 2;
+			align-items: flex-end;
+			text-align: right;
+		}
+		.art-home-slide.is-reverse .art-home-index {
+			order: 1;
+		}
+		.art-home-slide.is-reverse .art-home-meta,
+		.art-home-slide.is-reverse .art-home-categories {
+			text-align: right;
+		}
+	}
+</style>

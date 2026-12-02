@@ -1,0 +1,431 @@
+---
+import "@fontsource-variable/ibm-plex-sans";
+import { artibitionExhibitions } from "../artibition-data";
+
+interface Props {
+	title: string;
+	description: string;
+	path?: string;
+}
+
+const { title, description, path = Astro.url.pathname } = Astro.props;
+const canonical = new URL(path, "https://www.teenueng.com").toString();
+const isHome = path === "/artibition" || path === "/artibition/";
+const isAbout = path.startsWith("/artibition/about");
+const isBlog = path.startsWith("/artibition/blog");
+const isExhibitions = path.startsWith("/artibition/exhibitions");
+---
+
+<!doctype html>
+<html lang="en" class="art-root">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<title>{title} | Artibition</title>
+		<meta name="description" content={description} />
+		<link rel="canonical" href={canonical} />
+		<meta property="og:title" content={`${title} | Artibition`} />
+		<meta property="og:description" content={description} />
+		<meta property="og:type" content="website" />
+		<link rel="icon" href="/artibition/favicon.svg" type="image/svg+xml" />
+	</head>
+	<body class="art-site">
+		<header class="art-nav">
+			<a class="art-logo" href="/artibition" aria-label="Artibition home">artibition</a>
+			<nav class="art-links" aria-label="Artibition">
+				<a class:list={["art-link", isHome && "is-active"]} href="/artibition">Home</a>
+				<a class:list={["art-link", isAbout && "is-active"]} href="/artibition/about">About us</a>
+				<a class:list={["art-link", isBlog && "is-active"]} href="/artibition/blog">Blog</a>
+				<a class:list={["art-link", isExhibitions && "is-active"]} href="/artibition/exhibitions">Exhibitions</a>
+			</nav>
+			<button class="art-search-open" type="button" data-search-open aria-label="Search exhibitions">
+				<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+					<path stroke-linecap="round" stroke-linejoin="round" d="m21 21-5.197-5.197m0 0A7.5 7.5 0 1 0 5.196 5.196a7.5 7.5 0 0 0 10.607 10.607Z" />
+				</svg>
+				<span>Search</span>
+			</button>
+			<button class="art-menu-toggle" type="button" data-menu-toggle aria-label="Open menu" aria-expanded="false">
+				<span></span><span></span><span></span>
+			</button>
+		</header>
+
+		<div class="art-mobile-menu" data-mobile-menu>
+			<a href="/artibition">Home</a>
+			<a href="/artibition/about">About us</a>
+			<a href="/artibition/blog">Blog</a>
+			<a href="/artibition/exhibitions">Exhibitions</a>
+			<button type="button" data-search-open>Search</button>
+		</div>
+
+		<slot />
+
+		<dialog class="art-search" data-search-dialog>
+			<div class="art-search-panel">
+				<div class="art-search-head">
+					<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+						<path stroke-linecap="round" stroke-linejoin="round" d="m21 21-5.197-5.197m0 0A7.5 7.5 0 1 0 5.196 5.196a7.5 7.5 0 0 0 10.607 10.607Z" />
+					</svg>
+					<input type="search" placeholder="Search exhibitions by title, location, or discipline..." data-search-input autocomplete="off" />
+					<button type="button" data-search-close>ESC</button>
+				</div>
+				<div class="art-search-results" data-search-results>
+					{artibitionExhibitions.map((exhibition) => (
+						<a class="art-search-item" href={`/artibition/exhibitions/${exhibition.id}`} data-search-item data-search-text={`${exhibition.title} ${exhibition.location} ${exhibition.categories.join(" ")}`.toLowerCase()}>
+							<img src={exhibition.imageUrl} alt="" loading="lazy" />
+							<span>
+								<strong>{exhibition.title}</strong>
+								<small>{exhibition.location} · {exhibition.categories.join(", ")}</small>
+							</span>
+						</a>
+					))}
+					<p class="art-search-empty" data-search-empty hidden>No exhibitions found.</p>
+				</div>
+			</div>
+		</dialog>
+
+		<script>
+			const menuToggle = document.querySelector<HTMLButtonElement>("[data-menu-toggle]");
+			const mobileMenu = document.querySelector<HTMLElement>("[data-mobile-menu]");
+			menuToggle?.addEventListener("click", () => {
+				const open = mobileMenu?.classList.toggle("is-open") ?? false;
+				menuToggle.setAttribute("aria-expanded", String(open));
+			});
+
+			const dialog = document.querySelector<HTMLDialogElement>("[data-search-dialog]");
+			const input = document.querySelector<HTMLInputElement>("[data-search-input]");
+			const items = [...document.querySelectorAll<HTMLElement>("[data-search-item]")];
+			const empty = document.querySelector<HTMLElement>("[data-search-empty]");
+			const render = () => {
+				const q = (input?.value ?? "").trim().toLowerCase();
+				let visible = 0;
+				for (const item of items) {
+					const match = !q || (item.dataset.searchText ?? "").includes(q);
+					item.hidden = !match;
+					if (match) visible++;
+				}
+				if (empty) empty.hidden = visible > 0;
+			};
+			document.querySelectorAll("[data-search-open]").forEach((button) => {
+				button.addEventListener("click", () => {
+					mobileMenu?.classList.remove("is-open");
+					dialog?.showModal();
+					requestAnimationFrame(() => input?.focus());
+					render();
+				});
+			});
+			document.querySelectorAll("[data-search-close]").forEach((button) => {
+				button.addEventListener("click", () => dialog?.close());
+			});
+			dialog?.addEventListener("click", (event) => {
+				if (event.target === dialog) dialog.close();
+			});
+			input?.addEventListener("input", render);
+		</script>
+
+		<style is:global>
+			.art-root,
+			.art-root body {
+				margin: 0;
+				min-height: 100%;
+			}
+
+			.art-root {
+				--art-ink: #161616;
+				--art-muted: #9ca3af;
+				--art-line: #e5e7eb;
+				--art-bg: #ffffff;
+				background: var(--art-bg);
+				color: var(--art-ink);
+			}
+
+			.art-site {
+				min-height: 100vh;
+				background: var(--art-bg);
+				color: var(--art-ink);
+				font-family: "IBM Plex Sans Variable", "IBM Plex Sans", Arial, Helvetica, sans-serif;
+				font-weight: 400;
+				-webkit-font-smoothing: antialiased;
+			}
+
+			.art-site *,
+			.art-site *::before,
+			.art-site *::after {
+				box-sizing: border-box;
+			}
+
+			.art-site a {
+				color: inherit;
+				text-decoration: none;
+			}
+
+			.art-site img {
+				display: block;
+				max-width: 100%;
+			}
+
+			.art-site h1,
+			.art-site h2,
+			.art-site h3,
+			.art-site p {
+				margin: 0;
+			}
+
+			.art-nav {
+				position: fixed;
+				inset: 0 0 auto;
+				z-index: 50;
+				display: flex;
+				align-items: center;
+				justify-content: space-between;
+				height: 88px;
+				padding: 0 40px;
+				background: linear-gradient(#fff 55%, rgb(255 255 255 / 0));
+				pointer-events: none;
+			}
+
+			.art-nav > * {
+				pointer-events: auto;
+			}
+
+			.art-logo {
+				font-size: 24px;
+				font-weight: 800;
+				letter-spacing: -0.06em;
+				text-transform: lowercase;
+			}
+
+			.art-links {
+				position: absolute;
+				left: 50%;
+				display: flex;
+				gap: 34px;
+				transform: translateX(-50%);
+			}
+
+			.art-link {
+				padding-bottom: 4px;
+				border-bottom: 2px solid transparent;
+				color: var(--art-muted);
+				font-size: 12px;
+				font-weight: 700;
+				letter-spacing: 0.18em;
+				text-transform: uppercase;
+				transition: color 160ms ease, border-color 160ms ease;
+			}
+
+			.art-link:hover,
+			.art-link.is-active {
+				border-color: var(--art-ink);
+				color: var(--art-ink);
+			}
+
+			.art-search-open {
+				display: flex;
+				align-items: center;
+				gap: 8px;
+				border: 0;
+				background: transparent;
+				color: var(--art-ink);
+				cursor: pointer;
+				font: inherit;
+				font-size: 12px;
+				font-weight: 700;
+				letter-spacing: 0.18em;
+				text-transform: uppercase;
+			}
+
+			.art-search-open svg {
+				width: 16px;
+				height: 16px;
+			}
+
+			.art-menu-toggle {
+				display: none;
+				flex-direction: column;
+				gap: 5px;
+				width: 32px;
+				border: 0;
+				background: transparent;
+				cursor: pointer;
+			}
+
+			.art-menu-toggle span {
+				display: block;
+				height: 2px;
+				width: 100%;
+				background: var(--art-ink);
+			}
+
+			.art-mobile-menu {
+				position: fixed;
+				inset: 0;
+				z-index: 45;
+				display: none;
+				flex-direction: column;
+				align-items: center;
+				justify-content: center;
+				gap: 28px;
+				background: #fff;
+			}
+
+			.art-mobile-menu.is-open {
+				display: flex;
+			}
+
+			.art-mobile-menu a,
+			.art-mobile-menu button {
+				border: 0;
+				background: transparent;
+				color: var(--art-ink);
+				cursor: pointer;
+				font: inherit;
+				font-size: 24px;
+				font-weight: 700;
+				letter-spacing: 0.16em;
+				text-transform: uppercase;
+			}
+
+			.art-display {
+				font-size: clamp(56px, 12vw, 200px);
+				font-weight: 900;
+				letter-spacing: -0.065em;
+				line-height: 0.82;
+				text-transform: uppercase;
+			}
+
+			.art-label {
+				color: var(--art-muted);
+				font-size: 11px;
+				font-weight: 600;
+				letter-spacing: 0.28em;
+				text-transform: uppercase;
+			}
+
+			.art-rule {
+				border-top: 1px solid var(--art-ink);
+				padding-top: 14px;
+			}
+
+			.art-search {
+				width: min(680px, calc(100vw - 32px));
+				margin: 12vh auto auto;
+				padding: 0;
+				border: 1px solid var(--art-line);
+				border-radius: 0;
+				background: #fff;
+				color: var(--art-ink);
+				box-shadow: 0 24px 90px rgb(0 0 0 / 0.16);
+			}
+
+			.art-search::backdrop {
+				background: rgb(0 0 0 / 0.42);
+				backdrop-filter: blur(4px);
+			}
+
+			.art-search-head {
+				display: flex;
+				align-items: center;
+				gap: 14px;
+				padding: 20px;
+				border-bottom: 1px solid var(--art-line);
+			}
+
+			.art-search-head svg {
+				width: 22px;
+				height: 22px;
+				color: var(--art-muted);
+			}
+
+			.art-search-head input {
+				flex: 1;
+				border: 0;
+				outline: 0;
+				color: var(--art-ink);
+				font: inherit;
+				font-size: 18px;
+				background: transparent;
+			}
+
+			.art-search-head button {
+				border: 0;
+				background: transparent;
+				color: var(--art-muted);
+				cursor: pointer;
+				font: inherit;
+				font-size: 10px;
+				font-weight: 700;
+				letter-spacing: 0.16em;
+			}
+
+			.art-search-results {
+				max-height: min(60vh, 540px);
+				overflow-y: auto;
+			}
+
+			.art-search-item {
+				display: flex;
+				align-items: center;
+				gap: 16px;
+				padding: 14px 20px;
+				border-bottom: 1px solid #f3f4f6;
+			}
+
+			.art-search-item:hover {
+				background: #f9fafb;
+			}
+
+			.art-search-item img {
+				width: 64px;
+				height: 64px;
+				object-fit: cover;
+				background: #f3f4f6;
+			}
+
+			.art-search-item strong {
+				display: block;
+				font-size: 16px;
+				font-weight: 800;
+				letter-spacing: -0.02em;
+				text-transform: uppercase;
+			}
+
+			.art-search-item small {
+				display: block;
+				margin-top: 4px;
+				color: var(--art-muted);
+				font-size: 10px;
+				font-weight: 700;
+				letter-spacing: 0.14em;
+				text-transform: uppercase;
+			}
+
+			.art-search-empty {
+				padding: 36px 20px;
+				color: var(--art-muted);
+				font-size: 11px;
+				font-weight: 700;
+				letter-spacing: 0.16em;
+				text-align: center;
+				text-transform: uppercase;
+			}
+
+			@media (max-width: 760px) {
+				.art-nav {
+					height: 72px;
+					padding: 0 20px;
+				}
+				.art-links,
+				.art-search-open span {
+					display: none;
+				}
+				.art-search-open {
+					margin-left: auto;
+					margin-right: 18px;
+				}
+				.art-menu-toggle {
+					display: flex;
+				}
+			}
+		</style>
+	</body>
+</html>

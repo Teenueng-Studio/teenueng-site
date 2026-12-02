@@ -1,3 +1,67 @@
 ---
-return Astro.redirect("/privacy", 301);
+import ArtibitionLayout from "../../teenueng/layouts/ArtibitionLayout.astro";
 ---
+
+<ArtibitionLayout title="Privacy Policy — Artibition" description="How Artibition handles personal data." path="/artibition/privacy">
+	<main class="art-legal">
+		<p class="art-label">Artibition</p>
+		<h1>Privacy Policy</h1>
+		<p class="art-legal-date">Last updated: June 21, 2026</p>
+		<h2>1. Introduction</h2>
+		<p>Welcome to Artibition. We respect your privacy and are committed to protecting your personal data. This policy explains how we look after your personal data when you visit our website and tells you about your privacy rights.</p>
+		<h2>2. The Data We Collect About You</h2>
+		<p>We may collect, use, store and transfer different kinds of personal data, including identity data, contact data, technical data such as IP address and browser details, and usage data about how you use the site.</p>
+		<h2>3. How We Use Your Personal Data</h2>
+		<p>We use personal data where we need to perform a contract, where it is necessary for our legitimate interests, or where we need to comply with a legal obligation.</p>
+		<h2>4. Data Security</h2>
+		<p>We use appropriate security measures to prevent personal data from being accidentally lost, used, accessed, altered or disclosed without authorisation. Access is limited to people who have a business need to know.</p>
+		<h2>5. Contact Us</h2>
+		<p>If you have questions about this policy or our privacy practices, contact <a href="mailto:hello@teenueng.com">hello@teenueng.com</a>.</p>
+	</main>
+</ArtibitionLayout>
+
+<style>
+	.art-legal {
+		max-width: 820px;
+		margin: 0 auto;
+		padding: 120px 20px 90px;
+	}
+	.art-legal h1 {
+		margin-top: 18px;
+		font-size: clamp(42px, 7vw, 72px);
+		font-weight: 900;
+		letter-spacing: -0.05em;
+		line-height: 0.95;
+		text-transform: uppercase;
+	}
+	.art-legal-date {
+		margin-top: 18px;
+		color: var(--art-muted);
+		font-size: 11px;
+		font-weight: 700;
+		letter-spacing: 0.16em;
+		text-transform: uppercase;
+	}
+	.art-legal h2 {
+		margin-top: 42px;
+		font-size: 14px;
+		font-weight: 800;
+		letter-spacing: 0.16em;
+		text-transform: uppercase;
+	}
+	.art-legal p {
+		margin-top: 14px;
+		color: #4b5563;
+		font-size: 16px;
+		font-weight: 300;
+		line-height: 1.7;
+	}
+	.art-legal a {
+		border-bottom: 1px solid currentColor;
+	}
+	@media (min-width: 760px) {
+		.art-legal {
+			padding: 150px 40px 120px;
+		}
+	}
+</style>

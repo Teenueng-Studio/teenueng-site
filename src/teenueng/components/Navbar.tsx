@@ -46,7 +46,7 @@ function TeenuengMark({ className }: { className?: string }) {
     <img
       src="/teenueng-logo.svg"
       alt="Teenueng"
-      className={cn("h-8 w-auto", className)}
+      className={cn("h-12 w-auto", className)}
     />
   );
 }
@@ -144,14 +144,14 @@ export function Navbar({ items = [], products = [], brand = "Teenueng" }: Navbar
         </nav>
 
         <div className="ml-auto flex items-center gap-2">
-          <Button asChild variant="ghost" size="icon" className="hidden size-10 md:inline-flex">
+          <Button asChild variant="ghost" size="icon" className="hidden size-12 md:inline-flex">
             <a
               href="https://github.com/Teenueng-Studio"
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Teenueng Studio on GitHub"
             >
-              <GithubMark className="size-6" />
+              <GithubMark className="size-8" />
             </a>
           </Button>
 
@@ -229,7 +229,7 @@ export function Navbar({ items = [], products = [], brand = "Teenueng" }: Navbar
               rel="noopener noreferrer"
               className="mt-3 flex items-center gap-2 border-t border-border/70 px-3 py-2.5 text-sm font-medium hover:bg-secondary"
             >
-              <GithubMark className="size-5" />
+              <GithubMark className="size-6" />
               GitHub
             </a>
             <div className="mt-3 grid gap-2 border-t border-border/70 pt-3">

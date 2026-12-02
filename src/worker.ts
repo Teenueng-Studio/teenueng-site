@@ -52,8 +52,8 @@ export default {
 				"/about": "/artibition/about",
 				"/blog": "/artibition/blog",
 				"/exhibition": "/artibition/exhibitions",
-				"/privacy-policy": "/privacy",
-				"/terms-of-service": "/terms",
+				"/privacy-policy": "/artibition/privacy",
+				"/terms-of-service": "/artibition/terms",
 			};
 			const target = new URL(
 				(routes[path] ?? (path === "/" ? "/artibition" : `/artibition${path}`)) + url.search,

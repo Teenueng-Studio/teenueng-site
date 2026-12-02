@@ -1,0 +1,141 @@
+---
+import ArtibitionLayout from "../../../teenueng/layouts/ArtibitionLayout.astro";
+import { artibitionExhibitions } from "../../../teenueng/artibition-data";
+---
+
+<ArtibitionLayout
+	title="Exhibitions — Artibition"
+	description="Immerse yourself in curated physical and digital art exhibitions from around the world."
+	path="/artibition/exhibitions"
+>
+	<main class="art-exhibitions">
+		<section class="art-exhibitions-head">
+			<h1 class="art-display">Current<br />Exhibits.</h1>
+			<p>Immerse yourself in curated physical and digital art exhibitions from around the world.</p>
+		</section>
+		<section class="art-exhibitions-list">
+			{artibitionExhibitions.map((exhibition, index) => (
+				<article class:list={["art-exhibition-row", index % 2 !== 0 && "is-reverse"]}>
+					<a class="art-exhibition-image" href={`/artibition/exhibitions/${exhibition.id}`}>
+						<img src={exhibition.imageUrl} alt={exhibition.title} loading={index === 0 ? "eager" : "lazy"} />
+					</a>
+					<div class="art-exhibition-copy">
+						<p class="art-exhibition-meta">{exhibition.date} — {exhibition.location}</p>
+						<h2>{exhibition.title}</h2>
+						<p class="art-exhibition-description">{exhibition.description}</p>
+						<a class="art-exhibition-link" href={`/artibition/exhibitions/${exhibition.id}`}>View details</a>
+					</div>
+				</article>
+			))}
+		</section>
+	</main>
+</ArtibitionLayout>
+
+<style>
+	.art-exhibitions {
+		padding: 120px 20px 40px;
+	}
+	.art-exhibitions-head {
+		width: min(1240px, 100%);
+		margin: 0 auto;
+	}
+	.art-exhibitions-head h1 {
+		max-width: 11ch;
+	}
+	.art-exhibitions-head > p {
+		max-width: 38rem;
+		margin-top: 44px;
+		color: #6b7280;
+		font-size: 18px;
+		font-weight: 300;
+		line-height: 1.6;
+	}
+	.art-exhibitions-list {
+		display: flex;
+		flex-direction: column;
+		gap: 90px;
+		width: min(1240px, 100%);
+		margin: 90px auto 0;
+	}
+	.art-exhibition-row {
+		display: flex;
+		flex-direction: column;
+		gap: 26px;
+	}
+	.art-exhibition-image {
+		display: block;
+		overflow: hidden;
+		background: #f3f4f6;
+	}
+	.art-exhibition-image img {
+		width: 100%;
+		height: auto;
+		transition: transform 1.5s ease-out;
+	}
+	.art-exhibition-row:hover .art-exhibition-image img {
+		transform: scale(1.03);
+	}
+	.art-exhibition-copy {
+		display: flex;
+		flex-direction: column;
+		align-items: flex-start;
+		justify-content: center;
+	}
+	.art-exhibition-meta {
+		color: var(--art-muted);
+		font-size: 11px;
+		font-weight: 700;
+		letter-spacing: 0.19em;
+		text-transform: uppercase;
+	}
+	.art-exhibition-copy h2 {
+		max-width: 13ch;
+		margin-top: 14px;
+		font-size: clamp(38px, 8vw, 72px);
+		font-weight: 900;
+		letter-spacing: -0.055em;
+		line-height: 0.87;
+		text-transform: uppercase;
+	}
+	.art-exhibition-description {
+		max-width: 28rem;
+		margin-top: 20px;
+		color: #6b7280;
+		font-size: 16px;
+		font-weight: 300;
+		line-height: 1.55;
+	}
+	.art-exhibition-link {
+		margin-top: 30px;
+		border-bottom: 2px solid var(--art-ink);
+		padding-bottom: 4px;
+		font-size: 11px;
+		font-weight: 800;
+		letter-spacing: 0.18em;
+		text-transform: uppercase;
+	}
+	@media (min-width: 850px) {
+		.art-exhibitions {
+			padding: 160px 40px 100px;
+		}
+		.art-exhibition-row {
+			flex-direction: row;
+			align-items: center;
+			gap: 64px;
+		}
+		.art-exhibition-image {
+			width: 60%;
+		}
+		.art-exhibition-copy {
+			width: 40%;
+		}
+		.art-exhibition-row.is-reverse .art-exhibition-image {
+			order: 2;
+		}
+		.art-exhibition-row.is-reverse .art-exhibition-copy {
+			order: 1;
+			align-items: flex-end;
+			text-align: right;
+		}
+	}
+</style>

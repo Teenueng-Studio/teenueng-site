@@ -1,0 +1,102 @@
+---
+import ArtibitionLayout from "../../../teenueng/layouts/ArtibitionLayout.astro";
+import { artibitionExhibitions } from "../../../teenueng/artibition-data";
+
+const { id } = Astro.params;
+const exhibition = artibitionExhibitions.find((entry) => entry.id === id);
+if (!exhibition) return Astro.rewrite("/404");
+---
+
+<ArtibitionLayout
+	title={`${exhibition.title} — Artibition`}
+	description={exhibition.description}
+	path={`/artibition/exhibitions/${exhibition.id}`}
+>
+	<main class="art-detail">
+		<a class="art-back" href="/artibition/exhibitions">← All exhibitions</a>
+		<header class="art-detail-head">
+			<p class="art-detail-meta">{exhibition.date}<br />{exhibition.location}</p>
+			<h1>{exhibition.title}</h1>
+			<div class="art-detail-tags">
+				{exhibition.categories.map((category) => <span>{category}</span>)}
+			</div>
+			<p class="art-detail-lede">{exhibition.longDescription}</p>
+		</header>
+		<figure class="art-detail-image">
+			<img src={exhibition.imageUrl} alt={exhibition.title} />
+		</figure>
+	</main>
+</ArtibitionLayout>
+
+<style>
+	.art-detail {
+		padding: 112px 20px 80px;
+	}
+	.art-back {
+		font-size: 11px;
+		font-weight: 800;
+		letter-spacing: 0.18em;
+		text-transform: uppercase;
+	}
+	.art-detail-head,
+	.art-detail-image {
+		width: min(1240px, 100%);
+		margin: 0 auto;
+	}
+	.art-detail-head {
+		margin-top: 52px;
+	}
+	.art-detail-meta {
+		color: var(--art-muted);
+		font-size: 11px;
+		font-weight: 700;
+		letter-spacing: 0.2em;
+		line-height: 1.9;
+		text-transform: uppercase;
+	}
+	.art-detail-head h1 {
+		max-width: 12ch;
+		margin-top: 20px;
+		font-size: clamp(52px, 12vw, 160px);
+		font-weight: 900;
+		letter-spacing: -0.065em;
+		line-height: 0.82;
+		text-transform: uppercase;
+	}
+	.art-detail-tags {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 8px;
+		margin-top: 22px;
+	}
+	.art-detail-tags span {
+		background: #161616;
+		color: #fff;
+		padding: 8px 12px;
+		font-size: 10px;
+		font-weight: 700;
+		letter-spacing: 0.18em;
+		text-transform: uppercase;
+	}
+	.art-detail-lede {
+		max-width: 44rem;
+		margin-top: 28px;
+		color: #6b7280;
+		font-size: clamp(17px, 2vw, 22px);
+		font-weight: 300;
+		line-height: 1.55;
+	}
+	.art-detail-image {
+		margin-top: 60px;
+		background: #f3f4f6;
+	}
+	.art-detail-image img {
+		width: 100%;
+		height: auto;
+	}
+	@media (min-width: 760px) {
+		.art-detail {
+			padding: 150px 40px 100px;
+		}
+	}
+</style>

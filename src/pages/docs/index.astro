@@ -36,6 +36,12 @@ const quickLinks = preferred
 	.map((slug) => sorted.find((entry) => entry.id === slug))
 	.filter((entry): entry is (typeof sorted)[number] => Boolean(entry));
 const accents = ["bg-brand-mint", "bg-brand-yellow", "bg-brand-pink", "bg-brand-violet"];
+const cardStyles = [
+	{ card: "border-black/10 bg-brand-mint text-[#1E1E1E] hover:brightness-95", muted: "text-black/60" },
+	{ card: "border-black/10 bg-brand-yellow text-[#1E1E1E] hover:brightness-95", muted: "text-black/60" },
+	{ card: "border-white/15 bg-brand-pink text-white hover:brightness-95", muted: "text-white/75" },
+	{ card: "border-white/15 bg-brand-violet text-white hover:brightness-95", muted: "text-white/75" },
+];
 const products = [
 	{ name: "Huuk", description: "Content planning, review links, publishing and performance.", href: "/huuk/docs", label: "Open Huuk docs" },
 	{ name: "Pugu", description: "A private AI secretary for daily life and personal systems.", href: "/pugu", label: "Visit Pugu" },
@@ -79,15 +85,17 @@ const products = [
 					<section id="quick-start" class="mt-12 scroll-mt-24">
 						<h2 class="font-sans text-2xl font-semibold tracking-[-0.02em]">Quick start</h2>
 						<div class="mt-5 grid gap-3 sm:grid-cols-2">
-							{quickLinks.map((entry, index) => (
-								<a class="group flex min-h-[150px] flex-col justify-between rounded-xl border border-border bg-card p-5 transition-colors hover:bg-secondary/40" href={`/docs/${entry.id}`}>
-									<span class={cn("block h-1 w-7 rounded-full", accents[index % accents.length])} />
-									<span>
-										<span class="block text-sm font-medium">{entry.data.title}</span>
-										{entry.data.description && <span class="mt-2 line-clamp-2 block text-sm leading-6 text-muted-foreground">{entry.data.description}</span>}
-									</span>
-								</a>
-							))}
+							{quickLinks.map((entry, index) => {
+								const accent = cardStyles[index % cardStyles.length];
+								return (
+									<a class:list={["group flex min-h-[150px] flex-col justify-between rounded-xl border p-5 transition", accent.card]} href={`/docs/${entry.id}`}>
+										<span>
+											<span class="block text-sm font-medium">{entry.data.title}</span>
+											{entry.data.description && <span class:list={["mt-2 line-clamp-2 block text-sm leading-6", accent.muted]}>{entry.data.description}</span>}
+										</span>
+									</a>
+								);
+							})}
 						</div>
 					</section>
 
@@ -121,14 +129,16 @@ const products = [
 					<section id="products" class="mt-14 scroll-mt-24">
 						<h2 class="font-sans text-2xl font-semibold tracking-[-0.02em]">Products</h2>
 						<div class="mt-5 grid gap-3 md:grid-cols-3">
-							{products.map((product, index) => (
-								<a class="group flex flex-col rounded-xl border border-border bg-card p-5 transition-colors hover:border-brand-pink/40 hover:bg-secondary/30" href={product.href}>
-									<span class={cn("mb-5 block h-1 w-7 rounded-full", accents[index % accents.length])} />
-									<span class="font-sans text-base font-semibold">{product.name}</span>
-									<span class="mt-2 flex-1 text-sm leading-6 text-muted-foreground">{product.description}</span>
-									<span class="mt-4 text-xs font-medium text-muted-foreground group-hover:text-foreground">{product.label} →</span>
-								</a>
-							))}
+							{products.map((product, index) => {
+								const accent = cardStyles[index % cardStyles.length];
+								return (
+									<a class:list={["group flex flex-col rounded-xl border p-5 transition", accent.card]} href={product.href}>
+										<span class="font-sans text-base font-semibold">{product.name}</span>
+										<span class:list={["mt-2 flex-1 text-sm leading-6", accent.muted]}>{product.description}</span>
+										<span class:list={["mt-4 text-xs font-medium transition-opacity group-hover:opacity-70", accent.muted]}>{product.label} →</span>
+									</a>
+								);
+							})}
 						</div>
 					</section>
 

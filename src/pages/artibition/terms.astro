@@ -1,3 +1,62 @@
 ---
-return Astro.redirect("/terms", 301);
+import ArtibitionLayout from "../../teenueng/layouts/ArtibitionLayout.astro";
 ---
+
+<ArtibitionLayout title="Terms of Service — Artibition" description="Terms for using Artibition." path="/artibition/terms">
+	<main class="art-legal">
+		<p class="art-label">Artibition</p>
+		<h1>Terms of Service</h1>
+		<p class="art-legal-date">Last updated: June 21, 2026</p>
+		<h2>1. Agreement to Terms</h2>
+		<p>By accessing or using Artibition, you agree to be bound by these Terms of Service and all applicable laws and regulations. If you do not agree, you may not use the site.</p>
+		<h2>2. Use License</h2>
+		<p>Permission is granted to temporarily view one copy of the materials on Artibition for personal, non-commercial transitory viewing only. You may not modify, copy, use commercially, reverse engineer or mirror the materials.</p>
+		<h2>3. Disclaimer</h2>
+		<p>The materials on Artibition are provided on an “as is” basis. Artibition disclaims all warranties, express or implied, including merchantability, fitness for a particular purpose and non-infringement.</p>
+		<h2>4. Limitations</h2>
+		<p>Artibition is not liable for damages arising out of the use or inability to use the materials on this site.</p>
+	</main>
+</ArtibitionLayout>
+
+<style>
+	.art-legal {
+		max-width: 820px;
+		margin: 0 auto;
+		padding: 120px 20px 90px;
+	}
+	.art-legal h1 {
+		margin-top: 18px;
+		font-size: clamp(42px, 7vw, 72px);
+		font-weight: 900;
+		letter-spacing: -0.05em;
+		line-height: 0.95;
+		text-transform: uppercase;
+	}
+	.art-legal-date {
+		margin-top: 18px;
+		color: var(--art-muted);
+		font-size: 11px;
+		font-weight: 700;
+		letter-spacing: 0.16em;
+		text-transform: uppercase;
+	}
+	.art-legal h2 {
+		margin-top: 42px;
+		font-size: 14px;
+		font-weight: 800;
+		letter-spacing: 0.16em;
+		text-transform: uppercase;
+	}
+	.art-legal p {
+		margin-top: 14px;
+		color: #4b5563;
+		font-size: 16px;
+		font-weight: 300;
+		line-height: 1.7;
+	}
+	@media (min-width: 760px) {
+		.art-legal {
+			padding: 150px 40px 120px;
+		}
+	}
+</style>

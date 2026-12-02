@@ -1,30 +1,213 @@
 ---
-import ArtibitionPage from "../../teenueng/components/ArtibitionPage.astro";
+import ArtibitionLayout from "../../teenueng/layouts/ArtibitionLayout.astro";
+
+const title = "About — Artibition";
+const description =
+	"Learn about Artibition, the global art exhibition collector. Behind the curation and our vision.";
+
+const disciplines = [
+	"Installation",
+	"Digital Art",
+	"Painting",
+	"Sculpture",
+	"Mixed Media",
+	"Performance Art",
+	"Photography",
+	"AI Art",
+	"Textile",
+];
 ---
 
-<ArtibitionPage
-	title="A global art exhibition collector."
-	description="Artibition connects extraordinary exhibitions with the people who want to see them."
->
-	<div class="grid gap-4 md:grid-cols-3">
-		<section class="rounded-2xl border border-border bg-brand-mint p-6 text-[#1E1E1E] md:p-8">
-			<p class="text-[10px] font-semibold uppercase tracking-[0.16em] text-black/55">Concept</p>
-			<h2 class="mt-5 font-serif">Exhibitions, collected.</h2>
-			<p class="mt-4 text-sm leading-6 text-black/65">A global art exhibition collector. We bridge the gap between extraordinary exhibitions and the audiences who crave them.</p>
+<ArtibitionLayout title={title} description={description} path="/artibition/about">
+	<main class="art-about">
+		<section class="art-about-section art-about-welcome" id="welcome">
+			<div class="art-about-center">
+				<p class="art-label">Welcome to</p>
+				<h1 class="art-about-wordmark">Artibition</h1>
+				<p class="art-about-lede">Never miss an exhibition that matters to you, anywhere in the world.</p>
+			</div>
+			<span class="art-about-scroll">Scroll down <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m19.5 8.25-7.5 7.5-7.5-7.5" /></svg></span>
 		</section>
-		<section class="rounded-2xl border border-border bg-brand-yellow p-6 text-[#1E1E1E] md:p-8">
-			<p class="text-[10px] font-semibold uppercase tracking-[0.16em] text-black/55">Curation</p>
-			<h2 class="mt-5 font-serif">One careful point of view.</h2>
-			<p class="mt-4 text-sm leading-6 text-black/65">Driven by a solo passion for art, Artibition is a dedicated promoter for artists and organisers.</p>
+
+		<section class="art-about-section" id="concept">
+			<div class="art-about-grid">
+				<p class="art-label art-about-kicker">The Concept</p>
+				<p class="art-about-large">Artibition is a global art exhibition collector. We bridge the gap between extraordinary exhibitions and the audiences who crave them.</p>
+			</div>
 		</section>
-		<section class="rounded-2xl border border-white/15 bg-brand-violet p-6 text-white md:p-8">
-			<p class="text-[10px] font-semibold uppercase tracking-[0.16em] text-white/65">Disciplines</p>
-			<h2 class="mt-5 font-serif">A wide frame.</h2>
-			<p class="mt-4 text-sm leading-6 text-white/75">Installation, digital art, painting, sculpture, mixed media, performance, photography, AI art and textile.</p>
+
+		<section class="art-about-section" id="curation">
+			<div class="art-about-grid">
+				<p class="art-label art-about-kicker">Behind the Curation</p>
+				<p class="art-about-medium">Driven by a solo passion for art, Artibition serves as a dedicated promoter for artists and organizers.</p>
+			</div>
 		</section>
-	</div>
-	<div class="mt-10 flex flex-wrap gap-3">
-		<a class="inline-flex h-11 items-center rounded-full bg-primary px-6 text-sm font-medium text-primary-foreground" href="/artibition/exhibitions">Explore exhibitions</a>
-		<a class="inline-flex h-11 items-center rounded-full border border-border px-6 text-sm font-medium" href="mailto:hello@teenueng.com">Talk to us</a>
-	</div>
-</ArtibitionPage>
+
+		<section class="art-about-section" id="disciplines">
+			<div class="art-about-grid">
+				<p class="art-label art-about-kicker">Our Disciplines</p>
+				<div>
+					<p class="art-about-large">We collect and promote a wide spectrum of creative expression. Our curated exhibitions span across contemporary and traditional disciplines:</p>
+					<div class="art-disciplines">
+						{disciplines.map((discipline) => <span>{discipline}</span>)}
+					</div>
+				</div>
+			</div>
+		</section>
+
+		<section class="art-about-section" id="contact">
+			<div class="art-about-grid">
+				<p class="art-label art-about-kicker">Connect With Us</p>
+				<div class="art-contact">
+					<a href="mailto:hello@teenueng.com">TikTok</a>
+					<a href="mailto:hello@teenueng.com">Instagram</a>
+					<a href="mailto:hello@teenueng.com">X (Twitter)</a>
+					<a href="mailto:hello@teenueng.com">Facebook</a>
+					<a class="art-contact-email" href="mailto:hello@teenueng.com">hello@teenueng.com</a>
+				</div>
+			</div>
+		</section>
+	</main>
+</ArtibitionLayout>
+
+<style>
+	.art-about {
+		height: 100dvh;
+		overflow-y: auto;
+		scroll-snap-type: y mandatory;
+		scrollbar-width: none;
+	}
+	.art-about::-webkit-scrollbar {
+		display: none;
+	}
+	.art-about-section {
+		display: flex;
+		min-height: 100dvh;
+		align-items: center;
+		justify-content: center;
+		scroll-snap-align: start;
+		scroll-snap-stop: always;
+		padding: 104px 24px 48px;
+	}
+	.art-about-welcome {
+		position: relative;
+		flex-direction: column;
+		text-align: center;
+	}
+	.art-about-center {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+	}
+	.art-about-wordmark {
+		margin: 18px 0;
+		font-size: clamp(54px, 12vw, 154px);
+		font-weight: 900;
+		letter-spacing: -0.075em;
+		line-height: 0.8;
+		text-transform: uppercase;
+	}
+	.art-about-lede {
+		max-width: 42rem;
+		color: #6b7280;
+		font-size: clamp(18px, 2.4vw, 28px);
+		font-weight: 300;
+		line-height: 1.4;
+	}
+	.art-about-scroll {
+		position: absolute;
+		bottom: 40px;
+		display: flex;
+		align-items: center;
+		gap: 8px;
+		color: var(--art-muted);
+		font-size: 10px;
+		font-weight: 700;
+		letter-spacing: 0.18em;
+		text-transform: uppercase;
+	}
+	.art-about-scroll svg {
+		width: 18px;
+		height: 18px;
+		animation: art-bounce 1.6s infinite;
+	}
+	.art-about-grid {
+		display: grid;
+		width: 100%;
+		max-width: 1240px;
+		gap: 36px;
+		align-items: start;
+	}
+	.art-about-kicker {
+		max-width: 220px;
+		border-top: 1px solid var(--art-ink);
+		padding-top: 14px;
+		line-height: 1.8;
+	}
+	.art-about-large {
+		max-width: 900px;
+		color: #6b7280;
+		font-size: clamp(24px, 4vw, 48px);
+		font-weight: 300;
+		letter-spacing: -0.03em;
+		line-height: 1.18;
+	}
+	.art-about-medium {
+		max-width: 760px;
+		color: #6b7280;
+		font-size: clamp(20px, 2.6vw, 30px);
+		font-weight: 300;
+		line-height: 1.4;
+	}
+	.art-disciplines {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: 26px 24px;
+		margin-top: 46px;
+	}
+	.art-disciplines span {
+		font-size: clamp(16px, 2vw, 23px);
+		font-weight: 800;
+		letter-spacing: 0.08em;
+		text-transform: uppercase;
+	}
+	.art-contact {
+		display: flex;
+		flex-direction: column;
+		align-items: flex-start;
+		gap: 14px;
+	}
+	.art-contact a {
+		font-size: clamp(24px, 4vw, 48px);
+		font-weight: 900;
+		letter-spacing: 0.06em;
+		line-height: 1;
+		text-transform: uppercase;
+		transition: color 160ms ease;
+	}
+	.art-contact a:hover {
+		color: var(--art-muted);
+	}
+	.art-contact .art-contact-email {
+		margin-top: 24px;
+		border-bottom: 4px solid var(--art-ink);
+		padding-bottom: 5px;
+		font-size: clamp(18px, 3vw, 34px);
+	}
+	@media (min-width: 850px) {
+		.art-about-section {
+			padding: 40px;
+		}
+		.art-about-grid {
+			grid-template-columns: 1fr 2fr;
+		}
+		.art-disciplines {
+			grid-template-columns: repeat(3, minmax(0, 1fr));
+		}
+	}
+	@keyframes art-bounce {
+		0%,
+		100% { transform: translateY(0); }
+		50% { transform: translateY(4px); }
+	}
+</style>
