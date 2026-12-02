@@ -10,11 +10,11 @@ interface Props {
 
 const { title, products } = Astro.props;
 
-const gradients = [
-	"bg-[radial-gradient(ellipse_at_18%_0%,rgba(32,230,174,0.36),#ffffff_54%,rgba(250,212,61,0.28))]",
-	"bg-[radial-gradient(ellipse_at_82%_8%,rgba(250,212,61,0.42),#ffffff_56%,rgba(237,45,164,0.22))]",
-	"bg-[radial-gradient(ellipse_at_25%_16%,rgba(237,45,164,0.3),#ffffff_56%,rgba(97,12,225,0.22))]",
-	"bg-[radial-gradient(ellipse_at_75%_0%,rgba(97,12,225,0.22),#ffffff_56%,rgba(32,230,174,0.32))]",
+const visualStyles = [
+	"bg-brand-mint text-[#1E1E1E]",
+	"bg-brand-yellow text-[#1E1E1E]",
+	"bg-brand-violet text-white",
+	"bg-brand-pink text-[#1E1E1E]",
 ];
 
 const accents = ["bg-brand-mint", "bg-brand-yellow", "bg-brand-pink", "bg-brand-violet"];
@@ -50,7 +50,7 @@ const isExternal = (href: string | undefined) => href?.startsWith("http") ?? fal
 						</div>
 
 						<div class={cn("relative", index % 2 === 1 && "md:order-1")} aria-hidden="true">
-							<div class={cn("relative aspect-[4/3] overflow-hidden rounded-[28px] border border-black/8 p-5", gradients[index % gradients.length])}>
+							<div class={cn("relative aspect-[4/3] overflow-hidden rounded-[28px] border border-black/8 p-5", visualStyles[index % visualStyles.length])}>
 								<div class="absolute -right-16 -top-16 size-56 rounded-full bg-white/40 blur-2xl"></div>
 								<div class="absolute -bottom-20 -left-12 size-64 rounded-full bg-white/30 blur-3xl"></div>
 								<div class="relative flex h-full flex-col">
