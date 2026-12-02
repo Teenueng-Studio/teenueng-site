@@ -25,6 +25,7 @@ interface Props {
 	content?: { collection: string; id: string; slug?: string | null };
 	pageType?: "website" | "article";
 	nav?: "site" | "docs";
+	lang?: "en" | "th";
 	articleMeta?: {
 		publishedTime?: string | null;
 		modifiedTime?: string | null;
@@ -40,7 +41,13 @@ const {
 	pageType = "website",
 	articleMeta,
 	nav = "site",
+	lang: langProp,
 } = Astro.props;
+const lang = langProp ?? (Astro.url.searchParams.get("lang") === "th" ? "th" : "en");
+const alternateLang = lang === "th" ? "en" : "th";
+const alternateUrl = new URL(Astro.url);
+if (alternateLang === "th") alternateUrl.searchParams.set("lang", "th");
+else alternateUrl.searchParams.delete("lang");
 const SITE_NAME = "Teenueng";
 const [settingsResult, menuResult, footerResult, productResult] = await Promise.all([
 	getSiteSettingsWithCacheHint(),
@@ -79,7 +86,7 @@ const productCards = [...productResult.entries]
 		const text =
 			typeof view.description === "string"
 				? view.description
-				: view.description?.en || "";
+				: view.description?.[lang] || view.description?.en || "";
 		return { name: view.name, description: text, href: view.href };
 	});
 
@@ -106,7 +113,7 @@ const pageCtx = createPublicPageContext({
 ---
 
 <!DOCTYPE html>
-<html lang="en">
+<html lang={lang}>
 	<head>
 		<meta charset="UTF-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -123,7 +130,7 @@ const pageCtx = createPublicPageContext({
 		>
 			Skip to content
 		</a>
-		{nav === "docs" ? <DocsHeader /> : <Navbar client:load items={navItems} products={productCards} brand={SITE_NAME} />}
+		{nav === "docs" ? <DocsHeader /> : <Navbar client:load items={navItems} products={productCards} brand={SITE_NAME} lang={lang} languageHref={alternateUrl.toString()} />}
 		<main id="main">
 			<slot />
 		</main>

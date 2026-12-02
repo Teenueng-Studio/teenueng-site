@@ -31,6 +31,7 @@ interface NavbarProps {
   products?: ProductCard[];
   brand?: string;
   lang?: "en" | "th";
+  languageHref?: string;
 }
 
 function GithubMark({ className }: { className?: string }) {
@@ -53,7 +54,7 @@ function TeenuengMark({ className }: { className?: string }) {
   );
 }
 
-export function Navbar({ items = [], products = [], brand = "Teenueng" }: NavbarProps) {
+export function Navbar({ items = [], products = [], brand = "Teenueng", lang = "en", languageHref }: NavbarProps) {
   const [mobileOpen, setMobileOpen] = React.useState(false);
   const isButton = (item: NavItem) => item.cssClasses?.split(/\s+/).includes("button") ?? false;
   const links = items.filter((item) => !isButton(item));
@@ -146,6 +147,15 @@ export function Navbar({ items = [], products = [], brand = "Teenueng" }: Navbar
         </nav>
 
         <div className="ml-auto flex items-center gap-2">
+          {languageHref && (
+            <a
+              href={languageHref}
+              className="hidden h-9 items-center rounded-lg px-2.5 text-[11px] font-semibold uppercase tracking-[0.12em] text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground md:inline-flex"
+              aria-label={lang === "th" ? "Switch to English" : "เปลี่ยนเป็นภาษาไทย"}
+            >
+              {lang === "th" ? "EN" : "TH"}
+            </a>
+          )}
           <Button asChild variant="ghost" size="icon" className="hidden size-12 md:inline-flex">
             <a
               href="https://github.com/Teenueng-Studio"
@@ -224,6 +234,14 @@ export function Navbar({ items = [], products = [], brand = "Teenueng" }: Navbar
                   </a>
                 ))}
               </div>
+            )}
+            {languageHref && (
+              <a
+                href={languageHref}
+                className="mt-3 flex items-center gap-2 border-t border-border/70 px-3 py-2.5 text-sm font-medium hover:bg-secondary"
+              >
+                {lang === "th" ? "English" : "ภาษาไทย"}
+              </a>
             )}
             <a
               href="https://github.com/Teenueng-Studio"

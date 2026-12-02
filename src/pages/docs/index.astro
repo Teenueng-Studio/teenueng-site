@@ -35,7 +35,6 @@ const preferred = ["getting-started", "monthly-plan", "content-studio", "review-
 const quickLinks = preferred
 	.map((slug) => sorted.find((entry) => entry.id === slug))
 	.filter((entry): entry is (typeof sorted)[number] => Boolean(entry));
-const accents = ["bg-brand-mint", "bg-brand-yellow", "bg-brand-pink", "bg-brand-violet"];
 const cardStyles = [
 	{ card: "border-black/10 bg-brand-mint text-[#1E1E1E] hover:brightness-95", muted: "text-black/60" },
 	{ card: "border-black/10 bg-brand-yellow text-[#1E1E1E] hover:brightness-95", muted: "text-black/60" },

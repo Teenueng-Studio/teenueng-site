@@ -42,6 +42,14 @@ export default {
 			return Response.redirect(url.toString(), 301);
 		}
 
+		if (
+			url.hostname === "room.teenueng.com" ||
+			url.hostname === "aubaib.teenueng.com" ||
+			url.hostname === "app-aubaib.teenueng.com"
+		) {
+			return Response.redirect("https://pup.teenueng.com/", 301);
+		}
+
 		if (url.hostname === "pup.teenueng.com") {
 			const html = `<!doctype html>
 <html lang="en">

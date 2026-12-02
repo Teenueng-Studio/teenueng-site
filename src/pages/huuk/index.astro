@@ -4,7 +4,7 @@ import { productPageView } from "../../teenueng/cms";
 import ProductLanding from "../../teenueng/components/ProductLanding.astro";
 import Layout from "../../teenueng/layouts/Layout.astro";
 
-const lang = "en" as const;
+const lang = (Astro.url.searchParams.get("lang") === "th" ? "th" : "en") as "en" | "th";
 const [{ entry: product, cacheHint }, { entry: page }] = await Promise.all([
 	getEmDashEntry("products", "huuk"),
 	getEmDashEntry("pages", "home"),
@@ -38,6 +38,7 @@ const seo = page
 ---
 
 <Layout
+	lang={lang}
 	title={title}
 	description={description}
 	seo={seo}

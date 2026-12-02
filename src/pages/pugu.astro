@@ -4,7 +4,7 @@ import { productPageView } from "../teenueng/cms";
 import ProductLanding from "../teenueng/components/ProductLanding.astro";
 import Layout from "../teenueng/layouts/Layout.astro";
 
-const lang = "en" as const;
+const lang = (Astro.url.searchParams.get("lang") === "th" ? "th" : "en") as "en" | "th";
 const { entry, cacheHint } = await getEmDashEntry("teenueng_pages", "pugu");
 if (Astro.cache?.enabled) Astro.cache.set(cacheHint);
 
@@ -24,6 +24,7 @@ const seo = entry
 ---
 
 <Layout
+	lang={lang}
 	title={title}
 	description={description}
 	seo={seo}
