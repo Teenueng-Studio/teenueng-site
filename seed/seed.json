@@ -3394,22 +3394,22 @@
       "slug": "artibition-live",
       "status": "published",
       "data": {
-        "title": "Artibition is live",
-        "summary": "Artibition is now live at artibition.teenueng.com with the public exhibition site and app.",
-        "released_at": "2026-12-02T12:00:00.000Z",
-        "channel": "beta",
+        "title": "Artibition is now on Astro",
+        "summary": "Artibition now runs on the shared Teenueng Astro + EmDash platform at www.teenueng.com/artibition.",
+        "released_at": "2026-12-02T15:00:00.000Z",
+        "channel": "stable",
         "changes": [
           {
-            "type": "launch",
-            "text": "Artibition is live at artibition.teenueng.com."
+            "type": "change",
+            "text": "Artibition moved from Next.js to the shared Teenueng Astro + EmDash site."
           },
           {
-            "type": "feature",
-            "text": "Browse exhibitions, stories and the public art platform."
+            "type": "change",
+            "text": "artibition.teenueng.com now redirects to www.teenueng.com/artibition."
           },
           {
             "type": "improvement",
-            "text": "The site and app are deployed together on the Teenueng server."
+            "text": "The old Next.js application is archived for reference."
           }
         ],
         "body": [
@@ -3422,13 +3422,41 @@
               {
                 "_type": "span",
                 "_key": "a0s",
-                "text": "Artibition is live. The public exhibition platform is available at artibition.teenueng.com.",
+                "text": "Artibition is now part of the shared Teenueng publishing platform. The Astro site and EmDash CMS are used together, so Artibition content can live alongside the studio and other products.",
+                "marks": []
+              }
+            ]
+          },
+          {
+            "_type": "block",
+            "_key": "a1",
+            "style": "h2",
+            "markDefs": [],
+            "children": [
+              {
+                "_type": "span",
+                "_key": "a1s",
+                "text": "What changed",
+                "marks": []
+              }
+            ]
+          },
+          {
+            "_type": "block",
+            "_key": "a2",
+            "style": "normal",
+            "markDefs": [],
+            "children": [
+              {
+                "_type": "span",
+                "_key": "a2s",
+                "text": "The old Next.js application is archived. The Artibition domain redirects to the new section, and the shared CMS now owns the pages.",
                 "marks": []
               }
             ]
           }
         ],
-        "release_version": "0.1.0"
+        "release_version": "0.2.0"
       }
     },
     {

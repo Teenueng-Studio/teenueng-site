@@ -16,7 +16,7 @@ const view = productPageView(
 		siblingLabel: "See Huuk →",
 		featuresTitle: "Features",
 		backLabel: "Back to home",
-		ctaLabel: "Open Artibition",
+		ctaLabel: "Explore Artibition",
 	},
 	lang,
 );
@@ -40,11 +40,13 @@ const seo = getSeoMeta(entry, {
 >
 	<ProductLanding
 		page={view}
-		primaryHref="https://artibition.teenueng.com"
+		primaryHref="/artibition/exhibitions"
 		links={[
-			{ label: "Open Artibition", href: "https://artibition.teenueng.com" },
-			{ label: "See Huuk", href: "/huuk" },
-			{ label: "See Pugu", href: "/pugu" },
+			{ label: "About Artibition", href: "/artibition/about" },
+			{ label: "Exhibitions", href: "/artibition/exhibitions" },
+			{ label: "Journal", href: "/artibition/blog" },
+			{ label: "Privacy", href: "/privacy" },
+			{ label: "Terms", href: "/terms" },
 		]}
 	/>
 </Layout>

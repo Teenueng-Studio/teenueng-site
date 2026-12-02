@@ -42,6 +42,26 @@ export default {
 			return Response.redirect(url.toString(), 301);
 		}
 
+		if (url.hostname === "artibition.teenueng.com") {
+			let path = url.pathname.replace(/\/+$/, "") || "/";
+			if (path === "/en" || path === "/th") path = "/";
+			else if (path.startsWith("/en/") || path.startsWith("/th/")) path = path.slice(3);
+
+			const routes: Record<string, string> = {
+				"/": "/artibition",
+				"/about": "/artibition/about",
+				"/blog": "/artibition/blog",
+				"/exhibition": "/artibition/exhibitions",
+				"/privacy-policy": "/artibition/privacy",
+				"/terms-of-service": "/artibition/terms",
+			};
+			const target = new URL(
+				(routes[path] ?? (path === "/" ? "/artibition" : `/artibition${path}`)) + url.search,
+				"https://www.teenueng.com",
+			);
+			return Response.redirect(target.toString(), 301);
+		}
+
 		if (!cacheable(request) || typeof caches === "undefined") {
 			return emdash.fetch(request, env, ctx);
 		}

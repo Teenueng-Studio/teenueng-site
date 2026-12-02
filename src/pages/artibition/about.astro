@@ -1,0 +1,30 @@
+---
+import ArtibitionPage from "../../teenueng/components/ArtibitionPage.astro";
+---
+
+<ArtibitionPage
+	title="A global art exhibition collector."
+	description="Artibition connects extraordinary exhibitions with the people who want to see them."
+>
+	<div class="grid gap-4 md:grid-cols-3">
+		<section class="rounded-2xl border border-border bg-brand-mint p-6 text-[#1E1E1E] md:p-8">
+			<p class="text-[10px] font-semibold uppercase tracking-[0.16em] text-black/55">Concept</p>
+			<h2 class="mt-5 font-serif">Exhibitions, collected.</h2>
+			<p class="mt-4 text-sm leading-6 text-black/65">A global art exhibition collector. We bridge the gap between extraordinary exhibitions and the audiences who crave them.</p>
+		</section>
+		<section class="rounded-2xl border border-border bg-brand-yellow p-6 text-[#1E1E1E] md:p-8">
+			<p class="text-[10px] font-semibold uppercase tracking-[0.16em] text-black/55">Curation</p>
+			<h2 class="mt-5 font-serif">One careful point of view.</h2>
+			<p class="mt-4 text-sm leading-6 text-black/65">Driven by a solo passion for art, Artibition is a dedicated promoter for artists and organisers.</p>
+		</section>
+		<section class="rounded-2xl border border-white/15 bg-brand-violet p-6 text-white md:p-8">
+			<p class="text-[10px] font-semibold uppercase tracking-[0.16em] text-white/65">Disciplines</p>
+			<h2 class="mt-5 font-serif">A wide frame.</h2>
+			<p class="mt-4 text-sm leading-6 text-white/75">Installation, digital art, painting, sculpture, mixed media, performance, photography, AI art and textile.</p>
+		</section>
+	</div>
+	<div class="mt-10 flex flex-wrap gap-3">
+		<a class="inline-flex h-11 items-center rounded-full bg-primary px-6 text-sm font-medium text-primary-foreground" href="/artibition/exhibitions">Explore exhibitions</a>
+		<a class="inline-flex h-11 items-center rounded-full border border-border px-6 text-sm font-medium" href="mailto:hello@teenueng.com">Talk to us</a>
+	</div>
+</ArtibitionPage>

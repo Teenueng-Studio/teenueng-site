@@ -1,0 +1,40 @@
+---
+import Layout from "../layouts/Layout.astro";
+
+interface Props {
+	title: string;
+	description: string;
+}
+
+const { title, description } = Astro.props;
+---
+
+<Layout title={`${title} — Artibition`} description={description}>
+	<article class="artibition-page mx-auto w-full max-w-[1120px] px-5 pb-24 pt-32 md:px-8 md:pt-40">
+		<nav class="flex flex-wrap gap-x-5 gap-y-2 border-b border-border/70 pb-4 text-sm text-muted-foreground" aria-label="Artibition">
+			<a class="transition-colors hover:text-foreground" href="/artibition">Overview</a>
+			<a class="transition-colors hover:text-foreground" href="/artibition/exhibitions">Exhibitions</a>
+			<a class="transition-colors hover:text-foreground" href="/artibition/blog">Journal</a>
+			<a class="transition-colors hover:text-foreground" href="/artibition/about">About</a>
+		</nav>
+		<p class="mt-10 text-[11px] font-semibold uppercase tracking-[0.18em] text-muted-foreground">Artibition</p>
+		<h1 class="mt-4 max-w-4xl text-balance">{title}</h1>
+		<p class="mt-6 max-w-2xl text-[16px] leading-7 text-muted-foreground">{description}</p>
+		<div class="mt-14">
+			<slot />
+		</div>
+	</article>
+</Layout>
+
+<style is:global>
+	.artibition-page h1 {
+		font-size: clamp(48px, 7vw, 92px) !important;
+		line-height: 0.94 !important;
+		letter-spacing: -0.045em !important;
+	}
+	.artibition-page h2 {
+		font-size: clamp(30px, 4vw, 48px) !important;
+		line-height: 1.02 !important;
+		letter-spacing: -0.03em !important;
+	}
+</style>

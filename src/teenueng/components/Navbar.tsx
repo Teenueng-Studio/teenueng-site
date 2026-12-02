@@ -41,13 +41,12 @@ function GithubMark({ className }: { className?: string }) {
   );
 }
 
-function FlowerMark({ className }: { className?: string }) {
+function TeenuengMark({ className }: { className?: string }) {
   return (
     <img
-      src="/brand-mark.png"
-      alt=""
-      aria-hidden="true"
-      className={cn("size-7 rounded-lg object-cover", className)}
+      src="/teenueng-logo.svg"
+      alt="Teenueng"
+      className={cn("h-8 w-auto", className)}
     />
   );
 }
@@ -73,9 +72,8 @@ export function Navbar({ items = [], products = [], brand = "Teenueng" }: Navbar
   return (
     <header className="absolute inset-x-0 top-0 z-40 bg-transparent">
       <div className="mx-auto flex h-[76px] w-full max-w-[1240px] items-center gap-6 px-5 md:px-8">
-        <a href="/" className="flex shrink-0 items-center gap-2.5" aria-label={`${brand} home`}>
-          <FlowerMark className="size-[22px]" />
-          <span className="font-serif text-[28px] leading-none tracking-[-0.03em]">{brand}</span>
+        <a href="/" className="flex shrink-0 items-center" aria-label={`${brand} home`}>
+          <TeenuengMark />
         </a>
 
         <nav className="hidden items-center gap-0.5 md:flex" aria-label="Primary">
