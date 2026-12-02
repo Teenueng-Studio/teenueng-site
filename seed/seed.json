@@ -3368,16 +3368,16 @@
 				}
 			},
 			{
-				"id": "product-aubaib",
-				"slug": "aubaib",
+				"id": "product-ruum",
+				"slug": "ruum",
 				"status": "published",
 				"data": {
-					"name": "Aubaib",
-					"summary": "A self-hosted social space for rooms, realtime chat, friends and notifications. Live at room.teenueng.com.",
+					"name": "RUUM",
+					"summary": "A self-hosted social space for rooms, realtime chat, friends and notifications. Live at ruum.teenueng.com.",
 					"content": {
-						"name": "Aubaib",
+						"name": "RUUM",
 						"meta": "Community · Rooms · Chat",
-						"description": "A self-hosted social space for rooms, realtime chat, friends and notifications. Live at room.teenueng.com.",
+						"description": "A self-hosted social space for rooms, realtime chat, friends and notifications. Live at ruum.teenueng.com.",
 						"features": [
 							"Domes & rooms",
 							"Realtime chat",
@@ -3385,10 +3385,10 @@
 							"Self-hosted"
 						],
 						"imageKey": "mock",
-						"alt": "Aubaib social space",
-						"href": "https://room.teenueng.com"
+						"alt": "RUUM social space",
+						"href": "https://ruum.teenueng.com"
 					},
-					"link": "https://room.teenueng.com",
+					"link": "https://ruum.teenueng.com",
 					"sort_order": 40
 				}
 			}
