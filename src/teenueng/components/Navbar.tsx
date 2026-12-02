@@ -146,14 +146,14 @@ export function Navbar({ items = [], products = [], brand = "Teenueng" }: Navbar
         </nav>
 
         <div className="ml-auto flex items-center gap-2">
-          <Button asChild variant="ghost" size="icon" className="hidden md:inline-flex">
+          <Button asChild variant="ghost" size="icon" className="hidden size-10 md:inline-flex">
             <a
               href="https://github.com/Teenueng-Studio"
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Teenueng Studio on GitHub"
             >
-              <GithubMark className="size-4" />
+              <GithubMark className="size-6" />
             </a>
           </Button>
 
@@ -231,7 +231,7 @@ export function Navbar({ items = [], products = [], brand = "Teenueng" }: Navbar
               rel="noopener noreferrer"
               className="mt-3 flex items-center gap-2 border-t border-border/70 px-3 py-2.5 text-sm font-medium hover:bg-secondary"
             >
-              <GithubMark className="size-4" />
+              <GithubMark className="size-5" />
               GitHub
             </a>
             <div className="mt-3 grid gap-2 border-t border-border/70 pt-3">

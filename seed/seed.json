@@ -1285,12 +1285,6 @@
         },
         {
           "type": "custom",
-          "label": "Open Huuk",
-          "url": "https://huuk.teenueng.com/",
-          "cssClasses": "button ghost"
-        },
-        {
-          "type": "custom",
           "label": "Get in touch",
           "url": "/#contact",
           "cssClasses": "button"
