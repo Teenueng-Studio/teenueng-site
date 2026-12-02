@@ -3480,6 +3480,10 @@
           {
             "type": "improvement",
             "text": "Product pages, navigation and caching were refreshed."
+          },
+          {
+            "type": "improvement",
+            "text": "Navigation is simpler: GitHub and contact actions, with a larger GitHub link."
           }
         ],
         "body": [
