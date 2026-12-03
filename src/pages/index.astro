@@ -60,9 +60,8 @@ const seo = entry
 					<span class="block font-sans font-normal tracking-[-0.045em] text-foreground">Software for</span>
 					<span class="hero-rotator">
 						<span class="hero-rotator__track">
-							<span>content creators.</span>
-							<span>marketers.</span>
-							<span>content creators.</span>
+							<span><img class="hero-rotator__logo" src="/logos/content-creator.svg" alt="" /></span>
+							<span><img class="hero-rotator__logo" src="/logos/marketer.svg" alt="" /></span>
 						</span>
 					</span>
 				</span>
@@ -215,43 +214,59 @@ const seo = entry
 
 <style>
 	.hero-rotator {
-		display: inline-flex;
+		display: inline-grid;
 		height: 1em;
 		overflow: hidden;
 		vertical-align: bottom;
 	}
 
 	.hero-rotator__track {
-		display: flex;
-		flex-direction: column;
-		animation: hero-rotator 6.4s cubic-bezier(0.76, 0, 0.24, 1) infinite;
+		display: grid;
 	}
 
 	.hero-rotator__track > span {
-		display: block;
+		grid-area: 1 / 1;
+		display: flex;
+		align-items: center;
+		justify-content: center;
 		height: 1em;
 		line-height: 1;
 		white-space: nowrap;
+		opacity: 0;
 	}
 
-	@keyframes hero-rotator {
-		0%,
-		34% {
-			transform: translateY(0);
-		}
-		44%,
-		78% {
-			transform: translateY(-1em);
-		}
-		88%,
-		100% {
-			transform: translateY(-2em);
-		}
+	.hero-rotator__track > span:first-child {
+		animation: hero-rotator-a 6.4s cubic-bezier(0.76, 0, 0.24, 1) infinite;
+	}
+
+	.hero-rotator__track > span:last-child {
+		animation: hero-rotator-b 6.4s cubic-bezier(0.76, 0, 0.24, 1) infinite;
+	}
+
+	.hero-rotator__logo {
+		display: block;
+		width: auto;
+		height: 0.82em;
+	}
+
+	@keyframes hero-rotator-a {
+		0%, 42% { opacity: 1; }
+		50%, 92% { opacity: 0; }
+		100% { opacity: 1; }
+	}
+
+	@keyframes hero-rotator-b {
+		0%, 42% { opacity: 0; }
+		50%, 92% { opacity: 1; }
+		100% { opacity: 0; }
 	}
 
 	@media (prefers-reduced-motion: reduce) {
-		.hero-rotator__track {
-			animation: none;
+		.hero-rotator__track > span {
+			animation: none !important;
+		}
+		.hero-rotator__track > span:first-child {
+			opacity: 1;
 		}
 	}
 </style>
