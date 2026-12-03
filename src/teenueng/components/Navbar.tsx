@@ -11,6 +11,7 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { cn } from "@/lib/utils";
+import { productLogo } from "../cms";
 
 export interface NavItem {
   label: string;
@@ -22,6 +23,7 @@ export interface NavItem {
 
 export interface ProductCard {
   name: string;
+  logo?: string;
   description: string;
   href: string;
 }
@@ -66,6 +68,7 @@ export function Navbar({ items = [], products = [], brand = "Teenueng", lang = "
       ? products
       : (productMenu?.children ?? []).map((item) => ({
           name: item.label,
+          logo: productLogo(item.label),
           description: "",
           href: item.url,
         }));
@@ -100,8 +103,12 @@ export function Navbar({ items = [], products = [], brand = "Teenueng", lang = "
                         className="group flex min-h-[104px] flex-col justify-between rounded-lg border border-border/70 bg-secondary/40 p-4 transition-colors hover:bg-secondary"
                       >
                         <span className="flex items-center justify-between gap-3">
-                          <span className="grid size-8 place-items-center rounded-md border bg-background">
-                            <Sparkles className="size-4" />
+                          <span className="flex h-8 min-w-0 items-center rounded-md border bg-background px-2">
+                            {product.logo ? (
+                              <img src={product.logo} alt={product.name} className="h-4 w-auto" />
+                            ) : (
+                              <Sparkles className="size-4" />
+                            )}
                           </span>
                           <ArrowUpRight className="size-4 opacity-30 transition-opacity group-hover:opacity-80" />
                         </span>
@@ -229,7 +236,13 @@ export function Navbar({ items = [], products = [], brand = "Teenueng", lang = "
                     href={product.href}
                     className="flex items-center justify-between rounded-lg px-3 py-2.5 text-sm hover:bg-secondary"
                   >
-                    {product.name}
+                    <span className="flex min-w-0 items-center gap-2">
+                      {product.logo ? (
+                        <img src={product.logo} alt={product.name} className="h-3.5 w-auto" />
+                      ) : (
+                        product.name
+                      )}
+                    </span>
                     <ArrowUpRight className="size-4 opacity-40" />
                   </a>
                 ))}

@@ -3616,6 +3616,112 @@
         ],
         "release_version": "2026.12"
       }
+    },
+    {
+      "id": "ANN20261203HUUKBRAND",
+      "slug": "huuk-brand-setup-2026-12",
+      "status": "published",
+      "data": {
+        "title": "HUUK brand setup refresh",
+        "summary": "A cleaner first-run brand setup, proper cover ratios, custom fonts and a fixed brand guideline PDF.",
+        "released_at": "2026-12-03T16:30:00.000Z",
+        "channel": "stable",
+        "changes": [
+          {
+            "type": "feature",
+            "text": "Brand setup is now a dedicated full-screen flow with official HUUK branding."
+          },
+          {
+            "type": "feature",
+            "text": "Cover images are cropped to 16:9 on desktop and 9:16 on mobile."
+          },
+          {
+            "type": "improvement",
+            "text": "Typography now offers Serif, Sans-serif and Mono, plus custom font upload."
+          },
+          {
+            "type": "improvement",
+            "text": "Palette swatches are square and accept direct hex colour codes."
+          },
+          {
+            "type": "fix",
+            "text": "Brand guideline PDF export now fills every 16:9 page edge to edge."
+          }
+        ],
+        "body": [
+          {
+            "_type": "block",
+            "_key": "b0",
+            "style": "normal",
+            "markDefs": [],
+            "children": [
+              {
+                "_type": "span",
+                "_key": "b0s",
+                "text": "The HUUK brand setup flow has been rebuilt around the actual brand kit, with clearer controls and a cleaner first-run experience.",
+                "marks": []
+              }
+            ]
+          },
+          {
+            "_type": "block",
+            "_key": "b1",
+            "style": "h2",
+            "markDefs": [],
+            "children": [
+              {
+                "_type": "span",
+                "_key": "b1s",
+                "text": "Brand setup",
+                "marks": []
+              }
+            ]
+          },
+          {
+            "_type": "block",
+            "_key": "b2",
+            "style": "normal",
+            "markDefs": [],
+            "children": [
+              {
+                "_type": "span",
+                "_key": "b2s",
+                "text": "Create a workspace, name the brand, add a cover and logo, choose type, set the palette and write the voice. Covers are now cropped to the correct desktop or mobile ratio.",
+                "marks": []
+              }
+            ]
+          },
+          {
+            "_type": "block",
+            "_key": "b3",
+            "style": "h2",
+            "markDefs": [],
+            "children": [
+              {
+                "_type": "span",
+                "_key": "b3s",
+                "text": "Brand guidelines",
+                "marks": []
+              }
+            ]
+          },
+          {
+            "_type": "block",
+            "_key": "b4",
+            "style": "normal",
+            "markDefs": [],
+            "children": [
+              {
+                "_type": "span",
+                "_key": "b4s",
+                "text": "The exported brand guideline is now a seven-page 16:9 PDF that fills the page instead of leaving empty space.",
+                "marks": []
+              }
+            ]
+          }
+        ],
+        "release_version": "1.5.0"
+      }
     }
   ]
 }

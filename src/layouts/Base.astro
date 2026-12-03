@@ -5,6 +5,7 @@ import { createPublicPageContext } from "emdash/page";
 import { EmDashBodyEnd, EmDashBodyStart, EmDashHead } from "emdash/ui";
 import Footer from "../teenueng/components/Footer.astro";
 import Navbar from "../teenueng/components/Navbar";
+import { productLogo } from "../teenueng/cms";
 import { resolveSiteIdentity } from "../utils/site";
 import "../styles/tokens.css";
 import "../styles/theme.css";
@@ -47,6 +48,7 @@ const productCards = [...productResult.entries]
 	.sort((a, b) => (a.data.sort_order ?? 100) - (b.data.sort_order ?? 100))
 	.map((entry) => ({
 		name: entry.data.name,
+		logo: productLogo(entry.data.name),
 		description: entry.data.summary ?? "",
 		href: entry.data.link || "/#work",
 	}));

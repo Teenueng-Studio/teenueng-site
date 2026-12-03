@@ -87,12 +87,24 @@ export interface ComponentsPageContent {
 
 export interface ProductView {
 	name: string;
+	logo: string;
 	meta: string;
 	description: string;
 	features: string[];
 	image: ImageMetadata | string;
 	alt: string;
 	href?: string;
+}
+
+const productLogos: Record<string, string> = {
+	pugu: "/logos/pugu.svg",
+	huuk: "/logos/huuk.svg",
+	ruum: "/logos/ruum.svg",
+	pup: "/logos/pup.svg",
+};
+
+export function productLogo(name: string): string {
+	return productLogos[name.trim().toLowerCase()] ?? "";
 }
 
 export interface HomeView {
@@ -271,8 +283,10 @@ function productView(product: ProductData, fallback: ProductData, lang: Lang): P
 	const features = Array.isArray(product.features) ? product.features : fallback.features;
 	const resolvedFeatures = features.length > 0 ? features : fallback.features;
 	const fallbackImage = imageValue(fallback.imageUrl, fallback.imageKey, mockImage);
+	const name = stringValue(product.name, fallback.name);
 	return {
-		name: stringValue(product.name, fallback.name),
+		name,
+		logo: productLogo(name),
 		meta: text(product.meta, lang, text(fallback.meta, lang)),
 		description: text(product.description, lang, text(fallback.description, lang)),
 		features: resolvedFeatures.map((feature, index) =>
