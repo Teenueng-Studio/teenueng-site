@@ -2975,7 +2975,11 @@
               ]
             }
           ],
-          "published_on": "2026-11-18T09:00:00.000Z"
+          "published_on": "2026-11-18T09:00:00.000Z",
+          "cover": {
+            "src": "/images/blog/rebuilding-huuk.jpg",
+            "alt": "Abstract orange mountains"
+          }
         }
       },
       {
@@ -3072,7 +3076,11 @@
               ]
             }
           ],
-          "published_on": "2026-11-25T09:00:00.000Z"
+          "published_on": "2026-11-25T09:00:00.000Z",
+          "cover": {
+            "src": "/images/blog/designing-calm-software.jpg",
+            "alt": "Abstract mint and slate mountains"
+          }
         }
       }
     ],
