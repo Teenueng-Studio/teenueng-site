@@ -211,55 +211,7 @@ const seo = entry
 		</div>
 	</section>
 
-<script>
-	const focusSections = Array.from(document.querySelectorAll<HTMLElement>("main > section:not([data-focus-container]):not([data-focus-ignore])"));
-	if (focusSections.length > 0) {
-		document.documentElement.classList.add("section-focus-ready");
-		const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-		const revealed = new Set<HTMLElement>();
-		let initialPass = true;
-		let frame = 0;
-		const updateFocus = () => {
-			frame = 0;
-			const midpoint = window.innerHeight / 2;
-			const range = Math.max(window.innerHeight * 0.72, 320);
-			for (const section of focusSections) {
-				const rect = section.getBoundingClientRect();
-				const distance = Math.abs(rect.top + rect.height / 2 - midpoint);
-				const measured = reduceMotion ? 1 : Math.max(0, Math.min(1, 1 - distance / range));
-				if ((initialPass && rect.top < window.innerHeight * 0.5) || measured >= 0.98) revealed.add(section);
-				const progress = revealed.has(section) ? 1 : measured;
-				section.style.opacity = String(progress);
-				section.style.filter = progress > 0.995 ? "none" : `blur(${((1 - progress) * 8).toFixed(2)}px)`;
-				section.style.pointerEvents = progress > 0.5 ? "auto" : "none";
-				section.classList.toggle("is-in-focus", progress >= 0.995);
-			}
-		};
-		const scheduleFocus = () => {
-			if (!frame) frame = requestAnimationFrame(updateFocus);
-		};
-		window.addEventListener("scroll", scheduleFocus, { passive: true });
-		window.addEventListener("resize", scheduleFocus);
-		window.addEventListener("pageshow", scheduleFocus);
-		window.addEventListener("load", scheduleFocus);
-		updateFocus();
-		initialPass = false;
-		setTimeout(updateFocus, 80);
-	}
-</script>
 
-<style is:global>
-	.section-focus-ready main > section:not([data-focus-container]):not([data-focus-ignore]):not([data-focus-ignore]) {
-		will-change: opacity, filter;
-	}
-	@media (prefers-reduced-motion: reduce) {
-		.section-focus-ready main > section:not([data-focus-container]):not([data-focus-ignore]):not([data-focus-ignore]) {
-			pointer-events: auto !important;
-			opacity: 1 !important;
-			filter: none !important;
-		}
-	}
-</style>
 
 <style>
 	.hero-rotator {
