@@ -3730,6 +3730,198 @@
         ],
         "release_version": "1.5.0"
       }
+    },
+    {
+      "id": "ann-huuk-1-5-1",
+      "slug": "huuk-1-5-1",
+      "status": "published",
+      "data": {
+        "title": "HUUK backend hardening 1.5.1",
+        "summary": "A security and reliability pass across auth, review links, provider tokens, ads/live mirrors and deployment.",
+        "released_at": "2026-12-04T10:00:00.000Z",
+        "channel": "stable",
+        "changes": [
+          {
+            "type": "security",
+            "text": "Runtime auth can no longer be disabled outside demo mode, and the staff directory is admin-only."
+          },
+          {
+            "type": "fix",
+            "text": "Deleting a user or switching from demo to production no longer leaves workspace ownership or directory roles behind."
+          },
+          {
+            "type": "fix",
+            "text": "Review links now survive PostgreSQL restarts; decisions are append-only and each content item is capped at 20 links."
+          },
+          {
+            "type": "security",
+            "text": "Editors without content.publish can no longer change published or scheduled articles."
+          },
+          {
+            "type": "fix",
+            "text": "Legacy Facebook tokens are re-sealed for the Meta slot, and provider refresh tokens are stored when available."
+          },
+          {
+            "type": "improvement",
+            "text": "Ads and live mirrors keep the last good data when Graph returns partial or malformed responses."
+          },
+          {
+            "type": "security",
+            "text": "Admin role grants are limited to permissions the caller already holds."
+          },
+          {
+            "type": "improvement",
+            "text": "VM provisioning now generates the Postgres password and runs migrations before the app starts."
+          },
+          {
+            "type": "fix",
+            "text": "The SPA shell is served no-store, and scheduled content clears publishedAt."
+          }
+        ],
+        "body": [
+          {
+            "_type": "block",
+            "_key": "h0",
+            "style": "normal",
+            "markDefs": [],
+            "children": [
+              {
+                "_type": "span",
+                "_key": "h0s",
+                "text": "HUUK 1.5.1 is a backend-focused release: it closes a set of security, data-integrity and deployment gaps found in a full audit.",
+                "marks": []
+              }
+            ]
+          },
+          {
+            "_type": "block",
+            "_key": "h1",
+            "style": "h2",
+            "markDefs": [],
+            "children": [
+              {
+                "_type": "span",
+                "_key": "h1s",
+                "text": "Accounts and permissions",
+                "marks": []
+              }
+            ]
+          },
+          {
+            "_type": "block",
+            "_key": "h2",
+            "style": "normal",
+            "markDefs": [],
+            "children": [
+              {
+                "_type": "span",
+                "_key": "h2s",
+                "text": "Production deployments can no longer switch off authentication from the settings API, and the staff directory is visible only to administrators. Admin role changes are limited to permissions the caller already holds. Removing an account now cleans up workspace ownership, membership and directory rows, and the demo-to-production migration removes leftover demo entries so a new account cannot inherit an old role.",
+                "marks": []
+              }
+            ]
+          },
+          {
+            "_type": "block",
+            "_key": "h3",
+            "style": "h2",
+            "markDefs": [],
+            "children": [
+              {
+                "_type": "span",
+                "_key": "h3s",
+                "text": "Content and reviews",
+                "marks": []
+              }
+            ]
+          },
+          {
+            "_type": "block",
+            "_key": "h4",
+            "style": "normal",
+            "markDefs": [],
+            "children": [
+              {
+                "_type": "span",
+                "_key": "h4s",
+                "text": "Editing a published or scheduled article now requires content.publish. Scheduled items clear publishedAt, revision restore validates the full item before committing and restores the slug, kind and hero image when the revision carries them. Review links survive PostgreSQL restarts, decisions are append-only, expired or revoked links are pruned, and each content item is capped at 20 shareable links.",
+                "marks": []
+              }
+            ]
+          },
+          {
+            "_type": "block",
+            "_key": "h5",
+            "style": "h2",
+            "markDefs": [],
+            "children": [
+              {
+                "_type": "span",
+                "_key": "h5s",
+                "text": "Providers, ads and live data",
+                "marks": []
+              }
+            ]
+          },
+          {
+            "_type": "block",
+            "_key": "h6",
+            "style": "normal",
+            "markDefs": [],
+            "children": [
+              {
+                "_type": "span",
+                "_key": "h6s",
+                "text": "Legacy Facebook tokens are re-sealed for the Meta slot instead of being silently invalidated by the rename. OAuth refresh tokens are stored for providers that return them. Ads and live mirrors keep their last good data when Graph returns malformed or partial responses, and live page metrics sum the daily insight series instead of reading a single day.",
+                "marks": []
+              }
+            ]
+          },
+          {
+            "_type": "block",
+            "_key": "h7",
+            "style": "h2",
+            "markDefs": [],
+            "children": [
+              {
+                "_type": "span",
+                "_key": "h7s",
+                "text": "Deployment and operations",
+                "marks": []
+              }
+            ]
+          },
+          {
+            "_type": "block",
+            "_key": "h8",
+            "style": "normal",
+            "markDefs": [],
+            "children": [
+              {
+                "_type": "span",
+                "_key": "h8s",
+                "text": "The VM provisioning script now generates POSTGRES_PASSWORD, and the compose stack runs a one-off migration job before the app starts. In-memory deployments prune expired sessions, OAuth state and review links in the background. The SPA shell is served no-store so a new deploy is visible immediately.",
+                "marks": []
+              }
+            ]
+          },
+          {
+            "_type": "block",
+            "_key": "h9",
+            "style": "normal",
+            "markDefs": [],
+            "children": [
+              {
+                "_type": "span",
+                "_key": "h9s",
+                "text": "These changes are backend and deployment work and do not add new screens. UI follow-ups such as login routing, boost account selection and review decision history are tracked separately.",
+                "marks": []
+              }
+            ]
+          }
+        ],
+        "release_version": "1.5.1"
+      }
     }
   ]
 }
