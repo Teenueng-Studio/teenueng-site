@@ -2,6 +2,7 @@
 import { decodeSlug, getEmDashEntry, getSeoMeta } from "emdash";
 import { PortableText } from "emdash/ui";
 import Layout from "../../teenueng/layouts/Layout.astro";
+import { mediaImageAlt, mediaImageSource } from "../../utils/media";
 
 const slug = decodeSlug(Astro.params.slug);
 if (!slug) return Astro.rewrite("/404");
@@ -11,6 +12,7 @@ if (!entry) return Astro.rewrite("/404");
 if (Astro.cache?.enabled) Astro.cache.set(cacheHint);
 
 const publishedTime = entry.data.published_on ?? null;
+const cover = mediaImageSource(entry.data.cover);
 const seo = getSeoMeta(entry, {
 	siteUrl: Astro.url.origin,
 	path: Astro.url.pathname,
@@ -49,11 +51,11 @@ const formatDate = (value: string | null | undefined) =>
 			</p>
 		</header>
 
-		{entry.data.cover?.src && (
+		{cover && (
 			<img
 				class="mt-10 aspect-[16/9] w-full rounded-2xl border border-border object-cover"
-				src={entry.data.cover.src}
-				alt={entry.data.cover.alt ?? ""}
+				src={cover}
+				alt={mediaImageAlt(entry.data.cover)}
 			/>
 		)}
 
