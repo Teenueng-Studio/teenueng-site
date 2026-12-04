@@ -46,7 +46,7 @@ const cardStyles = [
 					const cover = mediaImageSource(post.data.cover);
 					return (
 						<a
-							class:list={["group flex flex-col overflow-hidden rounded-2xl border transition", accent.card]}
+							class:list={["group flex flex-col overflow-hidden rounded-2xl transition", accent.card]}
 							href={`/blog/${post.id}`}
 						>
 							{cover && (
