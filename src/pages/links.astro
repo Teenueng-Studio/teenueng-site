@@ -9,7 +9,7 @@ const t = (value: { en: string; th: string }) => value[lang];
 const otherLang = lang === "th" ? "en" : "th";
 const languageHref = otherLang === "th" ? "/links?lang=th" : "/links";
 
-const groups = (["connect", "products", "elsewhere"] as const)
+const groups = (["connect", "social", "products", "resources"] as const)
 	.map((id) => ({
 		id,
 		label: linktree.groups[id],

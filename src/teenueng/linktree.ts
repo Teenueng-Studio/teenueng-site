@@ -14,7 +14,7 @@ export type LinktreeTone = "mint" | "yellow" | "pink" | "violet" | "ink";
 
 export interface LinktreeLink {
 	id: string;
-	group: "connect" | "products" | "elsewhere";
+	group: "connect" | "social" | "products" | "resources";
 	label: LocalizedText;
 	detail?: LocalizedText;
 	href: string;
@@ -43,8 +43,9 @@ export const linktree = {
 	} satisfies LocalizedText,
 	groups: {
 		connect: { en: "Work with us", th: "ร่วมงานกับเรา" },
+		social: { en: "Business & social", th: "ธุรกิจและโซเชียล" },
 		products: { en: "Products", th: "ผลิตภัณฑ์" },
-		elsewhere: { en: "Elsewhere", th: "ที่อื่น ๆ" },
+		resources: { en: "Resources", th: "แหล่งข้อมูล" },
 	} satisfies Record<LinktreeLink["group"], LocalizedText>,
 	links: [
 		{
@@ -107,18 +108,58 @@ export const linktree = {
 			tone: "pink",
 		},
 		{
+			id: "linkedin",
+			group: "social",
+			label: { en: "LinkedIn", th: "LinkedIn" },
+			detail: { en: "Phuwadon Thontra · Founder", th: "ผู้ก่อตั้ง Teenueng Studio" },
+			href: "https://www.linkedin.com/in/phuwadon-thontra",
+			external: true,
+			icon: "linkedin-logo",
+			tone: "violet",
+		},
+		{
+			id: "x",
+			group: "social",
+			label: { en: "X", th: "X" },
+			detail: { en: "TeeNuenG.com", th: "TeeNuenG.com" },
+			href: "https://x.com/teenueng",
+			external: true,
+			icon: "x-logo",
+			tone: "ink",
+		},
+		{
+			id: "instagram",
+			group: "social",
+			label: { en: "Instagram", th: "Instagram" },
+			detail: { en: "@teenuengstudio", th: "@teenuengstudio" },
+			href: "https://www.instagram.com/teenuengstudio",
+			external: true,
+			icon: "instagram-logo",
+			tone: "pink",
+		},
+		{
+			id: "facebook",
+			group: "social",
+			label: { en: "Facebook", th: "Facebook" },
+			detail: { en: "@teenuengstudio", th: "@teenuengstudio" },
+			href: "https://www.facebook.com/teenuengstudio",
+			external: true,
+			icon: "facebook-logo",
+			tone: "violet",
+		},
+		{
 			id: "github",
-			group: "elsewhere",
+			group: "social",
 			label: { en: "GitHub", th: "GitHub" },
 			detail: { en: "Open-source work", th: "ผลงานโอเพนซอร์ส" },
 			href: "https://github.com/Teenueng-Studio",
 			external: true,
-			icon: "code",
-			tone: "violet",
+			icon: "github-logo",
+			tone: "ink",
 		},
 		{
 			id: "docs",
-			group: "elsewhere",
+			group: "resources",
 			label: { en: "Documentation", th: "เอกสารการใช้งาน" },
 			detail: { en: "Guides and API docs", th: "คู่มือและเอกสาร API" },
 			href: "https://www.teenueng.com/docs",
