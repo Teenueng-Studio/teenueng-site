@@ -116,30 +116,30 @@ const jsonLd = {
 													: "border-border bg-card text-card-foreground shadow-sm hover:-translate-y-0.5 hover:border-foreground/20 hover:shadow-md",
 											]}
 										>
-											<span
-												class:list={[
-													"grid size-11 shrink-0 place-items-center rounded-xl border text-[15px] font-bold uppercase",
-													link.primary
-														? "border-primary-foreground/20 bg-primary-foreground/10 text-primary-foreground"
-														: tones[link.tone],
-												]}
-												aria-hidden="true"
-											>
-												{link.logo ? (
+											{link.logo ? (
+												<span class="grid size-11 shrink-0 place-items-center" aria-hidden="true">
 													<img
 														src={link.logo}
 														alt=""
-														width="22"
-														height="22"
+														width="28"
+														height="28"
 														loading="lazy"
-														class="size-[22px] object-contain"
+														class="size-7 object-contain"
 													/>
-												) : link.glyph ? (
-													<span>{link.glyph}</span>
-												) : (
-													<Icon name={`ph:${link.icon}`} class="size-5" />
-												)}
-											</span>
+												</span>
+											) : (
+												<span
+													class:list={[
+														"grid size-11 shrink-0 place-items-center rounded-xl border text-[15px] font-bold uppercase",
+														link.primary
+															? "border-primary-foreground/20 bg-primary-foreground/10 text-primary-foreground"
+															: tones[link.tone],
+													]}
+													aria-hidden="true"
+												>
+													{link.glyph ? <span>{link.glyph}</span> : <Icon name={`ph:${link.icon}`} class="size-5" />}
+												</span>
+											)}
 											<span class="min-w-0 flex-1">
 												<span class="block truncate text-[15px] font-semibold leading-5">
 													{t(link.label)}
