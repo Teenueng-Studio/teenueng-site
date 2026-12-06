@@ -58,6 +58,7 @@ function TeenuengMark({ className }: { className?: string }) {
 
 export function Navbar({ items = [], products = [], brand = "Teenueng", lang = "en", languageHref }: NavbarProps) {
   const [mobileOpen, setMobileOpen] = React.useState(false);
+  const [productMenuOpen, setProductMenuOpen] = React.useState(false);
   const isButton = (item: NavItem) => item.cssClasses?.split(/\s+/).includes("button") ?? false;
   const links = items.filter((item) => !isButton(item));
   const buttons = items.filter(isButton);
@@ -85,9 +86,12 @@ export function Navbar({ items = [], products = [], brand = "Teenueng", lang = "
 
         <nav className="hidden items-center gap-0.5 md:flex" aria-label="Primary">
           {productMenu && (
-            <DropdownMenu>
+            <DropdownMenu open={productMenuOpen} onOpenChange={setProductMenuOpen}>
               <DropdownMenuTrigger asChild>
-                <Button variant="ghost" className="gap-1.5 px-3 text-[14px] font-medium text-foreground/80">
+                <Button
+                  variant="ghost"
+                  className="gap-1.5 px-3 text-[14px] font-medium text-foreground/80 hover:bg-transparent data-[state=open]:bg-accent data-[state=open]:text-accent-foreground"
+                >
                   {productMenu.label}
                   <ChevronDown className="size-3.5 opacity-60" />
                 </Button>
@@ -105,7 +109,12 @@ export function Navbar({ items = [], products = [], brand = "Teenueng", lang = "
                 </div>
                 <div className="grid gap-0.5">
                   {cards.map((product) => (
-                    <DropdownMenuItem key={product.name} asChild className="p-0 focus:bg-transparent">
+                    <DropdownMenuItem
+                      key={product.name}
+                      asChild
+                      className="p-0 focus:bg-transparent"
+                      onSelect={() => setProductMenuOpen(false)}
+                    >
                       <a
                         href={product.href}
                         className="group flex items-center gap-3 rounded-xl px-3 py-3 transition-colors hover:bg-secondary/70"
@@ -135,7 +144,7 @@ export function Navbar({ items = [], products = [], brand = "Teenueng", lang = "
                   ))}
                 </div>
                 <DropdownMenuSeparator className="my-1.5" />
-                <DropdownMenuItem asChild>
+                <DropdownMenuItem asChild onSelect={() => setProductMenuOpen(false)}>
                   <a href="/#work" className="justify-between rounded-xl px-3 py-2.5 text-sm font-medium">
                     Explore all products
                     <ArrowUpRight className="size-4 text-muted-foreground/60" />
