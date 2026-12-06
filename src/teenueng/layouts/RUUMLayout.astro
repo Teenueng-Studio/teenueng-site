@@ -145,7 +145,7 @@ const isAdmin = path.startsWith("/artibition/admin");
 				justify-content: space-between;
 				height: 88px;
 				padding: 0 40px;
-				background: linear-gradient(#fff 55%, rgb(255 255 255 / 0));
+				background: transparent;
 				pointer-events: none;
 			}
 
@@ -161,11 +161,9 @@ const isAdmin = path.startsWith("/artibition/admin");
 			}
 
 			.art-links {
-				position: absolute;
-				left: 50%;
 				display: flex;
 				gap: 34px;
-				transform: translateX(-50%);
+				margin-left: auto;
 			}
 
 			.art-link {
@@ -390,6 +388,7 @@ const isAdmin = path.startsWith("/artibition/admin");
 				}
 				.art-menu-toggle {
 					display: flex;
+					margin-left: auto;
 				}
 			}
 		</style>

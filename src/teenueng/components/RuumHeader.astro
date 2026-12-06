@@ -6,10 +6,8 @@ interface Props {
 
 const { base, path } = Astro.props;
 const homeHref = base || "/";
-const aboutHref = `${base}/about`;
 const bookingsHref = `${base}/bookings`;
 const isHome = path === "/" || path === "/artibition" || path === "/artibition/";
-const isAbout = path.startsWith("/artibition/about");
 const isBookings = path.startsWith("/artibition/bookings");
 ---
 
@@ -17,7 +15,6 @@ const isBookings = path.startsWith("/artibition/bookings");
 	<a class="art-logo" href={homeHref} aria-label="RUUM home">RUUM</a>
 	<nav class="art-links" aria-label="RUUM">
 		<a class:list={["art-link", isHome && "is-active"]} href={homeHref}>Home</a>
-		<a class:list={["art-link", isAbout && "is-active"]} href={aboutHref}>About</a>
 		<a class:list={["art-link", isBookings && "is-active"]} href={bookingsHref}>Bookings</a>
 	</nav>
 	<button class="art-menu-toggle" type="button" data-menu-toggle aria-label="Open menu" aria-expanded="false">
@@ -27,7 +24,6 @@ const isBookings = path.startsWith("/artibition/bookings");
 
 <div class="art-mobile-menu" data-mobile-menu>
 	<a href={homeHref}>Home</a>
-	<a href={aboutHref}>About</a>
 	<a href={bookingsHref}>Bookings</a>
 </div>
 

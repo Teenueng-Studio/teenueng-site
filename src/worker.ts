@@ -136,7 +136,7 @@ export default {
 		const cache = (caches as unknown as { default: Cache }).default;
 		const cacheUrl = new URL(url.toString());
 	// Bump this when HTML/CSS changes must invalidate Workers Cache entries.
-	cacheUrl.searchParams.set("__teen_cache", "20261206ruumheader1");
+	cacheUrl.searchParams.set("__teen_cache", "20261206ruumheader3");
 	const cacheKey = new Request(cacheUrl.toString(), { method: "GET" });
 		const cached = await cache.match(cacheKey);
 		if (cached) {
