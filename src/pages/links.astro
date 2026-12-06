@@ -1,32 +1,133 @@
 ---
 import { Icon } from "astro-iconset/components";
+import { getEmDashEntry } from "emdash";
 import Layout from "../teenueng/layouts/Layout.astro";
 import { linktree } from "../teenueng/linktree";
+import type { LinktreeLink } from "../teenueng/linktree";
 
 const lang = Astro.url.searchParams.get("lang") === "th" ? "th" : "en";
 const t = (value: { en: string; th: string }) => value[lang];
 const otherLang = lang === "th" ? "en" : "th";
 const languageHref = otherLang === "th" ? "/links?lang=th" : "/links";
 
+interface CmsLink {
+	group?: string;
+	label_en?: string;
+	label_th?: string;
+	detail_en?: string;
+	detail_th?: string;
+	url?: string;
+	logo?: string;
+	icon?: string;
+	wordmark?: boolean;
+	invert_on_dark?: boolean;
+	primary?: boolean;
+	enabled?: boolean;
+}
+
+interface CmsLinktree {
+	title?: string;
+	handle?: string;
+	bio_en?: string;
+	bio_th?: string;
+	email?: string;
+	location_en?: string;
+	location_th?: string;
+	links?: CmsLink[];
+}
+
+let cms: CmsLinktree | null = null;
+try {
+	const { entry } = await getEmDashEntry<"linktree", CmsLinktree>("linktree", "links");
+	cms = (entry?.data as CmsLinktree | undefined) ?? null;
+} catch {
+	// The static file remains the fallback until the CMS collection exists.
+	cms = null;
+}
+
+const profile = {
+	name: cms?.title?.trim() || linktree.name,
+	handle: cms?.handle?.trim() || linktree.handle,
+	bio:
+		cms && (cms.bio_en || cms.bio_th)
+			? { en: cms.bio_en || cms.bio_th || "", th: cms.bio_th || cms.bio_en || "" }
+			: linktree.bio,
+	email: cms?.email?.trim() || linktree.email,
+	location:
+		cms && (cms.location_en || cms.location_th)
+			? { en: cms.location_en || "", th: cms.location_th || "" }
+			: linktree.location,
+};
+
+function linkRows(value: unknown): CmsLink[] {
+	if (Array.isArray(value)) return value as CmsLink[];
+	if (typeof value === "string") {
+		try {
+			const parsed = JSON.parse(value);
+			return Array.isArray(parsed) ? (parsed as CmsLink[]) : [];
+		} catch {
+			return [];
+		}
+	}
+	if (value && typeof value === "object" && Array.isArray((value as { items?: unknown }).items)) {
+		return (value as { items: CmsLink[] }).items;
+	}
+	return [];
+}
+
+const cmsLinks: LinktreeLink[] = linkRows(cms?.links)
+	.filter((row) => row.enabled !== false && Boolean(row.url?.trim()))
+	.map((row, index) => {
+		const labelEn = (row.label_en ?? "").trim();
+		const labelTh = (row.label_th ?? "").trim();
+		const detailEn = (row.detail_en ?? "").trim();
+		const detailTh = (row.detail_th ?? "").trim();
+		const url = (row.url ?? "").trim();
+		const group = (["connect", "social", "products", "resources"] as const).includes(
+			row.group as "connect" | "social" | "products" | "resources",
+		)
+			? (row.group as LinktreeLink["group"])
+			: "resources";
+		return {
+			id: `cms-${index}`,
+			group,
+			label: { en: labelEn || labelTh, th: labelTh || labelEn },
+			detail:
+				detailEn || detailTh
+					? { en: detailEn || detailTh, th: detailTh || detailEn }
+					: undefined,
+			href: url,
+			external: /^https?:\/\//i.test(url),
+			primary: Boolean(row.primary),
+			icon: row.icon?.trim() || "globe",
+			logo: row.logo?.trim() || undefined,
+			wordmark: Boolean(row.wordmark),
+			invertOnDark: Boolean(row.invert_on_dark),
+			tone: "ink",
+		};
+	});
+
+const links = cms ? cmsLinks : linktree.links;
+
 const groups = (["connect", "social", "products", "resources"] as const)
 	.map((id) => ({
 		id,
 		label: linktree.groups[id],
-		links: linktree.links.filter((link) => link.group === id),
+		links: links.filter((link) => link.group === id),
 	}))
 	.filter((group) => group.links.length > 0);
 
 const title = lang === "th" ? "ลิงก์ทั้งหมดของ Teenueng" : "All Teenueng links";
-const description = t(linktree.bio);
+const description = t(profile.bio);
 const jsonLd = {
 	"@context": "https://schema.org",
 	"@type": "ProfilePage",
 	mainEntity: {
 		"@type": "Organization",
-		name: "Teenueng Studio",
+		name: profile.name,
 		url: "https://www.teenueng.com",
-		email: linktree.email,
-		sameAs: linktree.links.filter((link) => link.external).map((link) => link.href),
+		email: profile.email,
+		sameAs: links.filter((link) => link.external).map((link) => link.href),
 	},
 };
 ---
@@ -40,7 +141,7 @@ const jsonLd = {
 		>
 		</div>
 
-		<div class="relative mx-auto flex min-h-[100svh] w-full max-w-[560px] flex-col px-5 pb-10 pt-6 md:px-6">
+		<div class="relative mx-auto flex min-h-[100svh] w-full max-w-[560px] flex-col px-5 pb-10 pt-6 md:px-6" data-source={cms ? "cms" : "static"}>
 			<header class="flex items-center justify-end gap-4">
 				<div class="flex items-center gap-2">
 					<a
@@ -70,10 +171,10 @@ const jsonLd = {
 					/>
 				</h1>
 				<p class="mt-2.5 text-[10.5px] font-semibold uppercase tracking-[0.22em] text-muted-foreground">
-					{linktree.handle}
+					{profile.handle}
 				</p>
 				<p class="mx-auto mt-4 max-w-[42ch] text-balance text-[14px] leading-6 text-muted-foreground">
-					{t(linktree.bio)}
+					{t(profile.bio)}
 				</p>
 			</div>
 
@@ -166,11 +267,11 @@ const jsonLd = {
 
 			<footer class="mt-auto pt-14 text-center text-[11.5px] leading-5 text-muted-foreground">
 				<p>
-					{t(linktree.location)} · <a
-						href={`mailto:${linktree.email}`}
+					{t(profile.location)} · <a
+						href={`mailto:${profile.email}`}
 						class="font-medium text-foreground underline decoration-border underline-offset-4 transition-colors hover:decoration-foreground"
 					>
-						{linktree.email}
+						{profile.email}
 					</a>
 				</p>
 				<nav class="mt-3 flex flex-wrap justify-center gap-x-4 gap-y-1" aria-label="Legal">

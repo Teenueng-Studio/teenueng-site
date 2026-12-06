@@ -1134,6 +1134,138 @@
           "indexed": true
         }
       ]
+    },
+    {
+      "slug": "linktree",
+      "label": "Link Page",
+      "labelSingular": "Link Page",
+      "description": "The public link-in-bio page at /links.",
+      "icon": "link",
+      "supports": [
+        "drafts",
+        "revisions",
+        "preview"
+      ],
+      "routable": false,
+      "titleField": "title",
+      "group": "Website",
+      "sortOrder": 35,
+      "fields": [
+        {
+          "slug": "title",
+          "label": "Title",
+          "type": "string",
+          "required": true
+        },
+        {
+          "slug": "handle",
+          "label": "Handle",
+          "type": "string"
+        },
+        {
+          "slug": "bio_en",
+          "label": "Bio (English)",
+          "type": "text"
+        },
+        {
+          "slug": "bio_th",
+          "label": "Bio (Thai)",
+          "type": "text"
+        },
+        {
+          "slug": "email",
+          "label": "Email",
+          "type": "string"
+        },
+        {
+          "slug": "location_en",
+          "label": "Location (English)",
+          "type": "string"
+        },
+        {
+          "slug": "location_th",
+          "label": "Location (Thai)",
+          "type": "string"
+        },
+        {
+          "slug": "links",
+          "label": "Links",
+          "type": "repeater",
+          "validation": {
+            "subFields": [
+              {
+                "slug": "group",
+                "label": "Group",
+                "type": "select",
+                "required": true,
+                "options": [
+                  "connect",
+                  "social",
+                  "products",
+                  "resources"
+                ]
+              },
+              {
+                "slug": "label_en",
+                "label": "Label (English)",
+                "type": "string",
+                "required": true
+              },
+              {
+                "slug": "label_th",
+                "label": "Label (Thai)",
+                "type": "string"
+              },
+              {
+                "slug": "detail_en",
+                "label": "Detail (English)",
+                "type": "string"
+              },
+              {
+                "slug": "detail_th",
+                "label": "Detail (Thai)",
+                "type": "string"
+              },
+              {
+                "slug": "url",
+                "label": "URL",
+                "type": "url",
+                "required": true
+              },
+              {
+                "slug": "icon",
+                "label": "Icon",
+                "type": "string"
+              },
+              {
+                "slug": "logo",
+                "label": "Logo path",
+                "type": "string"
+              },
+              {
+                "slug": "wordmark",
+                "label": "Wide wordmark",
+                "type": "boolean"
+              },
+              {
+                "slug": "invert_on_dark",
+                "label": "Invert on dark",
+                "type": "boolean"
+              },
+              {
+                "slug": "primary",
+                "label": "Primary action",
+                "type": "boolean"
+              },
+              {
+                "slug": "enabled",
+                "label": "Enabled",
+                "type": "boolean"
+              }
+            ]
+          }
+        }
+      ]
     }
   ],
   "menus": [
@@ -47662,7 +47794,7 @@
                     "en": "RUUM exhibition discovery platform",
                     "th": "RUUM exhibition discovery platform"
                   },
-                  "imageKey": "artibition"
+                  "imageKey": "ruum"
                 }
               ]
             },
@@ -48280,8 +48412,8 @@
         }
       },
       {
-        "id": "product-artibition",
-        "slug": "artibition",
+        "id": "product-ruum-exhibitions",
+        "slug": "ruum-exhibitions",
         "status": "published",
         "data": {
           "name": "RUUM",
@@ -48321,7 +48453,7 @@
               "en": "RUUM exhibition discovery platform",
               "th": "RUUM exhibition discovery platform"
             },
-            "imageKey": "artibition"
+            "imageKey": "ruum"
           },
           "link": "https://ruum.teenueng.com",
           "sort_order": 30
@@ -48352,16 +48484,188 @@
           "sort_order": 40
         }
       }
+    ],
+    "linktree": [
+      {
+        "id": "linktree-links",
+        "slug": "links",
+        "status": "published",
+        "data": {
+          "title": "Teenueng Studio",
+          "handle": "teenueng.com",
+          "bio_en": "Independent software studio in Thailand. Calm, useful tools for content creators and marketers.",
+          "bio_th": "สตูดิโอซอฟต์แวร์อิสระจากกรุงเทพฯ เราสร้างเครื่องมือที่เรียบง่ายและใช้งานจริงสำหรับครีเอเตอร์และนักการตลาดคอนเทนต์",
+          "email": "info@teenueng.com",
+          "location_en": "Bangkok, Thailand",
+          "location_th": "กรุงเทพฯ ประเทศไทย",
+          "links": [
+            {
+              "group": "connect",
+              "label_en": "Start a project",
+              "label_th": "เริ่มโปรเจกต์",
+              "detail_en": "info@teenueng.com",
+              "detail_th": "info@teenueng.com",
+              "url": "mailto:info@teenueng.com",
+              "icon": "envelope",
+              "logo": "",
+              "wordmark": false,
+              "invert_on_dark": false,
+              "primary": true,
+              "enabled": true
+            },
+            {
+              "group": "connect",
+              "label_en": "See our work",
+              "label_th": "ดูผลงานของเรา",
+              "detail_en": "Products and selected projects",
+              "detail_th": "สินค้าและโปรเจกต์ที่เลือกสรร",
+              "url": "https://www.teenueng.com/#work",
+              "icon": "globe",
+              "logo": "",
+              "wordmark": false,
+              "invert_on_dark": false,
+              "primary": false,
+              "enabled": true
+            },
+            {
+              "group": "products",
+              "label_en": "HUUK",
+              "label_th": "HUUK",
+              "detail_en": "Content planning & social studio",
+              "detail_th": "วางแผนคอนเทนต์และสตูดิโอโซเชียล",
+              "url": "https://huuk.teenueng.com",
+              "icon": "sparkle",
+              "logo": "/logos/huuk.svg",
+              "wordmark": true,
+              "invert_on_dark": true,
+              "primary": false,
+              "enabled": true
+            },
+            {
+              "group": "products",
+              "label_en": "PUGU",
+              "label_th": "PUGU",
+              "detail_en": "Private AI secretary",
+              "detail_th": "เลขาส่วนตัว AI",
+              "url": "https://pugu.teenueng.com",
+              "icon": "sparkle",
+              "logo": "/logos/pugu.svg",
+              "wordmark": true,
+              "invert_on_dark": true,
+              "primary": false,
+              "enabled": true
+            },
+            {
+              "group": "products",
+              "label_en": "RUUM",
+              "label_th": "RUUM",
+              "detail_en": "Discover art exhibitions worldwide",
+              "detail_th": "ค้นพบนิทรรศการศิลปะทั่วโลก",
+              "url": "https://ruum.teenueng.com",
+              "icon": "sparkle",
+              "logo": "/logos/ruum.svg",
+              "wordmark": true,
+              "invert_on_dark": true,
+              "primary": false,
+              "enabled": true
+            },
+            {
+              "group": "social",
+              "label_en": "LinkedIn",
+              "label_th": "LinkedIn",
+              "detail_en": "Phuwadon Thontra · Founder",
+              "detail_th": "ผู้ก่อตั้ง Teenueng Studio",
+              "url": "https://www.linkedin.com/in/phuwadon-thontra",
+              "icon": "linkedin-logo",
+              "logo": "/logos/social/linkedin.svg",
+              "wordmark": false,
+              "invert_on_dark": false,
+              "primary": false,
+              "enabled": true
+            },
+            {
+              "group": "social",
+              "label_en": "X",
+              "label_th": "X",
+              "detail_en": "TeeNuenG.com",
+              "detail_th": "TeeNuenG.com",
+              "url": "https://x.com/teenueng",
+              "icon": "x-logo",
+              "logo": "/logos/social/x.svg",
+              "wordmark": false,
+              "invert_on_dark": true,
+              "primary": false,
+              "enabled": true
+            },
+            {
+              "group": "social",
+              "label_en": "Instagram",
+              "label_th": "Instagram",
+              "detail_en": "@teenuengstudio",
+              "detail_th": "@teenuengstudio",
+              "url": "https://www.instagram.com/teenuengstudio",
+              "icon": "instagram-logo",
+              "logo": "/logos/social/instagram.svg",
+              "wordmark": false,
+              "invert_on_dark": false,
+              "primary": false,
+              "enabled": true
+            },
+            {
+              "group": "social",
+              "label_en": "Facebook",
+              "label_th": "Facebook",
+              "detail_en": "@teenuengstudio",
+              "detail_th": "@teenuengstudio",
+              "url": "https://www.facebook.com/teenuengstudio",
+              "icon": "facebook-logo",
+              "logo": "/logos/social/facebook.svg",
+              "wordmark": false,
+              "invert_on_dark": false,
+              "primary": false,
+              "enabled": true
+            },
+            {
+              "group": "social",
+              "label_en": "GitHub",
+              "label_th": "GitHub",
+              "detail_en": "Open-source work",
+              "detail_th": "ผลงานโอเพนซอร์ส",
+              "url": "https://github.com/Teenueng-Studio",
+              "icon": "github-logo",
+              "logo": "/logos/social/github.svg",
+              "wordmark": false,
+              "invert_on_dark": true,
+              "primary": false,
+              "enabled": true
+            },
+            {
+              "group": "resources",
+              "label_en": "Documentation",
+              "label_th": "เอกสารการใช้งาน",
+              "detail_en": "Guides and API docs",
+              "detail_th": "คู่มือและเอกสาร API",
+              "url": "https://www.teenueng.com/docs",
+              "icon": "file-text",
+              "logo": "",
+              "wordmark": false,
+              "invert_on_dark": false,
+              "primary": false,
+              "enabled": true
+            }
+          ]
+        }
+      }
     ]
   },
   "announcements": [
     {
-      "id": "ann-artibition-live",
-      "slug": "artibition-live",
+      "id": "ann-ruum-live",
+      "slug": "ruum-live",
       "status": "published",
       "data": {
         "title": "RUUM is now on Astro",
-        "summary": "RUUM now runs on the shared Teenueng Astro + EmDash platform at www.teenueng.com/artibition.",
+        "summary": "RUUM now runs on the shared Teenueng Astro + EmDash platform at ruum.teenueng.com.",
         "released_at": "2026-12-02T15:00:00.000Z",
         "channel": "stable",
         "changes": [
@@ -48371,7 +48675,7 @@
           },
           {
             "type": "change",
-            "text": "artibition.teenueng.com now redirects to www.teenueng.com/artibition."
+            "text": "RUUM now runs at ruum.teenueng.com."
           },
           {
             "type": "improvement",
