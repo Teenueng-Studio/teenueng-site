@@ -25,6 +25,8 @@ interface Props {
 	content?: { collection: string; id: string; slug?: string | null };
 	pageType?: "website" | "article";
 	nav?: "site" | "docs";
+	/** Standalone pages (shared link-in-bio) skip the site chrome. */
+	bare?: boolean;
 	lang?: "en" | "th";
 	articleMeta?: {
 		publishedTime?: string | null;
@@ -41,6 +43,7 @@ const {
 	pageType = "website",
 	articleMeta,
 	nav = "site",
+	bare = false,
 	lang: langProp,
 } = Astro.props;
 const lang = langProp ?? (Astro.url.searchParams.get("lang") === "th" ? "th" : "en");
@@ -130,11 +133,23 @@ const pageCtx = createPublicPageContext({
 		>
 			Skip to content
 		</a>
-		{nav === "docs" ? <DocsHeader /> : <Navbar client:load items={navItems} products={productCards} brand={SITE_NAME} lang={lang} languageHref={alternateUrl.toString()} />}
+		{!bare &&
+			(nav === "docs" ? (
+				<DocsHeader />
+			) : (
+				<Navbar
+					client:load
+					items={navItems}
+					products={productCards}
+					brand={SITE_NAME}
+					lang={lang}
+					languageHref={alternateUrl.toString()}
+				/>
+			))}
 		<main id="main">
 			<slot />
 		</main>
-		<Footer items={footerItems} siteTitle={SITE_NAME} />
+		{!bare && <Footer items={footerItems} siteTitle={SITE_NAME} />}
 		<EmDashBodyEnd page={pageCtx} />
 	</body>
 </html>

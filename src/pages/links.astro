@@ -1,0 +1,181 @@
+---
+import { Icon } from "astro-iconset/components";
+import Layout from "../teenueng/layouts/Layout.astro";
+import { linktree } from "../teenueng/linktree";
+import type { LinktreeTone } from "../teenueng/linktree";
+
+const lang = Astro.url.searchParams.get("lang") === "th" ? "th" : "en";
+const t = (value: { en: string; th: string }) => value[lang];
+const otherLang = lang === "th" ? "en" : "th";
+const languageHref = otherLang === "th" ? "/links?lang=th" : "/links";
+
+const groups = (["connect", "products", "elsewhere"] as const)
+	.map((id) => ({
+		id,
+		label: linktree.groups[id],
+		links: linktree.links.filter((link) => link.group === id),
+	}))
+	.filter((group) => group.links.length > 0);
+
+const tones: Record<LinktreeTone, string> = {
+	mint: "border-brand-mint/50 bg-brand-mint/20 text-[#1e1e1e]",
+	yellow: "border-brand-yellow/60 bg-brand-yellow/25 text-[#1e1e1e]",
+	pink: "border-brand-pink/40 bg-brand-pink/10 text-[#1e1e1e]",
+	violet: "border-brand-violet/30 bg-brand-violet/10 text-[#1e1e1e]",
+	ink: "border-border bg-secondary text-foreground",
+};
+
+const title = lang === "th" ? "ลิงก์ทั้งหมดของ Teenueng" : "All Teenueng links";
+const description = t(linktree.bio);
+const jsonLd = {
+	"@context": "https://schema.org",
+	"@type": "ProfilePage",
+	mainEntity: {
+		"@type": "Organization",
+		name: "Teenueng Studio",
+		url: "https://www.teenueng.com",
+		email: linktree.email,
+		sameAs: linktree.links.filter((link) => link.external).map((link) => link.href),
+	},
+};
+---
+
+<Layout title={`${title} — Teenueng`} description={description} bare lang={lang}>
+	<script type="application/ld+json" is:inline set:html={JSON.stringify(jsonLd)} />
+	<div class="relative min-h-[100svh] overflow-hidden">
+		<div class="pointer-events-none absolute inset-0 -z-10" aria-hidden="true">
+			<div
+				class="absolute inset-x-0 top-0 h-[620px] bg-[radial-gradient(ellipse_at_8%_0%,rgba(32,230,174,0.18),transparent_46%),radial-gradient(ellipse_at_92%_0%,rgba(250,212,61,0.20),transparent_44%),radial-gradient(ellipse_at_100%_100%,rgba(237,45,164,0.10),transparent_46%)]"
+			>
+			</div>
+			<div class="absolute inset-0 bg-[linear-gradient(180deg,transparent_52%,var(--background)_100%)]"></div>
+		</div>
+
+		<div class="relative mx-auto flex min-h-[100svh] w-full max-w-[560px] flex-col px-5 pb-10 pt-6 md:px-6">
+			<header class="flex items-center justify-between gap-4">
+				<a href="/" class="inline-flex items-center" aria-label="Teenueng home">
+					<img src="/teenueng-logo.svg" alt="Teenueng" width="665" height="264" class="h-8 w-auto" />
+				</a>
+				<div class="flex items-center gap-2">
+					<a
+						href={languageHref}
+						class="inline-flex h-9 items-center rounded-full border border-border bg-card px-3 text-[11px] font-semibold uppercase tracking-[0.12em] text-muted-foreground transition-colors hover:text-foreground"
+						aria-label={otherLang === "th" ? "เปลี่ยนเป็นภาษาไทย" : "Switch to English"}
+					>
+						{otherLang === "th" ? "TH" : "EN"}
+					</a>
+					<a
+						href="/"
+						class="inline-flex h-9 items-center rounded-full border border-border bg-card px-3.5 text-[12px] font-medium text-foreground transition-colors hover:bg-secondary"
+					>
+						{t({ en: "Website", th: "เว็บไซต์" })}
+					</a>
+				</div>
+			</header>
+
+			<div class="mt-12 text-center md:mt-16">
+				<img
+					src={linktree.avatar}
+					alt=""
+					width="96"
+					height="96"
+					class="mx-auto size-20 rounded-[26px] border border-border bg-card object-contain p-3 shadow-sm md:size-24"
+				/>
+				<h1 class="mt-6 font-serif text-[clamp(38px,8vw,54px)] leading-none tracking-[-0.03em]">
+					{linktree.name}
+				</h1>
+				<p class="mt-2.5 text-[10.5px] font-semibold uppercase tracking-[0.22em] text-muted-foreground">
+					{linktree.handle}
+				</p>
+				<p class="mx-auto mt-4 max-w-[42ch] text-balance text-[14px] leading-6 text-muted-foreground">
+					{t(linktree.bio)}
+				</p>
+			</div>
+
+			<div class="mt-10 grid gap-8 md:mt-12">
+				{
+					groups.map((group) => (
+						<section aria-labelledby={`group-${group.id}`}>
+							<h2
+								id={`group-${group.id}`}
+								class="mb-2.5 px-1 text-[10px] font-semibold uppercase tracking-[0.18em] text-muted-foreground"
+							>
+								{t(group.label)}
+							</h2>
+							<ul class="grid gap-2.5" role="list">
+								{group.links.map((link) => (
+									<li>
+										<a
+											href={link.href}
+											target={link.external ? "_blank" : undefined}
+											rel={link.external ? "noopener noreferrer" : undefined}
+											class:list={[
+												"group flex items-center gap-4 rounded-2xl border p-4 transition duration-200",
+												link.primary
+													? "border-transparent bg-primary text-primary-foreground shadow-sm hover:-translate-y-0.5 hover:shadow-md"
+													: "border-border bg-card text-card-foreground shadow-sm hover:-translate-y-0.5 hover:border-foreground/20 hover:shadow-md",
+											]}
+										>
+											<span
+												class:list={[
+													"grid size-11 shrink-0 place-items-center rounded-xl border text-[15px] font-bold uppercase",
+													link.primary
+														? "border-primary-foreground/20 bg-primary-foreground/10 text-primary-foreground"
+														: tones[link.tone],
+												]}
+												aria-hidden="true"
+											>
+												{link.glyph ? <span>{link.glyph}</span> : <Icon name={`ph:${link.icon}`} class="size-5" />}
+											</span>
+											<span class="min-w-0 flex-1">
+												<span class="block truncate text-[15px] font-semibold leading-5">
+													{t(link.label)}
+												</span>
+												{link.detail && (
+													<span
+														class:list={[
+															"mt-0.5 block truncate text-[12.5px] leading-5",
+															link.primary ? "text-primary-foreground/65" : "text-muted-foreground",
+														]}
+													>
+														{t(link.detail)}
+													</span>
+												)}
+											</span>
+											<Icon
+												name="ph:arrow-right"
+												aria-hidden="true"
+												class:list={[
+													"size-4 shrink-0 transition duration-200 group-hover:translate-x-0.5",
+													link.primary ? "opacity-60" : "opacity-35 group-hover:opacity-100",
+												]}
+											/>
+										</a>
+									</li>
+								))}
+							</ul>
+						</section>
+					))
+				}
+			</div>
+
+			<footer class="mt-auto pt-14 text-center text-[11.5px] leading-5 text-muted-foreground">
+				<p>
+					{t(linktree.location)} · <a
+						href={`mailto:${linktree.email}`}
+						class="font-medium text-foreground underline decoration-border underline-offset-4 transition-colors hover:decoration-foreground"
+					>
+						{linktree.email}
+					</a>
+				</p>
+				<nav class="mt-3 flex flex-wrap justify-center gap-x-4 gap-y-1" aria-label="Legal">
+					<a class="transition-colors hover:text-foreground" href="/privacy">Privacy</a>
+					<a class="transition-colors hover:text-foreground" href="/terms">Terms</a>
+					<a class="transition-colors hover:text-foreground" href="/security">Security</a>
+					<a class="transition-colors hover:text-foreground" href="/">teenueng.com</a>
+				</nav>
+				<p class="mt-3">© {new Date().getFullYear()} Teenueng Studio</p>
+			</footer>
+		</div>
+	</div>
+</Layout>
