@@ -1240,7 +1240,7 @@
               {
                 "slug": "logo",
                 "label": "Logo path",
-                "type": "string"
+                "type": "image"
               },
               {
                 "slug": "wordmark",
@@ -48507,7 +48507,6 @@
               "detail_th": "info@teenueng.com",
               "url": "mailto:info@teenueng.com",
               "icon": "envelope",
-              "logo": "",
               "wordmark": false,
               "invert_on_dark": false,
               "primary": true,
@@ -48521,7 +48520,6 @@
               "detail_th": "สินค้าและโปรเจกต์ที่เลือกสรร",
               "url": "https://www.teenueng.com/#work",
               "icon": "globe",
-              "logo": "",
               "wordmark": false,
               "invert_on_dark": false,
               "primary": false,
@@ -48535,7 +48533,11 @@
               "detail_th": "วางแผนคอนเทนต์และสตูดิโอโซเชียล",
               "url": "https://huuk.teenueng.com",
               "icon": "sparkle",
-              "logo": "/logos/huuk.svg",
+              "logo": {
+                "id": "/logos/huuk.svg",
+                "src": "/logos/huuk.svg",
+                "alt": ""
+              },
               "wordmark": true,
               "invert_on_dark": true,
               "primary": false,
@@ -48549,7 +48551,11 @@
               "detail_th": "เลขาส่วนตัว AI",
               "url": "https://pugu.teenueng.com",
               "icon": "sparkle",
-              "logo": "/logos/pugu.svg",
+              "logo": {
+                "id": "/logos/pugu.svg",
+                "src": "/logos/pugu.svg",
+                "alt": ""
+              },
               "wordmark": true,
               "invert_on_dark": true,
               "primary": false,
@@ -48563,7 +48569,11 @@
               "detail_th": "ค้นพบนิทรรศการศิลปะทั่วโลก",
               "url": "https://ruum.teenueng.com",
               "icon": "sparkle",
-              "logo": "/logos/ruum.svg",
+              "logo": {
+                "id": "/logos/ruum.svg",
+                "src": "/logos/ruum.svg",
+                "alt": ""
+              },
               "wordmark": true,
               "invert_on_dark": true,
               "primary": false,
@@ -48577,7 +48587,11 @@
               "detail_th": "ผู้ก่อตั้ง Teenueng Studio",
               "url": "https://www.linkedin.com/in/phuwadon-thontra",
               "icon": "linkedin-logo",
-              "logo": "/logos/social/linkedin.svg",
+              "logo": {
+                "id": "/logos/social/linkedin.svg",
+                "src": "/logos/social/linkedin.svg",
+                "alt": ""
+              },
               "wordmark": false,
               "invert_on_dark": false,
               "primary": false,
@@ -48591,7 +48605,11 @@
               "detail_th": "TeeNuenG.com",
               "url": "https://x.com/teenueng",
               "icon": "x-logo",
-              "logo": "/logos/social/x.svg",
+              "logo": {
+                "id": "/logos/social/x.svg",
+                "src": "/logos/social/x.svg",
+                "alt": ""
+              },
               "wordmark": false,
               "invert_on_dark": true,
               "primary": false,
@@ -48605,7 +48623,11 @@
               "detail_th": "@teenuengstudio",
               "url": "https://www.instagram.com/teenuengstudio",
               "icon": "instagram-logo",
-              "logo": "/logos/social/instagram.svg",
+              "logo": {
+                "id": "/logos/social/instagram.svg",
+                "src": "/logos/social/instagram.svg",
+                "alt": ""
+              },
               "wordmark": false,
               "invert_on_dark": false,
               "primary": false,
@@ -48619,7 +48641,11 @@
               "detail_th": "@teenuengstudio",
               "url": "https://www.facebook.com/teenuengstudio",
               "icon": "facebook-logo",
-              "logo": "/logos/social/facebook.svg",
+              "logo": {
+                "id": "/logos/social/facebook.svg",
+                "src": "/logos/social/facebook.svg",
+                "alt": ""
+              },
               "wordmark": false,
               "invert_on_dark": false,
               "primary": false,
@@ -48633,7 +48659,11 @@
               "detail_th": "ผลงานโอเพนซอร์ส",
               "url": "https://github.com/Teenueng-Studio",
               "icon": "github-logo",
-              "logo": "/logos/social/github.svg",
+              "logo": {
+                "id": "/logos/social/github.svg",
+                "src": "/logos/social/github.svg",
+                "alt": ""
+              },
               "wordmark": false,
               "invert_on_dark": true,
               "primary": false,
@@ -48647,7 +48677,6 @@
               "detail_th": "คู่มือและเอกสาร API",
               "url": "https://www.teenueng.com/docs",
               "icon": "file-text",
-              "logo": "",
               "wordmark": false,
               "invert_on_dark": false,
               "primary": false,
