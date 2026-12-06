@@ -25,6 +25,8 @@ export interface LinktreeLink {
 	icon: string;
 	/** Optional monogram shown instead of an icon (product links). */
 	glyph?: string;
+	/** Official brand SVG served from /public/logos/social. */
+	logo?: string;
 	tone: LinktreeTone;
 }
 
@@ -115,6 +117,7 @@ export const linktree = {
 			href: "https://www.linkedin.com/in/phuwadon-thontra",
 			external: true,
 			icon: "linkedin-logo",
+			logo: "/logos/social/linkedin.svg",
 			tone: "violet",
 		},
 		{
@@ -125,6 +128,7 @@ export const linktree = {
 			href: "https://x.com/teenueng",
 			external: true,
 			icon: "x-logo",
+			logo: "/logos/social/x.svg",
 			tone: "ink",
 		},
 		{
@@ -135,6 +139,7 @@ export const linktree = {
 			href: "https://www.instagram.com/teenuengstudio",
 			external: true,
 			icon: "instagram-logo",
+			logo: "/logos/social/instagram.svg",
 			tone: "pink",
 		},
 		{
@@ -145,6 +150,7 @@ export const linktree = {
 			href: "https://www.facebook.com/teenuengstudio",
 			external: true,
 			icon: "facebook-logo",
+			logo: "/logos/social/facebook.svg",
 			tone: "violet",
 		},
 		{
@@ -155,6 +161,7 @@ export const linktree = {
 			href: "https://github.com/Teenueng-Studio",
 			external: true,
 			icon: "github-logo",
+			logo: "/logos/social/github.svg",
 			tone: "ink",
 		},
 		{
