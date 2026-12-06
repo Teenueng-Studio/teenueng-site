@@ -2,7 +2,6 @@
 import { Icon } from "astro-iconset/components";
 import Layout from "../teenueng/layouts/Layout.astro";
 import { linktree } from "../teenueng/linktree";
-import type { LinktreeTone } from "../teenueng/linktree";
 
 const lang = Astro.url.searchParams.get("lang") === "th" ? "th" : "en";
 const t = (value: { en: string; th: string }) => value[lang];
@@ -16,14 +15,6 @@ const groups = (["connect", "social", "products", "resources"] as const)
 		links: linktree.links.filter((link) => link.group === id),
 	}))
 	.filter((group) => group.links.length > 0);
-
-const tones: Record<LinktreeTone, string> = {
-	mint: "border-brand-mint/50 bg-brand-mint/20 text-[#1e1e1e]",
-	yellow: "border-brand-yellow/60 bg-brand-yellow/25 text-[#1e1e1e]",
-	pink: "border-brand-pink/40 bg-brand-pink/10 text-[#1e1e1e]",
-	violet: "border-brand-violet/30 bg-brand-violet/10 text-[#1e1e1e]",
-	ink: "border-border bg-secondary text-foreground",
-};
 
 const title = lang === "th" ? "ลิงก์ทั้งหมดของ Teenueng" : "All Teenueng links";
 const description = t(linktree.bio);
@@ -73,15 +64,8 @@ const jsonLd = {
 				</div>
 			</header>
 
-			<div class="mt-12 text-center md:mt-16">
-				<img
-					src={linktree.avatar}
-					alt=""
-					width="96"
-					height="96"
-					class="mx-auto size-20 rounded-[26px] border border-border bg-card object-contain p-3 shadow-sm md:size-24"
-				/>
-				<h1 class="mt-6 font-serif text-[clamp(38px,8vw,54px)] leading-none tracking-[-0.03em]">
+			<div class="mt-8 text-center md:mt-12">
+				<h1 class="mt-0 font-serif text-[clamp(38px,8vw,54px)] leading-none tracking-[-0.03em]">
 					{linktree.name}
 				</h1>
 				<p class="mt-2.5 text-[10.5px] font-semibold uppercase tracking-[0.22em] text-muted-foreground">
@@ -121,19 +105,20 @@ const jsonLd = {
 													<img
 														src={link.logo}
 														alt=""
-														width="28"
-														height="28"
+														width={link.wordmark ? "70" : "28"}
+														height={link.wordmark ? "26" : "28"}
 														loading="lazy"
-														class="size-7 object-contain"
+														class:list={[
+															"object-contain",
+															link.wordmark ? "h-4 w-auto max-w-[68px]" : "size-7",
+														]}
 													/>
 												</span>
 											) : (
 												<span
 													class:list={[
-														"grid size-11 shrink-0 place-items-center rounded-xl border text-[15px] font-bold uppercase",
-														link.primary
-															? "border-primary-foreground/20 bg-primary-foreground/10 text-primary-foreground"
-															: tones[link.tone],
+														"grid size-11 shrink-0 place-items-center text-[15px] font-bold uppercase",
+														link.primary ? "text-primary-foreground" : "text-foreground/65",
 													]}
 													aria-hidden="true"
 												>

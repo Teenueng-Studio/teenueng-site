@@ -27,13 +27,14 @@ export interface LinktreeLink {
 	glyph?: string;
 	/** Official brand SVG served from /public/logos/social. */
 	logo?: string;
+	/** Wide product wordmark (not a square icon). */
+	wordmark?: boolean;
 	tone: LinktreeTone;
 }
 
 export const linktree = {
 	name: "Teenueng Studio",
 	handle: "teenueng.com",
-	avatar: "/brand-mark.png",
 	email: "info@teenueng.com",
 	location: {
 		en: "Bangkok, Thailand",
@@ -81,7 +82,8 @@ export const linktree = {
 			href: "https://huuk.teenueng.com",
 			external: true,
 			icon: "sparkle",
-			glyph: "H",
+			logo: "/logos/huuk.svg",
+			wordmark: true,
 			tone: "yellow",
 		},
 		{
@@ -92,7 +94,8 @@ export const linktree = {
 			href: "https://pugu.teenueng.com",
 			external: true,
 			icon: "sparkle",
-			glyph: "P",
+			logo: "/logos/pugu.svg",
+			wordmark: true,
 			tone: "mint",
 		},
 		{
@@ -106,7 +109,8 @@ export const linktree = {
 			href: "https://ruum.teenueng.com",
 			external: true,
 			icon: "sparkle",
-			glyph: "R",
+			logo: "/logos/ruum.svg",
+			wordmark: true,
 			tone: "pink",
 		},
 		{
