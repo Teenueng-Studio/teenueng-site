@@ -1,0 +1,256 @@
+---
+import RUUMLayout from "../../teenueng/layouts/RUUMLayout.astro";
+
+const ruumBase = Astro.url.hostname === "ruum.teenueng.com" ? "" : "/artibition";
+const title = "My bookings — RUUM";
+const description = "View your RUUM exhibition bookings.";
+---
+
+<RUUMLayout title={title} description={description} path="/artibition/bookings">
+	<main class="art-bookings">
+		<a class="art-back" href={ruumBase || "/"}>← RUUM</a>
+		<header class="art-bookings-head">
+			<p class="art-label">RUUM</p>
+			<h1>My bookings</h1>
+			<p>Your confirmed exhibition visits, saved in this browser.</p>
+		</header>
+		<div class="art-bookings-list" data-bookings-list>
+			<p class="art-bookings-empty" data-bookings-empty>Loading bookings…</p>
+		</div>
+		<form class="art-bookings-lookup" data-lookup-form>
+			<label for="booking-ref">Have a booking reference?</label>
+			<div>
+				<input id="booking-ref" name="ref" placeholder="Paste full booking ID" autocomplete="off" />
+				<button type="submit">View booking</button>
+			</div>
+			<p data-lookup-status role="status"></p>
+		</form>
+	</main>
+
+	<script>
+		const key = "ruum_bookings";
+		const list = document.querySelector("[data-bookings-list]") as any;
+		const empty = document.querySelector<HTMLElement>("[data-bookings-empty]");
+		const form = document.querySelector<HTMLFormElement>("[data-lookup-form]");
+		const input = document.querySelector<HTMLInputElement>("#booking-ref");
+		const status = document.querySelector<HTMLElement>("[data-lookup-status]");
+		const detailBase = window.location.hostname === "ruum.teenueng.com" ? "" : "/artibition";
+		const seen = new Set<string>();
+
+		function savedIds(): string[] {
+			try {
+				const value = JSON.parse(localStorage.getItem(key) ?? "[]");
+				return Array.isArray(value) ? value.filter((id): id is string => typeof id === "string") : [];
+			} catch {
+				return [];
+			}
+		}
+
+		function saveId(id: string) {
+			const next = [id, ...savedIds().filter((value) => value !== id)].slice(0, 50);
+			localStorage.setItem(key, JSON.stringify(next));
+		}
+
+		function formatDate(value: string) {
+			const date = new Date(`${value}T12:00:00`);
+			return Number.isNaN(date.getTime())
+				? value
+				: date.toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" });
+		}
+
+		function render(booking: any) {
+			if (!booking || seen.has(booking.id)) return;
+			seen.add(booking.id);
+			empty?.setAttribute("hidden", "");
+
+			const card = document.createElement("article") as any;
+			card.className = "art-booking-card";
+			const meta = document.createElement("p");
+			meta.className = "art-booking-meta";
+			meta.textContent = `${formatDate(booking.visitDate)} · ${booking.guests} ${booking.guests === 1 ? "guest" : "guests"}`;
+			const title = document.createElement("h2");
+			title.textContent = booking.exhibitionTitle;
+			const ref = document.createElement("p");
+			ref.className = "art-booking-ref";
+			ref.textContent = `Reference ${String(booking.id).slice(0, 8).toUpperCase()} · ${booking.status}`;
+			const link = document.createElement("a");
+			link.href = `${detailBase}/exhibitions/${booking.exhibitionId}`;
+			link.textContent = "View exhibition →";
+			card.append(meta, title, ref, link);
+			list?.append(card);
+		}
+
+		async function load(id: string) {
+			if (!id || seen.has(id)) return;
+			try {
+				const response = await fetch(`/api/ruum/bookings/${encodeURIComponent(id)}`);
+				if (!response.ok) throw new Error("Booking not found");
+				const result = (await response.json()) as { booking: any };
+				render(result.booking);
+			} catch {
+				if (status) status.textContent = "That booking reference could not be found.";
+			}
+		}
+
+		const params = new URLSearchParams(window.location.search);
+		const queryRef = params.get("ref");
+		if (queryRef) {
+			saveId(queryRef);
+			void load(queryRef);
+		}
+		const ids = savedIds();
+		for (const id of ids) void load(id);
+		if (!ids.length && !queryRef) {
+			empty?.removeAttribute("hidden");
+			if (empty) empty.textContent = "No bookings yet. Book an exhibition to see it here.";
+		}
+
+		form?.addEventListener("submit", (event) => {
+			event.preventDefault();
+			const value = (input?.value.trim() ?? "").toLowerCase();
+			if (!/^[0-9a-f-]{36}$/.test(value)) {
+				if (status) status.textContent = "Enter the full booking ID.";
+				return;
+			}
+			if (status) status.textContent = "";
+			saveId(value);
+			void load(value);
+		});
+	</script>
+
+	<style>
+		.art-bookings {
+			width: min(1240px, 100%);
+			margin: 0 auto;
+			padding: 112px 20px 90px;
+		}
+		.art-back {
+			font-size: 11px;
+			font-weight: 800;
+			letter-spacing: 0.18em;
+			text-transform: uppercase;
+		}
+		.art-bookings-head {
+			margin-top: 52px;
+			max-width: 780px;
+		}
+		.art-label {
+			color: var(--art-muted);
+			font-size: 10px;
+			font-weight: 700;
+			letter-spacing: 0.2em;
+			text-transform: uppercase;
+		}
+		.art-bookings-head h1 {
+			margin-top: 18px;
+			font-size: clamp(56px, 12vw, 150px);
+			font-weight: 900;
+			letter-spacing: -0.07em;
+			line-height: 0.84;
+			text-transform: uppercase;
+		}
+		.art-bookings-head > p:last-child {
+			max-width: 36rem;
+			margin-top: 22px;
+			color: #6b7280;
+			font-size: 17px;
+			font-weight: 300;
+			line-height: 1.55;
+		}
+		.art-bookings-list {
+			margin-top: 54px;
+			border-top: 1px solid var(--art-line);
+		}
+		.art-booking-card {
+			display: grid;
+			gap: 10px;
+			border-bottom: 1px solid var(--art-line);
+			background: var(--art-bg);
+			padding: 24px 0;
+		}
+		.art-booking-meta,
+		.art-booking-ref {
+			color: var(--art-muted);
+			font-size: 10px;
+			font-weight: 700;
+			letter-spacing: 0.16em;
+			text-transform: uppercase;
+		}
+		.art-booking-card h2 {
+			font-size: clamp(28px, 4vw, 48px);
+			font-weight: 900;
+			letter-spacing: -0.05em;
+			line-height: 0.9;
+			text-transform: uppercase;
+		}
+		.art-booking-card a {
+			width: fit-content;
+			border-bottom: 2px solid currentColor;
+			padding-bottom: 3px;
+			font-size: 11px;
+			font-weight: 800;
+			letter-spacing: 0.16em;
+			text-transform: uppercase;
+		}
+		.art-bookings-empty {
+			padding: 24px 0;
+			color: var(--art-muted);
+			font-size: 14px;
+		}
+		.art-bookings-lookup {
+			margin-top: 64px;
+			max-width: 520px;
+		}
+		.art-bookings-lookup label {
+			color: var(--art-muted);
+			font-size: 10px;
+			font-weight: 700;
+			letter-spacing: 0.16em;
+			text-transform: uppercase;
+		}
+		.art-bookings-lookup > div {
+			display: flex;
+			gap: 10px;
+			margin-top: 12px;
+		}
+		.art-bookings-lookup input {
+			min-width: 0;
+			flex: 1;
+			border: 0;
+			border-bottom: 1px solid var(--art-line);
+			border-radius: 0;
+			background: transparent;
+			padding: 9px 0;
+			color: var(--art-ink);
+			font: inherit;
+			font-size: 15px;
+			outline: none;
+		}
+		.art-bookings-lookup input:focus {
+			border-color: var(--art-ink);
+		}
+		.art-bookings-lookup button {
+			border: 0;
+			background: var(--art-ink);
+			color: #fff;
+			padding: 12px 16px;
+			font: inherit;
+			font-size: 10px;
+			font-weight: 800;
+			letter-spacing: 0.14em;
+			text-transform: uppercase;
+			cursor: pointer;
+		}
+		.art-bookings-lookup p {
+			min-height: 18px;
+			margin-top: 10px;
+			color: var(--art-muted);
+			font-size: 11px;
+		}
+		@media (min-width: 760px) {
+			.art-bookings {
+				padding: 150px 40px 100px;
+			}
+		}
+	</style>
+</RUUMLayout>

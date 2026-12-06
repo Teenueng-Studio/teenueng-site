@@ -8,7 +8,8 @@ import Layout from "../../teenueng/layouts/Layout.astro";
 const { entries, cacheHint } = await getEmDashCollection("docs");
 if (Astro.cache?.enabled) Astro.cache.set(cacheHint);
 
-const q = (Astro.url.searchParams.get("q") ?? "").trim().toLowerCase();
+const qRaw = (Astro.url.searchParams.get("q") ?? "").trim();
+const q = qRaw.toLowerCase();
 const sorted = [...entries].sort(
 	(a, b) =>
 		(a.data.order ?? 100) - (b.data.order ?? 100) ||
@@ -25,13 +26,23 @@ const sidebarGroups = [...groups.entries()].map(([label, items]) => ({
 	label,
 	items: items.map((entry) => ({ id: entry.id, title: entry.data.title })),
 }));
+
+function collectText(value: unknown): string {
+	if (typeof value === "string") return value;
+	if (Array.isArray(value)) return value.map(collectText).join(" ");
+	if (value && typeof value === "object") return Object.values(value).map(collectText).join(" ");
+	return "";
+}
+
 const visible = q
 	? sorted.filter((entry) =>
-			`${entry.data.title} ${entry.data.description ?? ""}`.toLowerCase().includes(q),
+			`${entry.data.title} ${entry.data.description ?? ""} ${collectText(entry.data.body)}`
+				.toLowerCase()
+				.includes(q),
 		)
 	: sorted;
 
-const preferred = ["getting-started", "monthly-plan", "content-studio", "review-links"];
+const preferred = ["getting-started", "workspaces", "monthly-plan", "content-studio", "review-links", "publishing"];
 const quickLinks = preferred
 	.map((slug) => sorted.find((entry) => entry.id === slug))
 	.filter((entry): entry is (typeof sorted)[number] => Boolean(entry));
@@ -44,8 +55,7 @@ const cardStyles = [
 const products = [
 	{ name: "HUUK", description: "Content planning, review links, publishing and performance.", href: "/huuk/docs", label: "Open HUUK docs" },
 	{ name: "PUGU", description: "A private AI secretary for daily life and personal systems.", href: "/pugu", label: "Visit PUGU" },
-	{ name: "RUUM", description: "A global art exhibition collector with a shared publishing CMS.", href: "/artibition", label: "Visit RUUM" },
-	{ name: "PUP", description: "A self-hosted social space for rooms, chat and friends.", href: "https://pup.teenueng.com", label: "Visit PUP" },
+	{ name: "RUUM", description: "A global art exhibition collector with a shared publishing CMS.", href: "https://ruum.teenueng.com", label: "Visit RUUM" },
 ];
 ---
 
@@ -55,34 +65,67 @@ const products = [
 	nav="docs"
 >
 	<div class="grid w-full max-w-none gap-10 px-5 py-12 md:px-[120px] md:py-16 xl:grid-cols-[210px_minmax(0,1fr)_220px]">
-		<aside class="sticky top-[82px] hidden self-start xl:block">
+		<aside class="sticky top-[82px] hidden max-h-[calc(100vh-106px)] self-start overflow-y-auto overscroll-contain pb-6 pr-2 [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden xl:block">
 			<DocsSidebar groups={sidebarGroups} base="/docs" />
 		</aside>
 
 		<main class="min-w-0">
-			<div class="max-w-[760px]">
+			<details class="mb-8 rounded-xl border border-border bg-card p-4 xl:hidden">
+				<summary class="cursor-pointer text-sm font-medium">Docs menu</summary>
+				<div class="mt-4">
+					<DocsSidebar groups={sidebarGroups} base="/docs" />
+				</div>
+			</details>
+
+			<div class="mx-auto max-w-[760px]">
 				<h1 class="font-sans text-[40px] font-semibold leading-[1.1] tracking-[-0.04em]">Documentation</h1>
-				<p class="mt-4 text-xs leading-5 text-muted-foreground">
-					Short, practical guides for setting up a workspace, planning a month, running client reviews and measuring the result.
+				<p class="mt-4 text-sm leading-6 text-muted-foreground">
+					Practical guides for setting up a workspace, planning a month, running client reviews, publishing and measuring the result. {sorted.length} guides, written for the current HUUK app.
 				</p>
+				<form action="/docs" method="get" class="mt-6 flex gap-2 lg:hidden">
+					<input
+						type="search"
+						name="q"
+						value={qRaw}
+						placeholder="Search documentation..."
+						aria-label="Search documentation"
+						class="h-9 min-w-0 flex-1 rounded-lg border border-border bg-secondary/60 px-3 text-sm outline-none placeholder:text-muted-foreground focus:border-brand-violet/50 focus:ring-2 focus:ring-brand-violet/10"
+					/>
+					<button type="submit" class="inline-flex h-9 items-center rounded-lg bg-primary px-4 text-xs font-medium text-primary-foreground">
+						Search
+					</button>
+				</form>
 			</div>
 
 			{q ? (
-				<section class="mt-10 max-w-[760px]">
-					<h2 class="font-sans text-2xl font-semibold">Search results</h2>
-					<p class="mt-1 text-xs text-muted-foreground">{visible.length} result(s) for “{q}”</p>
-					<div class="mt-5 grid gap-2">
-						{visible.map((entry) => (
-							<a class="rounded-xl border border-border bg-card p-4 transition-colors hover:bg-secondary/40" href={`/docs/${entry.id}`}>
-								<span class="block text-sm font-medium">{entry.data.title}</span>
-								{entry.data.description && <span class="mt-1 block text-sm text-muted-foreground">{entry.data.description}</span>}
-							</a>
-						))}
+				<section class="mx-auto mt-10 max-w-[760px]">
+					<div class="flex flex-wrap items-end justify-between gap-3">
+						<div>
+							<h2 class="font-sans text-2xl font-semibold">Search results</h2>
+							<p class="mt-1 text-xs text-muted-foreground">{visible.length} result(s) for “{qRaw}”</p>
+						</div>
+						<a class="text-xs text-muted-foreground hover:text-foreground" href="/docs">Clear search</a>
 					</div>
+					{visible.length ? (
+						<div class="mt-5 grid gap-2">
+							{visible.map((entry) => (
+								<a class="rounded-xl border border-border bg-card p-4 transition-colors hover:bg-secondary/40" href={`/docs/${entry.id}`}>
+									<span class="block text-sm font-medium">{entry.data.title}</span>
+									{entry.data.description && <span class="mt-1 block text-sm text-muted-foreground">{entry.data.description}</span>}
+								</a>
+							))}
+						</div>
+					) : (
+						<div class="mt-5 rounded-xl border border-border bg-card p-6">
+							<p class="text-sm font-medium">No guides matched “{qRaw}”.</p>
+							<p class="mt-1 text-sm text-muted-foreground">Try a shorter phrase, or browse all guides below.</p>
+							<a class="mt-4 inline-flex h-8 items-center rounded-md border border-border px-3 text-xs font-medium hover:bg-secondary" href="/docs">Browse all guides →</a>
+						</div>
+					)}
 				</section>
 			) : (
 				<>
-					<section id="quick-start" class="mt-12 scroll-mt-24">
+					<section id="quick-start" class="mx-auto mt-12 max-w-[760px] scroll-mt-24">
 						<h2 class="font-sans text-2xl font-semibold tracking-[-0.02em]">Quick start</h2>
 						<div class="mt-5 grid gap-3 sm:grid-cols-2">
 							{quickLinks.map((entry, index) => {
@@ -99,7 +142,7 @@ const products = [
 						</div>
 					</section>
 
-					<section id="all-guides" class="mt-14 scroll-mt-24">
+					<section id="all-guides" class="mx-auto mt-14 max-w-[760px] scroll-mt-24">
 						<div class="flex items-end justify-between gap-4">
 							<h2 class="font-sans text-2xl font-semibold tracking-[-0.02em]">All guides</h2>
 							<a class="text-xs text-muted-foreground hover:text-foreground" href="/huuk/docs">Open HUUK docs →</a>
@@ -126,7 +169,7 @@ const products = [
 						</div>
 					</section>
 
-					<section id="products" class="mt-14 scroll-mt-24">
+					<section id="products" class="mx-auto mt-14 max-w-[760px] scroll-mt-24">
 						<h2 class="font-sans text-2xl font-semibold tracking-[-0.02em]">Products</h2>
 						<div class="mt-5 grid gap-3 md:grid-cols-3">
 							{products.map((product, index) => {
@@ -142,7 +185,7 @@ const products = [
 						</div>
 					</section>
 
-					<section id="help" class="mt-14 scroll-mt-24 rounded-xl border border-border bg-secondary/20 p-6">
+					<section id="help" class="mx-auto mt-14 max-w-[760px] scroll-mt-24 rounded-xl border border-border bg-secondary/20 p-6">
 						<h2 class="font-sans text-2xl font-semibold tracking-[-0.02em]">Need help?</h2>
 						<p class="mt-2 max-w-xl text-xs leading-5 text-muted-foreground">
 							If something is missing, talk to us and we will point you to the right guide.
@@ -153,7 +196,7 @@ const products = [
 			)}
 		</main>
 
-		<aside class="sticky top-[82px] hidden self-start xl:block">
+		<aside class="sticky top-[82px] hidden max-h-[calc(100vh-106px)] self-start overflow-y-auto overscroll-contain pb-6 pr-2 [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden xl:block">
 			<div class="text-[11px] font-semibold uppercase tracking-[0.14em] text-muted-foreground">On this page</div>
 			<nav class="mt-3 flex flex-col gap-2 text-[13px] text-muted-foreground" aria-label="On this page">
 				<a class="hover:text-foreground" href="#quick-start">Quick start</a>

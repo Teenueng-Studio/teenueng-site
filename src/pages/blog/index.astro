@@ -1,7 +1,7 @@
 ---
 import { getEmDashCollection } from "emdash";
 import Layout from "../../teenueng/layouts/Layout.astro";
-import { mediaImageAlt, mediaImageSource } from "../../utils/media";
+import { mediaImageAlt, mediaImageOptimizedSource } from "../../utils/media";
 
 const { entries, cacheHint } = await getEmDashCollection("posts");
 if (Astro.cache?.enabled) Astro.cache.set(cacheHint);
@@ -43,7 +43,7 @@ const cardStyles = [
 			<div class="mt-14 grid gap-4 md:grid-cols-2">
 				{posts.map((post, index) => {
 					const accent = cardStyles[index % cardStyles.length];
-					const cover = mediaImageSource(post.data.cover);
+					const cover = mediaImageOptimizedSource(post.data.cover, 900);
 					return (
 						<a
 							class:list={["group flex flex-col overflow-hidden rounded-2xl transition", accent.card]}
@@ -54,6 +54,8 @@ const cardStyles = [
 									class="aspect-[16/9] w-full object-cover"
 									src={cover}
 									alt={mediaImageAlt(post.data.cover)}
+									loading="lazy"
+									decoding="async"
 								/>
 							)}
 							<div class="flex flex-1 flex-col gap-3 p-6">

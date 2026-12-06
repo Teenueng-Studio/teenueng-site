@@ -32,7 +32,7 @@ const base = rawBase.endsWith("/") ? rawBase : `${rawBase}/`;
 	{
 		groups.map((group) => (
 			<section class="flex flex-col gap-2">
-				<p class="m-0 text-[10px] font-semibold uppercase tracking-[0.16em] text-muted-foreground">
+				<p class="m-0 font-sans text-[11px] font-semibold uppercase tracking-[0.14em] text-foreground/60">
 					{group.label}
 				</p>
 				<ul class="m-0 flex list-none flex-col gap-0.5 p-0">
@@ -43,7 +43,7 @@ const base = rawBase.endsWith("/") ? rawBase : `${rawBase}/`;
 									"-ml-2.5 block rounded-lg px-2.5 py-1.5 leading-snug transition-colors",
 									item.slug === current
 										? "bg-brand-violet font-medium text-white"
-										: "text-muted-foreground hover:bg-secondary hover:text-foreground",
+										: "text-foreground/70 hover:bg-secondary hover:text-foreground",
 								]}
 								href={`${base}docs/${item.slug}`}
 								aria-current={item.slug === current ? "page" : undefined}

@@ -31,6 +31,10 @@ const sidebarGroups = [...groups.entries()].map(([label, items]) => ({
 	items: items.map((item) => ({ id: item.id, title: item.data.title })),
 }));
 
+const currentIndex = sorted.findIndex((item) => item.id === entry.id);
+const prevEntry = currentIndex > 0 ? sorted[currentIndex - 1] : null;
+const nextEntry = currentIndex >= 0 && currentIndex < sorted.length - 1 ? sorted[currentIndex + 1] : null;
+
 const seo = getSeoMeta(entry, {
 	siteUrl: Astro.url.origin,
 	path: Astro.url.pathname,
@@ -46,17 +50,24 @@ const seo = getSeoMeta(entry, {
 	nav="docs"
 >
 	<div class="grid w-full max-w-none gap-10 px-5 py-12 md:px-[120px] md:py-16 xl:grid-cols-[210px_minmax(0,1fr)_220px]">
-		<aside class="sticky top-[82px] hidden self-start xl:block">
+		<aside class="sticky top-[82px] hidden max-h-[calc(100vh-106px)] self-start overflow-y-auto overscroll-contain pb-6 pr-2 [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden xl:block">
 			<DocsSidebar groups={sidebarGroups} current={entry.id} base="/docs" />
 		</aside>
 
 		<main class="min-w-0">
-			<div class="max-w-[760px]">
+			<details class="mb-8 rounded-xl border border-border bg-card p-4 xl:hidden">
+				<summary class="cursor-pointer text-sm font-medium">Docs menu</summary>
+				<div class="mt-4">
+					<DocsSidebar groups={sidebarGroups} current={entry.id} base="/docs" />
+				</div>
+			</details>
+
+			<div class="mx-auto max-w-[760px]">
 				<div class="flex items-start justify-between gap-4">
 					<div>
-						<h1 class="font-sans text-[40px] font-semibold leading-[1.1] tracking-[-0.045em]">{entry.data.title}</h1>
+						<h1 id="overview" class="font-sans text-[40px] font-semibold leading-[1.1] tracking-[-0.045em]">{entry.data.title}</h1>
 						{entry.data.description && (
-							<p class="mt-4 text-xs leading-5 text-muted-foreground">{entry.data.description}</p>
+							<p class="mt-4 text-sm leading-6 text-muted-foreground">{entry.data.description}</p>
 						)}
 					</div>
 					<button
@@ -68,17 +79,41 @@ const seo = getSeoMeta(entry, {
 							<rect width="14" height="14" x="8" y="8" rx="2" />
 							<path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" />
 						</svg>
-						<span data-copy-label>Copy Page</span>
+						<span data-copy-label>Copy link</span>
 					</button>
 				</div>
 
-				<article class="mt-10 max-w-[720px] text-xs leading-5 text-muted-foreground [&_a]:text-foreground [&_a]:underline [&_a]:underline-offset-4 [&_blockquote]:border-l-2 [&_blockquote]:border-border [&_blockquote]:pl-5 [&_h2]:mt-12 [&_h2]:scroll-mt-24 [&_h2]:font-sans [&_h2]:text-2xl [&_h2]:font-semibold [&_h2]:tracking-[-0.03em] [&_h2]:text-foreground [&_h3]:mt-8 [&_h3]:scroll-mt-24 [&_h3]:font-sans [&_h3]:text-base [&_h3]:font-semibold [&_h3]:text-foreground [&_li]:mt-2 [&_ol]:mt-5 [&_ol]:list-decimal [&_ol]:pl-5 [&_p]:mt-5 [&_strong]:text-foreground [&_ul]:mt-5 [&_ul]:list-disc [&_ul]:pl-5">
+				<article class="docs-prose mt-10 max-w-[720px] text-[15px] leading-7 text-muted-foreground [&_a]:font-medium [&_a]:text-foreground [&_a]:underline [&_a]:underline-offset-4 [&_blockquote]:border-l-2 [&_blockquote]:border-border [&_blockquote]:pl-5 [&_blockquote]:text-foreground/80 [&_h2]:mt-12 [&_h2]:scroll-mt-24 [&_h2]:font-sans [&_h2]:text-2xl [&_h2]:font-semibold [&_h2]:tracking-[-0.03em] [&_h2]:text-foreground [&_h3]:mt-8 [&_h3]:scroll-mt-24 [&_h3]:font-sans [&_h3]:text-[17px] [&_h3]:font-semibold [&_h3]:text-foreground [&_li]:mt-2 [&_ol]:mt-5 [&_ol]:list-decimal [&_ol]:pl-5 [&_p]:mt-5 [&_strong]:text-foreground [&_ul]:mt-5 [&_ul]:list-disc [&_ul]:pl-5">
 					<PortableText value={entry.data.body ?? []} />
 				</article>
+
+				<details class="mt-10 rounded-xl border border-border bg-card p-4 xl:hidden">
+					<summary class="cursor-pointer text-sm font-medium">On this page</summary>
+					<nav class="mt-3 flex flex-col gap-2 text-[13px] text-muted-foreground" data-docs-toc aria-label="On this page"></nav>
+				</details>
+
+				<nav class="mt-14 flex flex-col gap-4 border-t border-border pt-6 text-sm sm:flex-row sm:items-center sm:justify-between" aria-label="Documentation pagination">
+					{prevEntry ? (
+						<a class="group flex min-w-0 flex-col gap-1 text-muted-foreground transition-colors hover:text-foreground" href={`/docs/${prevEntry.id}`}>
+							<span class="text-[11px] uppercase tracking-[0.12em]">Previous</span>
+							<span class="truncate font-medium text-foreground">← {prevEntry.data.title}</span>
+						</a>
+					) : (
+						<span class="hidden sm:block" />
+					)}
+					{nextEntry ? (
+						<a class="group flex min-w-0 flex-col gap-1 text-right text-muted-foreground transition-colors hover:text-foreground sm:items-end" href={`/docs/${nextEntry.id}`}>
+							<span class="text-[11px] uppercase tracking-[0.12em]">Next</span>
+							<span class="truncate font-medium text-foreground">{nextEntry.data.title} →</span>
+						</a>
+					) : (
+						<span class="hidden sm:block" />
+					)}
+				</nav>
 			</div>
 		</main>
 
-		<aside class="sticky top-[82px] hidden self-start xl:block">
+		<aside class="sticky top-[82px] hidden max-h-[calc(100vh-106px)] self-start overflow-y-auto overscroll-contain pb-6 pr-2 [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden xl:block">
 			<div class="text-[11px] font-semibold uppercase tracking-[0.14em] text-muted-foreground">On this page</div>
 			<nav class="mt-3 flex flex-col gap-2 text-[13px] text-muted-foreground" data-docs-toc aria-label="On this page">
 				<a class="hover:text-foreground" href="#overview">Overview</a>
@@ -94,16 +129,13 @@ const seo = getSeoMeta(entry, {
 
 <script>
 	const articleEl = document.querySelector("article");
-	const tocNav = document.querySelector<HTMLElement>("[data-docs-toc]");
-	if (articleEl && tocNav) {
+	const tocNavs = [...document.querySelectorAll<HTMLElement>("[data-docs-toc]")];
+	if (articleEl && tocNavs.length) {
 		const headings = [...articleEl.querySelectorAll<HTMLHeadingElement>("h2, h3")];
 		const seen = new Set<string>();
-		tocNav.innerHTML = "";
-		const overview = document.createElement("a");
-		overview.href = "#overview";
-		overview.textContent = "Overview";
-		overview.className = "hover:text-foreground";
-		tocNav.appendChild(overview);
+		const entries: Array<{ id: string; text: string; level: number }> = [
+			{ id: "overview", text: "Overview", level: 2 },
+		];
 		for (const heading of headings) {
 			const text = heading.textContent?.trim() ?? "";
 			if (!text) continue;
@@ -117,11 +149,17 @@ const seo = getSeoMeta(entry, {
 			while (seen.has(id)) id = `${base}-${suffix++}`;
 			seen.add(id);
 			heading.id = id;
-			const link = document.createElement("a");
-			link.href = `#${id}`;
-			link.textContent = text;
-			link.className = heading.tagName === "H3" ? "pl-3 hover:text-foreground" : "hover:text-foreground";
-			tocNav.appendChild(link);
+			entries.push({ id, text, level: heading.tagName === "H3" ? 3 : 2 });
+		}
+		for (const tocNav of tocNavs) {
+			tocNav.innerHTML = "";
+			for (const entry of entries) {
+				const link = document.createElement("a");
+				link.href = `#${entry.id}`;
+				link.textContent = entry.text;
+				link.className = entry.level === 3 ? "pl-3 hover:text-foreground" : "hover:text-foreground";
+				tocNav.appendChild(link);
+			}
 		}
 	}
 
@@ -131,7 +169,99 @@ const seo = getSeoMeta(entry, {
 		const label = copyButton.querySelector("[data-copy-label]");
 		if (label) label.textContent = "Copied";
 		window.setTimeout(() => {
-			if (label) label.textContent = "Copy Page";
+			if (label) label.textContent = "Copy link";
 		}, 1600);
 	});
 </script>
+
+<style is:global>
+	.docs-prose .emdash-table-wrapper {
+		margin-block: 2rem;
+		max-inline-size: 100%;
+		overflow-x: auto;
+		border: 1px solid var(--border);
+		border-radius: 0.75rem;
+		background: var(--card);
+	}
+
+	.docs-prose .emdash-table {
+		inline-size: 100%;
+		border-collapse: collapse;
+		font-size: 0.8125rem;
+		line-height: 1.55;
+	}
+
+	.docs-prose .emdash-table th,
+	.docs-prose .emdash-table td {
+		border: 0;
+		border-bottom: 1px solid var(--border);
+		padding: 0.7rem 0.85rem;
+		text-align: start;
+		vertical-align: top;
+	}
+
+	.docs-prose .emdash-table tr:last-child td {
+		border-bottom: 0;
+	}
+
+	.docs-prose .emdash-table th {
+		background: color-mix(in oklab, var(--secondary) 70%, transparent);
+		color: var(--foreground);
+		font-weight: 600;
+	}
+
+	.docs-prose .emdash-table tbody tr:nth-child(even) {
+		background: color-mix(in oklab, var(--secondary) 30%, transparent);
+	}
+
+	.docs-prose .emdash-table tbody tr:hover {
+		background: color-mix(in oklab, var(--secondary) 55%, transparent);
+	}
+
+	.docs-prose .emdash-table :where(p) {
+		margin: 0;
+	}
+
+	.docs-prose :where(hr) {
+		margin-block: 2.5rem;
+		border: 0;
+		border-top: 1px solid var(--border);
+	}
+
+	.docs-prose :where(img) {
+		margin-block: 1.5rem;
+		border: 1px solid var(--border);
+		border-radius: 0.75rem;
+	}
+
+	.docs-prose :where(code) {
+		border-radius: 0.35rem;
+		background: var(--secondary);
+		padding: 0.1rem 0.35rem;
+		font-size: 0.9em;
+		color: var(--foreground);
+	}
+
+	.docs-prose :where(pre) {
+		margin-block: 1.5rem;
+		overflow-x: auto;
+		border: 1px solid var(--border);
+		border-radius: 0.75rem;
+		background: var(--secondary);
+		padding: 1rem;
+	}
+
+	.docs-prose :where(pre code) {
+		background: transparent;
+		padding: 0;
+		font-size: 0.8125rem;
+	}
+
+	.docs-prose :where(h4) {
+		margin-top: 2rem;
+		font-family: var(--font-sans);
+		font-size: 1rem;
+		font-weight: 600;
+		color: var(--foreground);
+	}
+</style>

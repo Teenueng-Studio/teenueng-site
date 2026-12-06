@@ -1,6 +1,5 @@
 import type { APIRoute } from "astro";
 import { getEmDashCollection, getSiteSettings } from "emdash";
-import { artibitionExhibitions } from "../teenueng/artibition-data";
 
 const escapeXml = (value: string) =>
 	value
@@ -16,6 +15,13 @@ const isoDate = (value: Date | string | null | undefined) => {
 	return Number.isNaN(date.getTime()) ? undefined : date.toISOString();
 };
 
+const latestDate = (...values: (Date | string | null | undefined)[]) => {
+	const times = values
+		.map((value) => (value instanceof Date ? value.getTime() : value ? new Date(value).getTime() : NaN))
+		.filter((time) => Number.isFinite(time));
+	return times.length > 0 ? new Date(Math.max(...times)) : undefined;
+};
+
 export const GET: APIRoute = async ({ url }) => {
 	const settings = await getSiteSettings();
 	const base = (settings.url || url.origin).replace(/\/$/, "");
@@ -23,12 +29,6 @@ export const GET: APIRoute = async ({ url }) => {
 	const staticPaths = [
 		"/",
 		"/pugu",
-		"/artibition",
-		"/artibition/about",
-		"/artibition/exhibitions",
-		"/artibition/blog",
-		"/artibition/privacy",
-		"/artibition/terms",
 		"/docs",
 		"/blog",
 		"/announcements",
@@ -36,17 +36,12 @@ export const GET: APIRoute = async ({ url }) => {
 		"/terms",
 		"/security",
 		"/links",
-		"/huuk/",
+		"/huuk",
 		"/huuk/pricing",
 		"/huuk/contact",
-		"/huuk/docs",
 	];
 
 	const entries: { path: string; lastmod?: string }[] = staticPaths.map((path) => ({ path }));
-	for (const exhibition of artibitionExhibitions) {
-		entries.push({ path: `/artibition/exhibitions/${exhibition.id}` });
-	}
-
 	const [teenueng, pages, docs, posts, announcements] = await Promise.all([
 		getEmDashCollection("teenueng_pages"),
 		getEmDashCollection("pages"),
@@ -62,25 +57,34 @@ export const GET: APIRoute = async ({ url }) => {
 	for (const entry of teenueng.entries) {
 		const path = teenPaths[entry.id];
 		if (!path) continue;
-		entries.push({ path });
+		entries.push({ path, lastmod: isoDate(entry.data.updatedAt) });
 	}
 
 	for (const entry of pages.entries) {
-		entries.push({ path: entry.id === "home" ? "/huuk/" : `/huuk/${entry.id}` });
+		entries.push({
+			path: entry.id === "home" ? "/huuk" : `/huuk/${entry.id}`,
+			lastmod: isoDate(entry.data.updatedAt),
+		});
 	}
 
 	for (const entry of docs.entries) {
-		entries.push({ path: `/docs/${entry.id}` });
+		entries.push({
+			path: `/docs/${entry.id}`,
+			lastmod: isoDate(entry.data.updatedAt),
+		});
 	}
 
 	for (const entry of posts.entries) {
-		entries.push({ path: `/blog/${entry.id}`, lastmod: isoDate(entry.data.published_on) });
+		entries.push({
+			path: `/blog/${entry.id}`,
+			lastmod: isoDate(latestDate(entry.data.updatedAt, entry.data.published_on)),
+		});
 	}
 
 	for (const entry of announcements.entries) {
 		entries.push({
 			path: `/announcements/${entry.id}`,
-			lastmod: isoDate(entry.data.released_at),
+			lastmod: isoDate(latestDate(entry.data.updatedAt, entry.data.released_at)),
 		});
 	}
 

@@ -77,7 +77,7 @@ export const artibitionExhibitions: RUUMExhibition[] = [
 		date: "May 01 - Jul 01, 2027",
 		location: "Singapore",
 		description:
-			"Generative systems and recursive algorithms that never resolve.",
+			"Generative systems and recursive algorithms that never resolve, presented by artists working with code and feedback loops.",
 		longDescription:
 			"A group show of artists working with code, feedback loops, and self-modifying systems. The works are alive — they change every time you look.",
 		imageUrl: "/artibition/mock/exhibition-6.svg",
@@ -101,7 +101,7 @@ export const artibitionExhibitions: RUUMExhibition[] = [
 		date: "Oct 05 - Nov 22, 2027",
 		location: "Seoul, South Korea",
 		description:
-			"New media artists explore what happens when machines begin to dream.",
+			"New media artists explore what happens when machines begin to dream, from neural hallucinations to robotic sculpture.",
 		longDescription:
 			"An ambitious survey of AI-generated art, robotic sculpture, and neural network hallucinations. The exhibition asks: when machines create, who is the real artist?",
 		imageUrl: "/artibition/mock/exhibition-8.svg",

@@ -185,5 +185,5 @@ export const linktree = {
 			icon: "file-text",
 			tone: "ink",
 		},
-	] satisfies LinktreeLink[],
+	] as LinktreeLink[],
 } as const;

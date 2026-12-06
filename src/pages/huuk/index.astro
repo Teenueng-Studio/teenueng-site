@@ -27,10 +27,21 @@ const title = "HUUK — content planning for teams";
 const description =
 	view.product.description ||
 	"A bilingual content planner for Thai and English teams: plan, review, measure and budget in one place.";
+const productJsonLd = {
+	"@context": "https://schema.org",
+	"@type": "SoftwareApplication",
+	name: "HUUK",
+	description: view.product.description,
+	applicationCategory: "BusinessApplication",
+	operatingSystem: "Web",
+	url: "https://www.teenueng.com/huuk",
+	image: "https://www.teenueng.com/og-default.png",
+	brand: { "@type": "Brand", name: "Teenueng" },
+};
 const seo = page
 	? getSeoMeta(page, {
 			siteUrl: Astro.url.origin,
-			path: Astro.url.pathname,
+			path: "/huuk",
 			defaultTitle: title,
 			defaultDescription: description,
 		})
@@ -43,6 +54,7 @@ const seo = page
 	description={description}
 	seo={seo}
 	content={page ? { collection: "pages", id: page.data.id, slug: page.id } : undefined}
+	jsonLd={productJsonLd}
 >
 	<ProductLanding
 		page={view}

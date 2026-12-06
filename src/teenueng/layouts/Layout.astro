@@ -1,4 +1,5 @@
 ---
+import CookieConsent from "../components/CookieConsent.astro";
 import "@fontsource-variable/inter";
 import { getEmDashCollection, getMenuWithCacheHint, getSiteSettingsWithCacheHint } from "emdash";
 import { createPublicPageContext } from "emdash/page";
@@ -6,6 +7,7 @@ import { EmDashBodyEnd, EmDashBodyStart, EmDashHead } from "emdash/ui";
 import DocsHeader from "../components/DocsHeader.astro";
 import Footer from "../components/Footer.astro";
 import Navbar from "../components/Navbar";
+import { productLogo } from "../cms";
 import "../../styles/shadcn.css";
 
 interface SeoProps {
@@ -23,6 +25,7 @@ interface Props {
 	description: string;
 	seo?: SeoProps | null;
 	content?: { collection: string; id: string; slug?: string | null };
+	jsonLd?: Record<string, unknown> | null;
 	pageType?: "website" | "article";
 	nav?: "site" | "docs";
 	/** Standalone pages (shared link-in-bio) skip the site chrome. */
@@ -42,15 +45,16 @@ const {
 	content,
 	pageType = "website",
 	articleMeta,
+	jsonLd = null,
 	nav = "site",
 	bare = false,
 	lang: langProp,
 } = Astro.props;
 const lang = langProp ?? (Astro.url.searchParams.get("lang") === "th" ? "th" : "en");
 const alternateLang = lang === "th" ? "en" : "th";
-const alternateUrl = new URL(Astro.url);
+const canonicalPath = Astro.url.pathname === "/" ? "/" : Astro.url.pathname.replace(/\/+$/, "");
+const alternateUrl = new URL(canonicalPath, Astro.url.origin);
 if (alternateLang === "th") alternateUrl.searchParams.set("lang", "th");
-else alternateUrl.searchParams.delete("lang");
 const SITE_NAME = "Teenueng";
 const [settingsResult, menuResult, footerResult, productResult] = await Promise.all([
 	getSiteSettingsWithCacheHint(),
@@ -72,10 +76,27 @@ const fullTitle = pageTitle.includes(SITE_NAME)
 	: `${pageTitle} ${titleSeparator} ${SITE_NAME}`;
 const resolvedDescription =
 	seo?.description?.trim() || description || settingsResult.data.tagline?.trim() || undefined;
-const canonical = seo?.canonical || Astro.url.href;
+const rawCanonical = seo?.canonical || `${Astro.url.origin}${canonicalPath}`;
+const canonical = rawCanonical === `${Astro.url.origin}/` ? rawCanonical : rawCanonical.replace(/\/+$/, "");
+const hreflangBase = new URL(canonical, Astro.url.origin);
+const englishUrl = hreflangBase.toString();
+const thaiUrl = new URL(hreflangBase);
+thaiUrl.searchParams.set("lang", "th");
+const defaultOgImage = new URL("/og-default.png", Astro.url.origin).toString();
+const ogImage = seo?.ogImage ? new URL(seo.ogImage, Astro.url.origin).toString() : defaultOgImage;
+const organizationJsonLd = {
+	"@context": "https://schema.org",
+	"@type": "Organization",
+	"@id": `${Astro.url.origin}/#organization`,
+	name: "Teenueng Studio",
+	url: `${Astro.url.origin}/`,
+	logo: `${Astro.url.origin}/brand-mark.png`,
+	sameAs: ["https://github.com/Teenueng-Studio"],
+};
 const navItems = menuResult.data?.items ?? [];
 const footerItems = footerResult.data?.items ?? [];
 const productCards = [...productResult.entries]
+	.filter((entry) => entry.data.name.trim().toLowerCase() !== "pup")
 	.sort((a, b) => (a.data.sort_order ?? 100) - (b.data.sort_order ?? 100))
 	.map((entry) => {
 		const view = {
@@ -90,7 +111,7 @@ const productCards = [...productResult.entries]
 			typeof view.description === "string"
 				? view.description
 				: view.description?.[lang] || view.description?.en || "";
-		return { name: view.name, description: text, href: view.href };
+		return { name: view.name, logo: productLogo(view.name), description: text, href: view.href };
 	});
 
 const pageCtx = createPublicPageContext({
@@ -101,12 +122,12 @@ const pageCtx = createPublicPageContext({
 	pageTitle,
 	description: resolvedDescription,
 	canonical,
-	image: seo?.ogImage,
+	image: ogImage,
 	content,
 	seo: {
 		ogTitle: seo?.ogTitle ?? pageTitle,
 		ogDescription: seo?.ogDescription ?? resolvedDescription,
-		ogImage: seo?.ogImage,
+		ogImage,
 		robots: seo?.robots,
 	},
 	articleMeta,
@@ -119,13 +140,42 @@ const pageCtx = createPublicPageContext({
 <html lang={lang}>
 	<head>
 		<meta charset="UTF-8" />
+		<script is:inline>
+			(function () {
+				var value = "denied";
+				try {
+					value = localStorage.getItem("teenueng-consent-v1") === "granted" ? "granted" : "denied";
+				} catch (error) {}
+				window.dataLayer = window.dataLayer || [];
+				window.gtag = function () { window.dataLayer.push(arguments); };
+				gtag("consent", "default", {
+					analytics_storage: value,
+					ad_storage: "denied",
+					ad_user_data: "denied",
+					ad_personalization: "denied",
+					wait_for_update: 500
+				});
+			})();
+		</script>
+		<script is:inline>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({"gtm.start":new Date().getTime(),event:"gtm.js"});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!="dataLayer"?"&l="+l:"";j.async=true;j.src="https://www.googletagmanager.com/gtm.js?id="+i+dl;f.parentNode.insertBefore(j,f);})(window,document,"script","dataLayer","GTM-KFGM2WD4");</script>
 		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
 		<title>{fullTitle}</title>
 		<EmDashHead page={pageCtx} />
 		<meta name="theme-color" content="#fbfbf9" />
-		<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+		<meta name="msvalidate.01" content="115D886F1A46B242259D0E71C6A775CE" />
+		<meta property="og:locale" content={lang === "th" ? "th_TH" : "en_US"} />
+		{!seo?.ogImage && <meta property="og:image:width" content="1200" />}
+		{!seo?.ogImage && <meta property="og:image:height" content="630" />}
+		<link rel="alternate" hreflang="en" href={englishUrl} />
+		<link rel="alternate" hreflang="th" href={thaiUrl.toString()} />
+		<link rel="alternate" hreflang="x-default" href={englishUrl} />
+		<link rel="icon" href="/favicon.ico?v=4" sizes="any" />
+		<link rel="shortcut icon" href="/favicon.ico?v=4" />
+		<script type="application/ld+json" set:html={JSON.stringify(organizationJsonLd)} />
+		{jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
 	</head>
 	<body class="min-h-screen bg-background text-foreground">
+		<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KFGM2WD4" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 		<EmDashBodyStart page={pageCtx} />
 		<a
 			href="#main"
@@ -151,5 +201,6 @@ const pageCtx = createPublicPageContext({
 		</main>
 		{!bare && <Footer items={footerItems} siteTitle={SITE_NAME} />}
 		<EmDashBodyEnd page={pageCtx} />
+		<CookieConsent />
 	</body>
 </html>

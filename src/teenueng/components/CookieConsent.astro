@@ -1,0 +1,151 @@
+---
+---
+
+<div id="teenueng-cookie-consent" class="teenueng-consent" role="region" aria-label="Cookie consent" hidden>
+	<div class="teenueng-consent__panel">
+		<div class="teenueng-consent__copy">
+			<p>
+				We use essential cookies to run this site. With your permission, we also use Google Analytics
+				to understand aggregate usage. You can change your choice at any time.
+			</p>
+			<a href="/privacy">Privacy policy</a>
+		</div>
+		<div class="teenueng-consent__actions">
+			<button type="button" data-consent-reject>Reject analytics</button>
+			<button type="button" data-consent-accept>Accept analytics</button>
+		</div>
+	</div>
+</div>
+
+<style>
+	.teenueng-consent {
+		position: fixed;
+		inset: auto 16px 16px;
+		z-index: 100;
+		color: #1e1e1e;
+		font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+	}
+
+	.teenueng-consent[hidden] {
+		display: none;
+	}
+
+	.teenueng-consent__panel {
+		display: flex;
+		flex-direction: column;
+		gap: 16px;
+		width: min(760px, 100%);
+		margin: 0 auto;
+		border: 1px solid #d8d8d3;
+		border-radius: 18px;
+		background: #fff;
+		padding: 18px 20px;
+		box-shadow: 0 18px 50px rgba(30, 30, 30, 0.18);
+	}
+
+	.teenueng-consent__copy {
+		display: grid;
+		gap: 6px;
+		font-size: 13px;
+		line-height: 1.6;
+	}
+
+	.teenueng-consent__copy p {
+		margin: 0;
+	}
+
+	.teenueng-consent__copy a {
+		color: inherit;
+		font-weight: 600;
+		text-underline-offset: 3px;
+	}
+
+	.teenueng-consent__actions {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 8px;
+	}
+
+	.teenueng-consent__actions button {
+		min-height: 38px;
+		border: 1px solid #1e1e1e;
+		border-radius: 999px;
+		background: transparent;
+		padding: 0 16px;
+		color: #1e1e1e;
+		font: inherit;
+		font-size: 12px;
+		font-weight: 600;
+		cursor: pointer;
+	}
+
+	.teenueng-consent__actions button[data-consent-accept] {
+		background: #1e1e1e;
+		color: #fff;
+	}
+
+	@media (min-width: 640px) {
+		.teenueng-consent__panel {
+			flex-direction: row;
+			align-items: center;
+			justify-content: space-between;
+		}
+
+		.teenueng-consent__copy {
+			max-width: 520px;
+		}
+
+		.teenueng-consent__actions {
+			flex: none;
+		}
+	}
+</style>
+
+<script is:inline>
+	(() => {
+		const KEY = "teenueng-consent-v1";
+		const root = document.getElementById("teenueng-cookie-consent");
+		if (!root) return;
+
+		const update = (value) => {
+			const payload = {
+				analytics_storage: value,
+				ad_storage: "denied",
+				ad_user_data: "denied",
+				ad_personalization: "denied",
+			};
+			if (typeof window.gtag === "function") {
+				window.gtag("consent", "update", payload);
+			} else if (window.dataLayer) {
+				window.dataLayer.push(["consent", "update", payload]);
+			}
+		};
+
+		let stored = null;
+		try {
+			stored = localStorage.getItem(KEY);
+		} catch {
+			stored = null;
+		}
+
+		if (stored === "granted" || stored === "denied") {
+			update(stored);
+			return;
+		}
+
+		root.hidden = false;
+
+		const save = (value) => {
+			try {
+				localStorage.setItem(KEY, value);
+			} catch {
+				/* ignore storage failures */
+			}
+			update(value);
+			root.hidden = true;
+		};
+
+		root.querySelector("[data-consent-accept]")?.addEventListener("click", () => save("granted"));
+		root.querySelector("[data-consent-reject]")?.addEventListener("click", () => save("denied"));
+	})();
+</script>

@@ -1,0 +1,512 @@
+---
+import { env } from "cloudflare:workers";
+import RUUMLayout from "../../teenueng/layouts/RUUMLayout.astro";
+import { hasAdminAccess } from "../../utils/ruum-admin";
+
+Astro.response.headers.set("x-robots-tag", "noindex, nofollow");
+Astro.response.headers.set("cache-control", "no-store");
+Astro.response.headers.set("x-frame-options", "DENY");
+Astro.response.headers.set("content-security-policy", "frame-ancestors 'none'");
+Astro.response.headers.set("referrer-policy", "no-referrer");
+const authed = await hasAdminAccess(Astro.request);
+const authError = Astro.url.searchParams.get("error");
+
+interface Booking {
+  id: string;
+  exhibitionId: string;
+  exhibitionTitle: string;
+  name: string;
+  email: string;
+  visitDate: string;
+  guests: number;
+  note: string;
+  status: string;
+  createdAt: string;
+}
+
+interface SecurityEvent {
+  kind: string;
+  detail: string;
+  createdAt: string;
+}
+
+let bookings: Booking[] = [];
+let events: SecurityEvent[] = [];
+if (authed) {
+  const db = (env as { DB?: D1Database }).DB;
+  if (db) {
+    const [bookingResult, eventResult] = await Promise.all([
+      db
+        .prepare(
+          `SELECT id, exhibition_id AS exhibitionId, exhibition_title AS exhibitionTitle,
+                  name, email, visit_date AS visitDate, guests, note, status, created_at AS createdAt
+           FROM ruum_bookings ORDER BY created_at DESC`,
+        )
+        .all(),
+      db
+        .prepare(
+          `SELECT kind, detail, created_at AS createdAt
+           FROM ruum_security_events WHERE kind IN ('login-success', 'booking-status')
+           ORDER BY created_at DESC LIMIT 20`,
+        )
+        .all(),
+    ]);
+    bookings = (bookingResult.results ?? []) as unknown as Booking[];
+    events = (eventResult.results ?? []) as unknown as SecurityEvent[];
+  }
+}
+
+const count = (status: string) => bookings.filter((booking) => booking.status === status).length;
+const activity = events.map((event) => {
+  if (event.kind === "login-success") return { ...event, label: "Admin sign-in", value: "RUUM admin" };
+  try {
+    const data = JSON.parse(event.detail) as { id?: string; status?: string };
+    return {
+      ...event,
+      label: "Booking status",
+      value: `${String(data.id ?? "").slice(0, 8).toUpperCase()} → ${data.status ?? ""}`,
+    };
+  } catch {
+    return { ...event, label: "Booking status", value: event.detail };
+  }
+});
+const shortRef = (id: string) => id.slice(0, 8).toUpperCase();
+const stamp = (value: string) => {
+  const date = new Date(value);
+  return Number.isNaN(date.getTime())
+    ? value
+    : date.toLocaleString("en-GB", { day: "numeric", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit" });
+};
+---
+
+<RUUMLayout title="Bookings — RUUM Admin" description="RUUM booking control room." path="/artibition/admin">
+  <main class="art-admin">
+    {authed ? (
+      <>
+        <header class="art-admin-head">
+          <div>
+            <p class="art-admin-eyebrow">RUUM / Admin</p>
+            <h1>Bookings</h1>
+          </div>
+          <button type="button" class="art-admin-logout" data-logout>Sign out</button>
+        </header>
+
+        <section class="art-admin-stats" aria-label="Booking totals">
+          <div><span>Total</span><strong>{bookings.length}</strong></div>
+          <div><span>Confirmed</span><strong>{count("confirmed")}</strong></div>
+          <div><span>Checked in</span><strong>{count("checked-in")}</strong></div>
+          <div><span>Cancelled</span><strong>{count("cancelled")}</strong></div>
+        </section>
+
+        <section class="art-admin-tools">
+          <div class="art-admin-filters" role="group" aria-label="Filter bookings">
+            <button type="button" class="is-active" data-filter="all">All</button>
+            <button type="button" data-filter="confirmed">Confirmed</button>
+            <button type="button" data-filter="checked-in">Checked in</button>
+            <button type="button" data-filter="cancelled">Cancelled</button>
+          </div>
+          <div class="art-admin-actions">
+            <input type="search" placeholder="Search name, email, exhibition…" aria-label="Search bookings" data-search />
+            <button type="button" data-export>Export CSV</button>
+          </div>
+        </section>
+
+        <div class="art-admin-empty" data-empty hidden>No bookings match this filter.</div>
+        <div class="art-admin-table-wrap">
+          <table class="art-admin-table" data-table>
+            <thead>
+              <tr>
+                <th>Reference</th>
+                <th>Exhibition</th>
+                <th>Guest</th>
+                <th>Visit</th>
+                <th>People</th>
+                <th>Status</th>
+                <th>Booked</th>
+              </tr>
+            </thead>
+            <tbody>
+              {bookings.map((booking) => (
+                <tr
+                  data-row
+                  data-id={booking.id}
+                  data-status={booking.status}
+                  data-search={`${booking.name} ${booking.email} ${booking.exhibitionTitle} ${shortRef(booking.id)}`.toLowerCase()}
+                >
+                  <td class="art-admin-ref">{shortRef(booking.id)}</td>
+                  <td><strong>{booking.exhibitionTitle}</strong><small>{booking.note || "—"}</small></td>
+                  <td><strong>{booking.name}</strong><small>{booking.email}</small></td>
+                  <td>{booking.visitDate}</td>
+                  <td>{booking.guests}</td>
+                  <td>
+                    <select data-status-select aria-label={`Status for ${booking.name}`}>
+                      <option value="confirmed" selected={booking.status === "confirmed"}>Confirmed</option>
+                      <option value="checked-in" selected={booking.status === "checked-in"}>Checked in</option>
+                      <option value="cancelled" selected={booking.status === "cancelled"}>Cancelled</option>
+                    </select>
+                  </td>
+                  <td class="art-admin-muted">{stamp(booking.createdAt)}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        {!bookings.length && <div class="art-admin-empty">No bookings yet.</div>}
+
+        <section class="art-admin-activity">
+          <h2>Recent activity</h2>
+          {events.length ? (
+            <ul>
+              {activity.map((event) => (
+                <li>
+                  <span>{event.label}</span>
+                  <strong>{event.value}</strong>
+                  <small>{stamp(event.createdAt)}</small>
+                </li>
+              ))}
+            </ul>
+          ) : (
+            <p>No admin activity yet.</p>
+          )}
+        </section>
+      </>
+    ) : (
+      <section class="art-admin-login">
+        <p class="art-admin-eyebrow">RUUM / Admin</p>
+        <h1>Sign in.</h1>
+        <p>Use your Teenueng account to manage RUUM bookings.</p>
+        {authError && <p class="art-admin-error" role="alert">Sign-in failed or this account is not authorized.</p>}
+        <a class="art-admin-signin" href="/api/ruum/admin/oidc/start">Continue with Teenueng <span aria-hidden="true">→</span></a>
+      </section>
+    )}
+  </main>
+
+  <script>
+    document.querySelector("[data-logout]")?.addEventListener("click", async () => {
+      await fetch("/api/ruum/admin/logout", { method: "POST" });
+      window.location.reload();
+    });
+
+    const table = document.querySelector<HTMLTableElement>("[data-table]");
+    const rows = [...document.querySelectorAll<HTMLTableRowElement>("[data-row]")];
+    const empty = document.querySelector<HTMLElement>("[data-empty]");
+    const search = document.querySelector<HTMLInputElement>("[data-search]");
+    let filter = "all";
+
+    function applyFilters() {
+      const query = (search?.value ?? "").trim().toLowerCase();
+      let visible = 0;
+      for (const row of rows) {
+        const statusMatch = filter === "all" || row.dataset.status === filter;
+        const searchMatch = !query || (row.dataset.search ?? "").includes(query);
+        row.hidden = !(statusMatch && searchMatch);
+        if (!row.hidden) visible++;
+      }
+      if (empty) {
+        empty.hidden = visible > 0 || rows.length === 0;
+        empty.textContent = rows.length ? "No bookings match this filter." : "";
+      }
+      document.querySelectorAll<HTMLButtonElement>("[data-filter]").forEach((button) => {
+        button.classList.toggle("is-active", button.dataset.filter === filter);
+      });
+    }
+
+    document.querySelectorAll<HTMLButtonElement>("[data-filter]").forEach((button) => {
+      button.addEventListener("click", () => {
+        filter = button.dataset.filter ?? "all";
+        applyFilters();
+      });
+    });
+    search?.addEventListener("input", applyFilters);
+
+    document.querySelectorAll("[data-status-select]").forEach((node) => {
+      const select = node as unknown as HTMLSelectElement;
+      select.addEventListener("change", async () => {
+        const row = select.closest("[data-row]") as HTMLTableRowElement | null;
+        if (!row) return;
+        select.disabled = true;
+        const response = await fetch(`/api/ruum/admin/bookings/${row.dataset.id}`, {
+          method: "PATCH",
+          headers: { "content-type": "application/json" },
+          body: JSON.stringify({ status: select.value }),
+        });
+        select.disabled = false;
+        if (response.ok) row.dataset.status = select.value;
+        else select.value = row.dataset.status ?? "confirmed";
+      });
+    });
+
+    document.querySelector("[data-export]")?.addEventListener("click", () => {
+      if (!table) return;
+      const lines = [...table.querySelectorAll("tr")].map((row) =>
+        [...row.querySelectorAll("th, td")]
+          .map((cell) => `"${(cell.textContent ?? "").replaceAll('"', '""').replaceAll("\n", " ").trim()}"`)
+          .join(","),
+      );
+      const blob = new Blob([lines.join("\n")], { type: "text/csv;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = "ruum-bookings.csv";
+      link.click();
+      URL.revokeObjectURL(url);
+    });
+  </script>
+
+  <style>
+    .art-admin {
+      width: min(1400px, 100%);
+      margin: 0 auto;
+      padding: 32px 20px 90px;
+    }
+    .art-admin-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 20px;
+    }
+    .art-admin-eyebrow,
+    .art-admin-stats span,
+    .art-admin-table th,
+    .art-admin-tools button,
+    .art-admin-logout {
+      color: var(--art-muted);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+    .art-admin-head h1,
+    .art-admin-login h1 {
+      margin-top: 12px;
+      font-size: clamp(60px, 10vw, 150px);
+      font-weight: 900;
+      letter-spacing: -0.075em;
+      line-height: 0.8;
+      text-transform: uppercase;
+    }
+    .art-admin-logout {
+      border: 0;
+      border-bottom: 1px solid currentColor;
+      background: transparent;
+      padding: 0 0 3px;
+      cursor: pointer;
+    }
+    .art-admin-stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1px;
+      margin-top: 48px;
+      border-block: 1px solid var(--art-line);
+      background: var(--art-line);
+    }
+    .art-admin-stats > div {
+      display: grid;
+      gap: 10px;
+      background: var(--art-bg);
+      padding: 20px 16px;
+    }
+    .art-admin-stats strong {
+      font-size: clamp(32px, 5vw, 64px);
+      font-weight: 900;
+      letter-spacing: -0.06em;
+      line-height: 0.9;
+    }
+    .art-admin-tools {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      margin-top: 40px;
+    }
+    .art-admin-filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .art-admin-filters button,
+    .art-admin-actions button {
+      border: 1px solid var(--art-line);
+      background: transparent;
+      padding: 9px 12px;
+      cursor: pointer;
+    }
+    .art-admin-filters button.is-active {
+      border-color: var(--art-ink);
+      background: var(--art-ink);
+      color: #fff;
+    }
+    .art-admin-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .art-admin-actions input {
+      min-width: 240px;
+      border: 1px solid var(--art-line);
+      background: transparent;
+      padding: 9px 12px;
+      color: var(--art-ink);
+      font: inherit;
+      font-size: 13px;
+      outline: none;
+    }
+    .art-admin-table-wrap {
+      margin-top: 20px;
+      overflow-x: auto;
+    }
+    .art-admin-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+    }
+    .art-admin-table th,
+    .art-admin-table td {
+      border-bottom: 1px solid var(--art-line);
+      padding: 15px 10px;
+      vertical-align: top;
+      white-space: nowrap;
+    }
+    .art-admin-table th:first-child,
+    .art-admin-table td:first-child {
+      padding-left: 0;
+    }
+    .art-admin-table th:last-child,
+    .art-admin-table td:last-child {
+      padding-right: 0;
+      white-space: normal;
+    }
+    .art-admin-table td {
+      font-size: 13px;
+    }
+    .art-admin-table td strong,
+    .art-admin-table td small {
+      display: block;
+    }
+    .art-admin-table td strong {
+      font-size: 14px;
+      font-weight: 700;
+    }
+    .art-admin-table td small {
+      margin-top: 3px;
+      color: var(--art-muted);
+      font-size: 11px;
+    }
+    .art-admin-ref {
+      font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+    }
+    .art-admin-table select {
+      border: 1px solid var(--art-line);
+      background: transparent;
+      padding: 6px 8px;
+      color: var(--art-ink);
+      font: inherit;
+      font-size: 11px;
+    }
+    .art-admin-muted {
+      color: var(--art-muted);
+      font-size: 11px !important;
+    }
+    .art-admin-empty {
+      margin-top: 18px;
+      border-block: 1px solid var(--art-line);
+      padding: 24px 0;
+      color: var(--art-muted);
+      font-size: 14px;
+    }
+    .art-admin-login {
+      width: min(620px, 100%);
+      margin: 6vh auto 0;
+    }
+    .art-admin-login > p:not(.art-admin-eyebrow) {
+      max-width: 32rem;
+      margin-top: 22px;
+      color: var(--art-muted);
+      font-size: 15px;
+    }
+    .art-admin-signin {
+      display: inline-flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 32px;
+      width: fit-content;
+      margin-top: 36px;
+      background: var(--art-ink);
+      color: #fff;
+      padding: 14px 18px;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+    .art-admin-error {
+      min-height: 18px;
+      color: #b91c1c;
+      font-size: 12px;
+    }
+    .art-admin-activity {
+      margin-top: 56px;
+      border-top: 1px solid var(--art-line);
+      padding-top: 24px;
+    }
+    .art-admin-activity h2 {
+      font-size: clamp(28px, 4vw, 46px);
+      font-weight: 900;
+      letter-spacing: -0.055em;
+      text-transform: uppercase;
+    }
+    .art-admin-activity ul {
+      display: grid;
+      gap: 1px;
+      margin-top: 18px;
+      background: var(--art-line);
+    }
+    .art-admin-activity li {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px 18px;
+      background: var(--art-bg);
+      padding: 12px 0;
+      font-size: 12px;
+    }
+    .art-admin-activity li > span {
+      min-width: 120px;
+      color: var(--art-muted);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+    .art-admin-activity li > strong {
+      flex: 1;
+      font-weight: 700;
+    }
+    .art-admin-activity li > small {
+      color: var(--art-muted);
+      font-size: 11px;
+    }
+    .art-admin-activity > p {
+      margin-top: 14px;
+      color: var(--art-muted);
+      font-size: 13px;
+    }
+    @media (max-width: 720px) {
+      .art-admin {
+        padding-top: 32px;
+      }
+      .art-admin-stats {
+        grid-template-columns: 1fr 1fr;
+      }
+      .art-admin-actions,
+      .art-admin-actions input {
+        width: 100%;
+      }
+    }
+  </style>
+</RUUMLayout>

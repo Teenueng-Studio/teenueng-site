@@ -1,5 +1,5 @@
 import * as React from "react";
-import { ArrowUpRight, ChevronDown, Menu, Sparkles, X } from "lucide-react";
+import { ArrowUpRight, ChevronDown, Menu, X } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import {
@@ -63,7 +63,7 @@ export function Navbar({ items = [], products = [], brand = "Teenueng", lang = "
   const buttons = items.filter(isButton);
   const productMenu = links.find((item) => (item.children?.length ?? 0) > 0);
   const regularLinks = links.filter((item) => item !== productMenu);
-  const cards =
+  const cards = (
     products.length > 0
       ? products
       : (productMenu?.children ?? []).map((item) => ({
@@ -71,7 +71,8 @@ export function Navbar({ items = [], products = [], brand = "Teenueng", lang = "
           logo: productLogo(item.label),
           description: "",
           href: item.url,
-        }));
+        }))
+  ).filter((product) => product.name.trim().toLowerCase() !== "pup");
   const primaryButton = buttons[buttons.length - 1];
   const secondaryButtons = buttons.slice(0, -1);
 
@@ -91,44 +92,53 @@ export function Navbar({ items = [], products = [], brand = "Teenueng", lang = "
                   <ChevronDown className="size-3.5 opacity-60" />
                 </Button>
               </DropdownMenuTrigger>
-              <DropdownMenuContent align="start" className="w-[620px] p-2" sideOffset={10}>
-                <DropdownMenuLabel className="px-3 pt-2 pb-1.5 text-[10px] tracking-[0.18em] uppercase">
-                  Products
-                </DropdownMenuLabel>
-                <div className="grid grid-cols-2 gap-1.5 p-1">
+              <DropdownMenuContent
+                align="start"
+                className="w-[520px] max-w-[calc(100vw-2rem)] overflow-hidden rounded-2xl border border-black/10 bg-background p-2 shadow-2xl shadow-black/15"
+                sideOffset={12}
+              >
+                <div className="flex items-center justify-between px-3 pb-2 pt-2">
+                  <DropdownMenuLabel className="p-0 text-[10px] font-semibold tracking-[0.18em] uppercase text-muted-foreground">
+                    Products
+                  </DropdownMenuLabel>
+                  <span className="text-[10px] font-medium text-muted-foreground">4 tools</span>
+                </div>
+                <div className="grid gap-0.5">
                   {cards.map((product) => (
                     <DropdownMenuItem key={product.name} asChild className="p-0 focus:bg-transparent">
                       <a
                         href={product.href}
-                        className="group flex min-h-[104px] flex-col justify-between rounded-lg border border-border/70 bg-secondary/40 p-4 transition-colors hover:bg-secondary"
+                        className="group flex items-center gap-3 rounded-xl px-3 py-3 transition-colors hover:bg-secondary/70"
                       >
-                        <span className="flex items-center justify-between gap-3">
-                          <span className="flex h-8 min-w-0 items-center rounded-md border bg-background px-2">
-                            {product.logo ? (
-                              <img src={product.logo} alt={product.name} className="h-4 w-auto" />
-                            ) : (
-                              <Sparkles className="size-4" />
-                            )}
+                        {product.logo && (
+                          <span className="flex h-8 w-[92px] shrink-0 items-center">
+                            <img
+                              src={product.logo}
+                              alt={product.name}
+                              className="h-5 w-auto max-w-full object-contain object-left"
+                            />
                           </span>
-                          <ArrowUpRight className="size-4 opacity-30 transition-opacity group-hover:opacity-80" />
-                        </span>
-                        <span>
-                          <span className="block font-serif text-xl leading-none">{product.name}</span>
+                        )}
+                        <span className="min-w-0 flex-1">
+                          {!product.logo && (
+                            <span className="block text-sm font-semibold leading-tight">{product.name}</span>
+                          )}
                           {product.description && (
-                            <span className="mt-1.5 line-clamp-2 block text-xs leading-relaxed text-muted-foreground">
+                            <span className="mt-0.5 block text-[11px] leading-relaxed text-muted-foreground">
                               {product.description}
                             </span>
                           )}
                         </span>
+                        <ArrowUpRight className="size-4 shrink-0 text-muted-foreground/50 transition-colors group-hover:text-foreground" />
                       </a>
                     </DropdownMenuItem>
                   ))}
                 </div>
-                <DropdownMenuSeparator />
+                <DropdownMenuSeparator className="my-1.5" />
                 <DropdownMenuItem asChild>
-                  <a href="/#work" className="justify-between px-3 py-2 text-sm">
+                  <a href="/#work" className="justify-between rounded-xl px-3 py-2.5 text-sm font-medium">
                     Explore all products
-                    <ArrowUpRight className="size-4 opacity-50" />
+                    <ArrowUpRight className="size-4 text-muted-foreground/60" />
                   </a>
                 </DropdownMenuItem>
               </DropdownMenuContent>

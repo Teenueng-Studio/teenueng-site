@@ -3,6 +3,7 @@ import RUUMLayout from "../../../teenueng/layouts/RUUMLayout.astro";
 import { artibitionExhibitions } from "../../../teenueng/artibition-data";
 
 const { id } = Astro.params;
+const ruumBase = Astro.url.hostname === "ruum.teenueng.com" ? "" : "/artibition";
 const exhibition = artibitionExhibitions.find((entry) => entry.id === id);
 if (!exhibition) return Astro.rewrite("/404");
 ---
@@ -13,7 +14,7 @@ if (!exhibition) return Astro.rewrite("/404");
 	path={`/artibition/exhibitions/${exhibition.id}`}
 >
 	<main class="art-detail">
-		<a class="art-back" href="/artibition/exhibitions">← All exhibitions</a>
+		<a class="art-back" href={ruumBase || "/"}>← RUUM</a>
 		<header class="art-detail-head">
 			<p class="art-detail-meta">{exhibition.date}<br />{exhibition.location}</p>
 			<h1>{exhibition.title}</h1>
@@ -21,12 +22,111 @@ if (!exhibition) return Astro.rewrite("/404");
 				{exhibition.categories.map((category) => <span>{category}</span>)}
 			</div>
 			<p class="art-detail-lede">{exhibition.longDescription}</p>
+			<div class="art-detail-actions">
+				<button class="art-book-open" type="button" data-book-open>
+					Book event <span aria-hidden="true">→</span>
+				</button>
+				<a class="art-my-bookings" href={`${ruumBase}/bookings`}>My bookings</a>
+			</div>
 		</header>
 		<figure class="art-detail-image">
 			<img src={exhibition.imageUrl} alt={exhibition.title} />
 		</figure>
 	</main>
-</RUUMLayout>
+
+	<dialog class="art-book-dialog" data-book-dialog aria-labelledby="book-title">
+		<form class="art-book-form" data-book-form>
+			<div class="art-book-head">
+				<p>Book event</p>
+				<button type="button" data-book-close aria-label="Close booking form">Close</button>
+			</div>
+			<h2 id="book-title">{exhibition.title}</h2>
+			<p class="art-book-meta">{exhibition.date} · {exhibition.location}</p>
+			<input type="hidden" name="exhibitionId" value={exhibition.id} />
+			<div class="art-book-grid">
+				<label>Name<input name="name" autocomplete="name" required maxlength="80" /></label>
+				<label>Email<input name="email" type="email" autocomplete="email" required maxlength="160" /></label>
+				<label>Visit date<input name="visitDate" type="date" required /></label>
+				<label>Guests<select name="guests">
+					{[1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map((n) => <option value={n}>{n}</option>)}
+				</select></label>
+			</div>
+			<label class="art-book-note">Note (optional)<textarea name="note" rows="3" maxlength="500"></textarea></label>
+			<label class="art-book-honeypot" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off" /></label>
+			<button class="art-book-submit" type="submit">Confirm booking <span aria-hidden="true">→</span></button>
+			<p class="art-book-status" data-book-status role="status"></p>
+		</form>
+		<div class="art-book-success" data-book-success hidden>
+			<p class="art-book-eyebrow">Booking confirmed</p>
+			<h2>See you there.</h2>
+			<p class="art-book-ref">Booking ID <strong data-book-ref></strong></p>
+			<div class="art-book-success-actions">
+				<a class="art-book-submit" href={`${ruumBase}/bookings`}>View my bookings <span aria-hidden="true">→</span></a>
+				<button type="button" data-book-close>Done</button>
+			</div>
+		</div>
+	</dialog>
+
+	<script>
+		const dialog = document.querySelector<HTMLDialogElement>("[data-book-dialog]");
+		const form = document.querySelector<HTMLFormElement>("[data-book-form]");
+		const status = document.querySelector<HTMLElement>("[data-book-status]");
+		const success = document.querySelector<HTMLElement>("[data-book-success]");
+		const ref = document.querySelector<HTMLElement>("[data-book-ref]");
+		const key = "ruum_bookings";
+
+		document.querySelectorAll("[data-book-open]").forEach((button) => {
+			button.addEventListener("click", () => {
+				success?.setAttribute("hidden", "");
+				form?.removeAttribute("hidden");
+				if (form) form.reset();
+				if (status) status.textContent = "";
+				dialog?.showModal();
+			});
+		});
+		document.querySelectorAll("[data-book-close]").forEach((button) => {
+			button.addEventListener("click", () => dialog?.close());
+		});
+		dialog?.addEventListener("click", (event) => {
+			if (event.target === dialog) dialog.close();
+		});
+
+		form?.addEventListener("submit", async (event) => {
+			event.preventDefault();
+			if (status) status.textContent = "Sending…";
+			const data = new FormData(form);
+			const payload = {
+				exhibitionId: data.get("exhibitionId"),
+				name: data.get("name"),
+				email: data.get("email"),
+				visitDate: data.get("visitDate"),
+				guests: data.get("guests"),
+				note: data.get("note"),
+				website: data.get("website"),
+			};
+
+			try {
+				const response = await fetch("/api/ruum/bookings", {
+					method: "POST",
+					headers: { "content-type": "application/json" },
+					body: JSON.stringify(payload),
+				});
+				const result = (await response.json()) as { error?: string; booking: { id: string } };
+				if (!response.ok) throw new Error(result.error ?? "Could not complete booking");
+
+				const booking = result.booking;
+				const saved = JSON.parse(localStorage.getItem(key) ?? "[]");
+				const next = [booking.id, ...saved.filter((id: string) => id !== booking.id)].slice(0, 50);
+				localStorage.setItem(key, JSON.stringify(next));
+
+				if (ref) ref.textContent = String(booking.id);
+				form.setAttribute("hidden", "");
+				success?.removeAttribute("hidden");
+			} catch (error) {
+				if (status) status.textContent = error instanceof Error ? error.message : "Could not complete booking";
+			}
+		});
+	</script>
 
 <style>
 	.art-detail {
@@ -94,9 +194,209 @@ if (!exhibition) return Astro.rewrite("/404");
 		width: 100%;
 		height: auto;
 	}
+
+	.art-detail-actions {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 18px;
+		margin-top: 32px;
+	}
+	.art-book-open,
+	.art-book-submit {
+		display: inline-flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 24px;
+		border: 0;
+		background: var(--art-ink);
+		color: #fff;
+		padding: 14px 18px;
+		font: inherit;
+		font-size: 11px;
+		font-weight: 800;
+		letter-spacing: 0.16em;
+		text-transform: uppercase;
+		cursor: pointer;
+		transition: background 160ms ease;
+	}
+	.art-book-open:hover,
+	.art-book-submit:hover {
+		background: #000;
+	}
+	.art-my-bookings {
+		border-bottom: 1px solid currentColor;
+		padding-bottom: 3px;
+		font-size: 11px;
+		font-weight: 800;
+		letter-spacing: 0.16em;
+		text-transform: uppercase;
+	}
+	.art-book-dialog {
+		width: min(620px, calc(100vw - 32px));
+		max-height: calc(100dvh - 32px);
+		border: 0;
+		padding: 0;
+		background: transparent;
+		color: var(--art-ink);
+	}
+	.art-book-dialog::backdrop {
+		background: rgb(0 0 0 / 0.45);
+		backdrop-filter: blur(3px);
+	}
+	.art-book-form,
+	.art-book-success {
+		background: #fff;
+		padding: 30px;
+	}
+	.art-book-head {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 16px;
+		margin-bottom: 28px;
+	}
+	.art-book-head p,
+	.art-book-eyebrow {
+		color: var(--art-muted);
+		font-size: 10px;
+		font-weight: 700;
+		letter-spacing: 0.18em;
+		text-transform: uppercase;
+	}
+	.art-book-head button,
+	.art-book-success-actions button {
+		border: 0;
+		background: transparent;
+		padding: 0;
+		color: var(--art-muted);
+		font: inherit;
+		font-size: 10px;
+		font-weight: 700;
+		letter-spacing: 0.16em;
+		text-transform: uppercase;
+		cursor: pointer;
+	}
+	.art-book-form h2,
+	.art-book-success h2 {
+		margin: 0;
+		font-size: clamp(36px, 6vw, 58px);
+		font-weight: 900;
+		letter-spacing: -0.06em;
+		line-height: 0.9;
+		text-transform: uppercase;
+	}
+	.art-book-meta {
+		margin-top: 12px;
+		color: var(--art-muted);
+		font-size: 10px;
+		font-weight: 700;
+		letter-spacing: 0.16em;
+		text-transform: uppercase;
+	}
+	.art-book-grid {
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+		gap: 20px 18px;
+		margin-top: 28px;
+	}
+	.art-book-grid label,
+	.art-book-note {
+		display: grid;
+		gap: 7px;
+		color: var(--art-muted);
+		font-size: 10px;
+		font-weight: 700;
+		letter-spacing: 0.14em;
+		text-transform: uppercase;
+	}
+	.art-book-grid input,
+	.art-book-grid select,
+	.art-book-note textarea {
+		width: 100%;
+		border: 0;
+		border-bottom: 1px solid var(--art-line);
+		border-radius: 0;
+		background: transparent;
+		padding: 7px 0;
+		color: var(--art-ink);
+		font: inherit;
+		font-size: 15px;
+		letter-spacing: 0;
+		text-transform: none;
+		outline: none;
+	}
+	.art-book-grid input:focus,
+	.art-book-grid select:focus,
+	.art-book-note textarea:focus {
+		border-color: var(--art-ink);
+	}
+	.art-book-note {
+		margin-top: 20px;
+	}
+	.art-book-note textarea {
+		resize: vertical;
+	}
+	.art-book-honeypot {
+		position: absolute;
+		left: -9999px;
+		width: 1px;
+		height: 1px;
+		overflow: hidden;
+	}
+	.art-book-form > .art-book-submit {
+		width: 100%;
+		margin-top: 24px;
+	}
+	.art-book-status {
+		min-height: 18px;
+		margin-top: 12px;
+		color: var(--art-muted);
+		font-size: 11px;
+	}
+	.art-book-success[hidden] {
+		display: none;
+	}
+	.art-book-success .art-book-submit {
+		width: 100%;
+		margin-top: 24px;
+	}
+	.art-book-ref {
+		margin-top: 24px;
+		color: var(--art-muted);
+		font-size: 11px;
+		font-weight: 700;
+		letter-spacing: 0.14em;
+		text-transform: uppercase;
+	}
+	.art-book-ref strong {
+		color: var(--art-ink);
+		font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+		word-break: break-all;
+	}
+	.art-book-success-actions {
+		display: grid;
+		gap: 16px;
+	}
+	.art-book-success-actions button {
+		justify-self: center;
+	}
+	@media (max-width: 560px) {
+		.art-book-form,
+		.art-book-success {
+			padding: 22px;
+		}
+		.art-book-grid {
+			grid-template-columns: 1fr;
+			gap: 16px;
+		}
+	}
+
 	@media (min-width: 760px) {
 		.art-detail {
 			padding: 150px 40px 100px;
 		}
 	}
 </style>
+
+</RUUMLayout>

@@ -4,6 +4,13 @@
 	"main": "./src/worker.ts",
 	"compatibility_date": "2026-02-24",
 	"compatibility_flags": ["nodejs_compat"],
+	"vars": {
+		"RUUM_OIDC_ISSUER": "https://auth.teenueng.com",
+		"RUUM_OIDC_CLIENT_ID": "402289162939596804",
+		"RUUM_OIDC_REDIRECT_URI": "https://ruum.teenueng.com/api/auth/oidc/callback",
+		"RUUM_ADMIN_ROLE": "admin",
+		"RUUM_ADMIN_PROJECT_ID": "402278530311782403"
+	},
 	"workers_dev": true,
 	"routes": [
 		{ "pattern": "www.teenueng.com/*", "zone_name": "teenueng.com" },

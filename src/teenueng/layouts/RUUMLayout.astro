@@ -1,6 +1,7 @@
 ---
+import CookieConsent from "../components/CookieConsent.astro";
+import RuumHeader from "../components/RuumHeader.astro";
 import "@fontsource-variable/ibm-plex-sans";
-import { artibitionExhibitions } from "../artibition-data";
 
 interface Props {
 	title: string;
@@ -9,11 +10,15 @@ interface Props {
 }
 
 const { title, description, path = Astro.url.pathname } = Astro.props;
-const canonical = new URL(path, "https://www.teenueng.com").toString();
-const isHome = path === "/artibition" || path === "/artibition/";
-const isAbout = path.startsWith("/artibition/about");
-const isBlog = path.startsWith("/artibition/blog");
-const isExhibitions = path.startsWith("/artibition/exhibitions");
+const isRuumHost = Astro.url.hostname === "ruum.teenueng.com";
+const canonicalOrigin = isRuumHost ? "https://ruum.teenueng.com" : "https://www.teenueng.com";
+const canonicalPath = isRuumHost
+	? path.replace(/^\/artibition/, "").replace(/\/+$/, "") || "/"
+	: path === "/" ? "/" : path.replace(/\/+$/, "");
+const canonical = new URL(canonicalPath, canonicalOrigin).toString();
+const fullTitle = title.includes("RUUM") ? title : `${title} | RUUM`;
+const ruumBase = isRuumHost ? "" : "/artibition";
+const isAdmin = path.startsWith("/artibition/admin");
 ---
 
 <!doctype html>
@@ -21,106 +26,67 @@ const isExhibitions = path.startsWith("/artibition/exhibitions");
 	<head>
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
-		<title>{title} | RUUM</title>
+		<title>{fullTitle}</title>
 		<meta name="description" content={description} />
 		<link rel="canonical" href={canonical} />
-		<meta property="og:title" content={`${title} | RUUM`} />
+		<meta property="og:title" content={fullTitle} />
 		<meta property="og:description" content={description} />
 		<meta property="og:type" content="website" />
-		<link rel="icon" href="/artibition/favicon.svg" type="image/svg+xml" />
+		<meta property="og:url" content={canonical} />
+		<meta property="og:site_name" content="RUUM" />
+		<meta property="og:image" content="https://ruum.teenueng.com/og-default.png" />
+		<meta property="og:image:width" content="1200" />
+		<meta property="og:image:height" content="630" />
+		<meta name="twitter:card" content="summary_large_image" />
+		<meta name="twitter:title" content={fullTitle} />
+		<meta name="twitter:description" content={description} />
+		<meta name="twitter:image" content="https://ruum.teenueng.com/og-default.png" />
+		<link rel="icon" href="/favicon.ico?v=4" sizes="any" />
+		<link rel="shortcut icon" href="/favicon.ico?v=4" />
+		<meta name="msvalidate.01" content="115D886F1A46B242259D0E71C6A775CE" />
+		<script type="application/ld+json" set:html={JSON.stringify({
+			"@context": "https://schema.org",
+			"@type": "WebSite",
+			"@id": `${canonicalOrigin}/#website`,
+			name: "RUUM",
+			url: canonical,
+			description,
+			publisher: {
+				"@type": "Organization",
+				name: "TEENUENG STUDIO",
+				url: "https://www.teenueng.com/",
+			},
+		})} />
+		<script is:inline>
+			(function () {
+				var value = "denied";
+				try {
+					value = localStorage.getItem("teenueng-consent-v1") === "granted" ? "granted" : "denied";
+				} catch (error) {}
+				window.dataLayer = window.dataLayer || [];
+				window.gtag = function () { window.dataLayer.push(arguments); };
+				gtag("consent", "default", {
+					analytics_storage: value,
+					ad_storage: "denied",
+					ad_user_data: "denied",
+					ad_personalization: "denied",
+					wait_for_update: 500
+				});
+			})();
+		</script>
+		<script is:inline>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({"gtm.start":new Date().getTime(),event:"gtm.js"});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!="dataLayer"?"&l="+l:"";j.async=true;j.src="https://www.googletagmanager.com/gtm.js?id="+i+dl;f.parentNode.insertBefore(j,f);})(window,document,"script","dataLayer","GTM-KFGM2WD4");</script>
 	</head>
 	<body class="art-site">
-		<header class="art-nav">
-			<a class="art-logo" href="/artibition" aria-label="RUUM home">RUUM</a>
-			<nav class="art-links" aria-label="RUUM">
-				<a class:list={["art-link", isHome && "is-active"]} href="/artibition">Home</a>
-				<a class:list={["art-link", isAbout && "is-active"]} href="/artibition/about">About us</a>
-				<a class:list={["art-link", isBlog && "is-active"]} href="/artibition/blog">Blog</a>
-				<a class:list={["art-link", isExhibitions && "is-active"]} href="/artibition/exhibitions">Exhibitions</a>
-			</nav>
-			<button class="art-search-open" type="button" data-search-open aria-label="Search exhibitions">
-				<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
-					<path stroke-linecap="round" stroke-linejoin="round" d="m21 21-5.197-5.197m0 0A7.5 7.5 0 1 0 5.196 5.196a7.5 7.5 0 0 0 10.607 10.607Z" />
-				</svg>
-				<span>Search</span>
-			</button>
-			<button class="art-menu-toggle" type="button" data-menu-toggle aria-label="Open menu" aria-expanded="false">
-				<span></span><span></span><span></span>
-			</button>
-		</header>
+		<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KFGM2WD4" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
-		<div class="art-mobile-menu" data-mobile-menu>
-			<a href="/artibition">Home</a>
-			<a href="/artibition/about">About us</a>
-			<a href="/artibition/blog">Blog</a>
-			<a href="/artibition/exhibitions">Exhibitions</a>
-			<button type="button" data-search-open>Search</button>
-		</div>
+
+
+		{!isAdmin && <RuumHeader base={ruumBase} path={path} />}
 
 		<slot />
+		<CookieConsent />
 
-		<dialog class="art-search" data-search-dialog>
-			<div class="art-search-panel">
-				<div class="art-search-head">
-					<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-						<path stroke-linecap="round" stroke-linejoin="round" d="m21 21-5.197-5.197m0 0A7.5 7.5 0 1 0 5.196 5.196a7.5 7.5 0 0 0 10.607 10.607Z" />
-					</svg>
-					<input type="search" placeholder="Search exhibitions by title, location, or discipline..." data-search-input autocomplete="off" />
-					<button type="button" data-search-close>ESC</button>
-				</div>
-				<div class="art-search-results" data-search-results>
-					{artibitionExhibitions.map((exhibition) => (
-						<a class="art-search-item" href={`/artibition/exhibitions/${exhibition.id}`} data-search-item data-search-text={`${exhibition.title} ${exhibition.location} ${exhibition.categories.join(" ")}`.toLowerCase()}>
-							<img src={exhibition.imageUrl} alt="" loading="lazy" />
-							<span>
-								<strong>{exhibition.title}</strong>
-								<small>{exhibition.location} · {exhibition.categories.join(", ")}</small>
-							</span>
-						</a>
-					))}
-					<p class="art-search-empty" data-search-empty hidden>No exhibitions found.</p>
-				</div>
-			</div>
-		</dialog>
 
-		<script>
-			const menuToggle = document.querySelector<HTMLButtonElement>("[data-menu-toggle]");
-			const mobileMenu = document.querySelector<HTMLElement>("[data-mobile-menu]");
-			menuToggle?.addEventListener("click", () => {
-				const open = mobileMenu?.classList.toggle("is-open") ?? false;
-				menuToggle.setAttribute("aria-expanded", String(open));
-			});
-
-			const dialog = document.querySelector<HTMLDialogElement>("[data-search-dialog]");
-			const input = document.querySelector<HTMLInputElement>("[data-search-input]");
-			const items = [...document.querySelectorAll<HTMLElement>("[data-search-item]")];
-			const empty = document.querySelector<HTMLElement>("[data-search-empty]");
-			const render = () => {
-				const q = (input?.value ?? "").trim().toLowerCase();
-				let visible = 0;
-				for (const item of items) {
-					const match = !q || (item.dataset.searchText ?? "").includes(q);
-					item.hidden = !match;
-					if (match) visible++;
-				}
-				if (empty) empty.hidden = visible > 0;
-			};
-			document.querySelectorAll("[data-search-open]").forEach((button) => {
-				button.addEventListener("click", () => {
-					mobileMenu?.classList.remove("is-open");
-					dialog?.showModal();
-					requestAnimationFrame(() => input?.focus());
-					render();
-				});
-			});
-			document.querySelectorAll("[data-search-close]").forEach((button) => {
-				button.addEventListener("click", () => dialog?.close());
-			});
-			dialog?.addEventListener("click", (event) => {
-				if (event.target === dialog) dialog.close();
-			});
-			input?.addEventListener("input", render);
-		</script>
 
 		<style is:global>
 			.art-root,

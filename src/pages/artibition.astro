@@ -2,6 +2,8 @@
 import RUUMLayout from "../teenueng/layouts/RUUMLayout.astro";
 import { artibitionExhibitions } from "../teenueng/artibition-data";
 
+const ruumBase = Astro.url.hostname === "ruum.teenueng.com" ? "" : "/artibition";
+
 const title = "RUUM — Global Art Exhibition Collector";
 const description =
 	"Never miss an exhibition that matters to you, anywhere in the world. RUUM connects art lovers with extraordinary physical and digital art exhibitions.";
@@ -9,6 +11,7 @@ const description =
 
 <RUUMLayout title={title} description={description} path="/artibition">
 	<main class="art-home">
+		<h1 class="art-visually-hidden">RUUM — Global Art Exhibition Collector</h1>
 		{artibitionExhibitions.map((exhibition, index) => (
 			<section class:list={["art-home-slide", index % 2 !== 0 && "is-reverse"]}>
 				<div class="art-home-index">
@@ -20,10 +23,10 @@ const description =
 				</figure>
 				<div class="art-home-copy">
 					<p class="art-home-meta">{exhibition.date}<br />{exhibition.location}</p>
-					<h1>{exhibition.title}</h1>
+					<h2>{exhibition.title}</h2>
 					<p class="art-home-categories">{exhibition.categories.join(" · ")}</p>
 					<p class="art-home-description">{exhibition.description}</p>
-					<a class="art-home-cta" href={`/artibition/exhibitions/${exhibition.id}`}>Discover</a>
+					<a class="art-home-cta" href={`${ruumBase}/exhibitions/${exhibition.id}`}>Discover</a>
 				</div>
 			</section>
 		))}
@@ -31,6 +34,18 @@ const description =
 </RUUMLayout>
 
 <style>
+	.art-visually-hidden {
+		position: absolute;
+		width: 1px;
+		height: 1px;
+		padding: 0;
+		margin: -1px;
+		overflow: hidden;
+		clip: rect(0, 0, 0, 0);
+		white-space: nowrap;
+		border: 0;
+	}
+
 	.art-home {
 		height: 100dvh;
 		overflow-y: auto;
@@ -107,7 +122,7 @@ const description =
 		line-height: 1.9;
 		text-transform: uppercase;
 	}
-	.art-home-copy h1 {
+	.art-home-copy h2 {
 		max-width: 11ch;
 		margin-top: 14px;
 		font-size: clamp(44px, 13vw, 88px);

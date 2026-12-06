@@ -17,12 +17,16 @@ if (Astro.cache?.enabled) {
 
 const view = homeView(entry?.data.content, lang);
 const products = [...productResult.entries]
+	.filter((product) => product.data.name.trim().toLowerCase() !== "pup")
 	.sort((a, b) => (a.data.sort_order ?? 100) - (b.data.sort_order ?? 100))
 	.map((product) => {
 		const card = productPageView({ product: product.data.content }, lang).product;
 		return { ...card, href: product.data.link || card.href };
 	});
-const workProducts = products.length > 0 ? products : view.work.products;
+const workProducts =
+	products.length > 0
+		? products
+		: view.work.products.filter((product) => product.name.trim().toLowerCase() !== "pup");
 const principleStyles = [
 	{ card: "bg-brand-mint text-[#1E1E1E]", muted: "text-black/60" },
 	{ card: "bg-brand-yellow text-[#1E1E1E]", muted: "text-black/60" },
@@ -49,19 +53,19 @@ const seo = entry
 	content={entry ? { collection: "teenueng_pages", id: entry.data.id, slug: entry.id } : undefined}
 >
 	<section data-focus-ignore class="relative overflow-hidden">
-		<div class="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[760px] bg-[linear-gradient(180deg,transparent_52%,#ffffff_100%),radial-gradient(ellipse_at_0%_0%,#20E6AE_0%,transparent_42%),radial-gradient(ellipse_at_100%_0%,#FAD43D_0%,transparent_42%),radial-gradient(ellipse_at_0%_100%,#ED2DA4_0%,transparent_42%),radial-gradient(ellipse_at_100%_100%,#610CE1_0%,transparent_42%)]"></div>
-		<div class="mx-auto flex w-full max-w-[1240px] flex-col items-center px-5 pt-32 text-center md:px-8 md:pt-40">
+		<div class="hero-glow pointer-events-none absolute inset-x-0 top-0 -z-10 h-[760px] bg-[linear-gradient(180deg,transparent_52%,#ffffff_100%),radial-gradient(ellipse_at_0%_0%,#20E6AE_0%,transparent_42%),radial-gradient(ellipse_at_100%_0%,#FAD43D_0%,transparent_42%),radial-gradient(ellipse_at_0%_100%,#ED2DA4_0%,transparent_42%),radial-gradient(ellipse_at_100%_100%,#610CE1_0%,transparent_42%)]"></div>
+		<div class="hero-enter mx-auto flex w-full max-w-[1240px] flex-col items-center px-5 pt-32 text-center md:px-8 md:pt-40">
 			<h1
 				class="max-w-[930px] text-balance font-serif text-[clamp(48px,8.2vw,104px)] leading-[0.94] tracking-[-0.045em]"
 				aria-label="Software for content creators and marketers."
 			>
-				<span class="sr-only">Software for content creators and marketers.</span>
 				<span aria-hidden="true" class="block">
 					<span class="block font-sans font-normal tracking-[-0.045em] text-foreground">Software for</span>
 					<span class="hero-rotator">
 						<span class="hero-rotator__track">
 							<span><img class="hero-rotator__logo" src="/logos/content-creator.svg" alt="" /></span>
 							<span><img class="hero-rotator__logo" src="/logos/marketer.svg" alt="" /></span>
+							<span><img class="hero-rotator__logo" src="/logos/content-creator.svg" alt="" /></span>
 						</span>
 					</span>
 				</span>
@@ -108,7 +112,7 @@ const seo = entry
 								<div class="flex flex-wrap items-center justify-between gap-3">
 									<div>
 										<p class="text-[9px] uppercase tracking-[0.16em] text-muted-foreground">Monthly planner</p>
-										<h3 class="mt-1 font-serif text-2xl leading-none">December 2026</h3>
+										<div class="mt-1 font-serif text-2xl leading-none">December 2026</div>
 									</div>
 									<div class="flex items-center gap-1.5">
 										<span class="rounded-md bg-primary px-2.5 py-1.5 text-[10px] font-medium text-primary-foreground">Today</span>
@@ -150,7 +154,7 @@ const seo = entry
 
 	<ProductShowcase title={view.work.title} products={workProducts} />
 
-	<section class="border-y border-border/70 bg-secondary/25">
+	<section data-reveal>
 		<div class="mx-auto w-full max-w-[1240px] px-5 py-20 md:px-8 md:py-28">
 			<div class="max-w-2xl">
 				<h2 class="text-balance text-[clamp(38px,5vw,64px)] leading-[0.98]">{view.principles.title}</h2>
@@ -171,7 +175,7 @@ const seo = entry
 		</div>
 	</section>
 
-	<section class="mx-auto grid w-full max-w-[1240px] gap-10 px-5 py-20 md:grid-cols-[0.9fr_1.1fr] md:items-center md:px-8 md:py-28">
+	<section data-reveal class="mx-auto grid w-full max-w-[1240px] gap-10 px-5 py-20 md:grid-cols-[0.9fr_1.1fr] md:items-center md:px-8 md:py-28">
 		<div>
 			<h2 class=" max-w-md text-balance text-[clamp(36px,4.5vw,58px)] leading-[1.02]">
 				{view.capabilities.title}
@@ -192,7 +196,7 @@ const seo = entry
 		</ul>
 	</section>
 
-	<section class="mx-auto w-full max-w-[1240px] px-5 pb-20 md:px-8 md:pb-28">
+	<section data-reveal class="mx-auto w-full max-w-[1240px] px-5 pb-20 md:px-8 md:pb-28">
 		<div class="relative mx-auto flex min-h-[560px] w-full flex-col items-center justify-center overflow-hidden rounded-[32px] bg-[radial-gradient(circle_at_10%_18%,#20E6AE_0%,transparent_34%),radial-gradient(circle_at_38%_8%,#FAD43D_0%,transparent_30%),radial-gradient(circle_at_58%_45%,#ED2DA4_0%,transparent_38%),radial-gradient(circle_at_88%_38%,#610CE1_0%,transparent_40%),radial-gradient(circle_at_58%_94%,#20E6AE_0%,transparent_40%),radial-gradient(circle_at_92%_86%,#FAD43D_0%,transparent_28%),radial-gradient(circle_at_8%_84%,#ED2DA4_0%,transparent_32%),linear-gradient(135deg,#20E6AE_0%,#ED2DA4_42%,#610CE1_72%,#20E6AE_100%)] px-6 py-20 text-center md:min-h-[680px]">
 			<div class="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(30,30,30,0.34),rgba(30,30,30,0.08)_58%,rgba(30,30,30,0.28))]"></div>
 			<div class="relative z-10 flex max-w-4xl flex-col items-center gap-7">
@@ -210,63 +214,145 @@ const seo = entry
 		</div>
 	</section>
 
-
+<script is:inline>
+	const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+	const revealTargets = [...document.querySelectorAll("[data-reveal]")];
+	if (!reduceMotion && revealTargets.length > 0 && "IntersectionObserver" in window) {
+		const pending = revealTargets.filter(
+			(target) => target.getBoundingClientRect().top > window.innerHeight * 0.85,
+		);
+		for (const target of pending) target.classList.add("reveal-pending");
+		const observer = new IntersectionObserver(
+			(entries) => {
+				for (const entry of entries) {
+					if (!entry.isIntersecting) continue;
+					entry.target.classList.add("is-revealed");
+					observer.unobserve(entry.target);
+				}
+			},
+			{ rootMargin: "0px 0px -10% 0px", threshold: 0.12 },
+		);
+		for (const target of pending) observer.observe(target);
+	}
+</script>
 
 <style>
+	.hero-glow {
+		animation: hero-glow 18s ease-in-out infinite;
+		transform-origin: 50% 0;
+	}
+
+	.hero-enter {
+		animation: hero-enter 0.9s cubic-bezier(0.16, 1, 0.3, 1) both;
+	}
+
+	@keyframes hero-enter {
+		from {
+			opacity: 0;
+			transform: translateY(18px);
+		}
+		to {
+			opacity: 1;
+			transform: none;
+		}
+	}
+
+	@keyframes hero-glow {
+		0%,
+		100% {
+			transform: translate3d(0, 0, 0) scale(1);
+			opacity: 0.92;
+		}
+		50% {
+			transform: translate3d(0, -14px, 0) scale(1.04);
+			opacity: 1;
+		}
+	}
+
+	@media (prefers-reduced-motion: no-preference) {
+		:global([data-reveal].reveal-pending) {
+			opacity: 0;
+			transform: translateY(24px);
+			transition:
+				opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1),
+				transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+			will-change: opacity, transform;
+		}
+
+		:global([data-reveal].reveal-pending.is-revealed) {
+			opacity: 1;
+			transform: none;
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.hero-glow,
+		.hero-enter {
+			animation: none;
+		}
+	}
+
 	.hero-rotator {
-		display: inline-grid;
-		height: 1em;
+		display: inline-flex;
+		height: 1.36em;
 		overflow: hidden;
 		vertical-align: bottom;
 	}
 
 	.hero-rotator__track {
-		display: grid;
+		display: flex;
+		flex-direction: column;
+		animation: hero-rotator 6.4s cubic-bezier(0.76, 0, 0.24, 1) infinite;
 	}
 
 	.hero-rotator__track > span {
-		grid-area: 1 / 1;
 		display: flex;
 		align-items: center;
 		justify-content: center;
-		height: 1em;
+		height: 1.36em;
+		min-height: 1.36em;
+		flex: 0 0 1.36em;
+		box-sizing: border-box;
+		padding: 0.18em 0;
 		line-height: 1;
 		white-space: nowrap;
-		opacity: 0;
-	}
-
-	.hero-rotator__track > span:first-child {
-		animation: hero-rotator-a 6.4s cubic-bezier(0.76, 0, 0.24, 1) infinite;
-	}
-
-	.hero-rotator__track > span:last-child {
-		animation: hero-rotator-b 6.4s cubic-bezier(0.76, 0, 0.24, 1) infinite;
 	}
 
 	.hero-rotator__logo {
 		display: block;
 		width: auto;
-		height: 0.82em;
+		/* `max-height` only capped the SVG's intrinsic 26px height; it never
+		   scaled it up to the h1 size. Set the height so the wordmark matches
+		   the "Software for" line, and let max-width/object-fit keep the aspect
+		   ratio on narrow screens. */
+		height: 0.635em;
+		max-width: 100%;
+		object-fit: contain;
+		flex: none;
 	}
 
-	@keyframes hero-rotator-a {
-		0%, 42% { opacity: 1; }
-		50%, 92% { opacity: 0; }
-		100% { opacity: 1; }
+	.hero-rotator__logo[src$="marketer.svg"] {
+		height: 0.755em;
 	}
 
-	@keyframes hero-rotator-b {
-		0%, 42% { opacity: 0; }
-		50%, 92% { opacity: 1; }
-		100% { opacity: 0; }
+	@keyframes hero-rotator {
+		0%,
+		34% {
+			transform: translateY(0);
+		}
+		44%,
+		78% {
+			transform: translateY(-1.36em);
+		}
+		88%,
+		100% {
+			transform: translateY(-2.72em);
+		}
 	}
 
 	@media (prefers-reduced-motion: reduce) {
-		.hero-rotator__track > span {
-			animation: none !important;
-		}
-		.hero-rotator__track > span:first-child {
-			opacity: 1;
+		.hero-rotator__track {
+			animation: none;
 		}
 	}
 </style>

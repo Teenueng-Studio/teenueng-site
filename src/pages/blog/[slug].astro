@@ -2,7 +2,7 @@
 import { decodeSlug, getEmDashEntry, getSeoMeta } from "emdash";
 import { PortableText } from "emdash/ui";
 import Layout from "../../teenueng/layouts/Layout.astro";
-import { mediaImageAlt, mediaImageSource } from "../../utils/media";
+import { mediaImageAlt, mediaImageOptimizedSource, mediaImageSource } from "../../utils/media";
 
 const slug = decodeSlug(Astro.params.slug);
 if (!slug) return Astro.rewrite("/404");
@@ -12,12 +12,19 @@ if (!entry) return Astro.rewrite("/404");
 if (Astro.cache?.enabled) Astro.cache.set(cacheHint);
 
 const publishedTime = entry.data.published_on ?? null;
+const modifiedTime =
+	entry.data.updatedAt &&
+	(!publishedTime || entry.data.updatedAt.getTime() > new Date(publishedTime).getTime())
+		? entry.data.updatedAt.toISOString()
+		: publishedTime;
 const cover = mediaImageSource(entry.data.cover);
+const coverSrc = mediaImageOptimizedSource(entry.data.cover, 1200);
 const seo = getSeoMeta(entry, {
 	siteUrl: Astro.url.origin,
 	path: Astro.url.pathname,
 	defaultDescription: entry.data.excerpt,
 });
+if (cover) seo.ogImage = new URL(cover, Astro.url.origin).toString();
 const formatDate = (value: string | null | undefined) =>
 	value
 		? new Intl.DateTimeFormat("en", { day: "numeric", month: "long", year: "numeric" }).format(
@@ -33,7 +40,7 @@ const formatDate = (value: string | null | undefined) =>
 	pageType="article"
 	articleMeta={{
 		publishedTime,
-		modifiedTime: publishedTime,
+		modifiedTime: modifiedTime,
 		author: entry.data.author ?? null,
 	}}
 	content={{ collection: "posts", id: entry.data.id, slug: entry.id }}
@@ -51,11 +58,12 @@ const formatDate = (value: string | null | undefined) =>
 			</p>
 		</header>
 
-		{cover && (
+		{coverSrc && (
 			<img
 				class="mt-10 aspect-[16/9] w-full rounded-2xl object-cover"
-				src={cover}
+				src={coverSrc}
 				alt={mediaImageAlt(entry.data.cover)}
+				decoding="async"
 			/>
 		)}
 

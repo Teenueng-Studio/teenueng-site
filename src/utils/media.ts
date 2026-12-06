@@ -29,6 +29,13 @@ export function mediaImageSource(image: unknown): string | undefined {
 	return storageKey ? `/_emdash/api/media/file/${storageKey}` : undefined;
 }
 
+export function mediaImageOptimizedSource(image: unknown, width = 1200): string | undefined {
+	const src = mediaImageSource(image);
+	if (!src) return undefined;
+	if (!src.startsWith("/_emdash/api/media/file/")) return src;
+	return `/_image?href=${encodeURIComponent(src)}&w=${width}&q=80&f=webp`;
+}
+
 export function mediaImageAlt(image: unknown): string {
 	if (!image || typeof image !== "object") return "";
 	const value = image as Record<string, unknown>;

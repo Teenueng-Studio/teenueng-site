@@ -28,15 +28,16 @@ const isExternal = (href: string | undefined) => href?.startsWith("http") ?? fal
 	<div class="mt-14 flex flex-col">
 		{
 			products.map((product, index) => (
-				<div>
+				<div data-reveal>
 					<div class="grid gap-10 md:grid-cols-2 md:items-center md:gap-8">
 						<div class={cn(index % 2 === 1 && "md:order-2")}>
 							<h3 class="leading-none">
 								{product.logo ? (
-									<img src={product.logo} alt={product.name} class="h-9 w-auto" loading="lazy" decoding="async" />
+									<img src={product.logo} alt="" class="h-9 w-auto" loading="lazy" decoding="async" />
 								) : (
-									<span class="font-serif text-[clamp(40px,5vw,64px)] leading-[0.98]">{product.name}</span>
+									<span aria-hidden="true" class="font-serif text-[clamp(40px,5vw,64px)] leading-[0.98]">{product.name}</span>
 								)}
+								<span class="sr-only">{product.name}</span>
 							</h3>
 							<p class="mt-5 text-[15px] leading-7 text-muted-foreground">{product.description}</p>
 							<ul class="mt-7 divide-y divide-border border-y border-border">
@@ -56,7 +57,7 @@ const isExternal = (href: string | undefined) => href?.startsWith("http") ?? fal
 						</div>
 
 						<div class={cn("relative", index % 2 === 1 && "md:order-1")} aria-hidden="true">
-							<div class={cn("relative aspect-[4/3] overflow-hidden rounded-[28px] border border-black/8 p-5", visualStyles[index % visualStyles.length])}>
+							<div class={cn("relative aspect-[4/3] overflow-hidden rounded-[28px] border border-black/8 p-5 transition-transform duration-500 ease-out hover:-translate-y-1", visualStyles[index % visualStyles.length])}>
 								<div class="absolute -right-16 -top-16 size-56 rounded-full bg-white/40 blur-2xl"></div>
 								<div class="absolute -bottom-20 -left-12 size-64 rounded-full bg-white/30 blur-3xl"></div>
 								<div class="relative flex h-full flex-col">

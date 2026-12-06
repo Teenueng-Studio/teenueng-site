@@ -13,12 +13,27 @@ const title = `${view.product.name} — private AI secretary by Teenueng`;
 const description =
 	view.product.description ||
 	"PUGU is a private AI secretary that turns daily life into an RPG quest board.";
+const metaDescription =
+	description.length <= 160
+		? description
+		: `${description.slice(0, 157).replace(/\s+\S*$/, "")}…`;
+const productJsonLd = {
+	"@context": "https://schema.org",
+	"@type": "SoftwareApplication",
+	name: view.product.name,
+	description: view.product.description,
+	applicationCategory: "BusinessApplication",
+	operatingSystem: "Web",
+	url: "https://www.teenueng.com/pugu",
+	image: "https://www.teenueng.com/og-default.png",
+	brand: { "@type": "Brand", name: "Teenueng" },
+};
 const seo = entry
 	? getSeoMeta(entry, {
 			siteUrl: Astro.url.origin,
 			path: Astro.url.pathname,
 			defaultTitle: `${view.product.name} — private AI secretary`,
-			defaultDescription: description,
+			defaultDescription: metaDescription,
 		})
 	: null;
 ---
@@ -29,6 +44,7 @@ const seo = entry
 	description={description}
 	seo={seo}
 	content={entry ? { collection: "teenueng_pages", id: entry.data.id, slug: entry.id } : undefined}
+	jsonLd={productJsonLd}
 >
 	<ProductLanding
 		page={view}
@@ -36,7 +52,7 @@ const seo = entry
 		links={[
 			{ label: "Open PUGU", href: "https://pugu.teenueng.com" },
 			{ label: "See HUUK", href: "/huuk" },
-			{ label: "See RUUM", href: "/artibition" },
+			{ label: "See RUUM", href: "https://ruum.teenueng.com" },
 		]}
 	/>
 </Layout>

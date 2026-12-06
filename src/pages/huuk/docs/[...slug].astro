@@ -15,6 +15,7 @@ const seo = getSeoMeta(entry, {
 	path: Astro.url.pathname,
 	defaultDescription: description,
 });
+seo.canonical = new URL(`/docs/${entry.id}`, Astro.url.origin).toString();
 ---
 
 <DocsLayout

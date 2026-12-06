@@ -95,23 +95,3 @@
     letter-spacing: -0.025em;
   }
 }
-
-h1 {
-  font-size: 120px !important;
-  line-height: 1.02 !important;
-}
-
-h2 {
-  font-size: 80px !important;
-  line-height: 1.05 !important;
-}
-
-h3 {
-  font-size: 48px !important;
-  line-height: 1.1 !important;
-}
-
-p {
-  font-size: 24px !important;
-  line-height: 1.5 !important;
-}
