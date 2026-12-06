@@ -29,6 +29,8 @@ export interface LinktreeLink {
 	logo?: string;
 	/** Wide product wordmark (not a square icon). */
 	wordmark?: boolean;
+	/** Monochrome mark that must invert on dark surfaces. */
+	invertOnDark?: boolean;
 	tone: LinktreeTone;
 }
 
@@ -84,6 +86,7 @@ export const linktree = {
 			icon: "sparkle",
 			logo: "/logos/huuk.svg",
 			wordmark: true,
+			invertOnDark: true,
 			tone: "yellow",
 		},
 		{
@@ -96,6 +99,7 @@ export const linktree = {
 			icon: "sparkle",
 			logo: "/logos/pugu.svg",
 			wordmark: true,
+			invertOnDark: true,
 			tone: "mint",
 		},
 		{
@@ -111,6 +115,7 @@ export const linktree = {
 			icon: "sparkle",
 			logo: "/logos/ruum.svg",
 			wordmark: true,
+			invertOnDark: true,
 			tone: "pink",
 		},
 		{
@@ -133,6 +138,7 @@ export const linktree = {
 			external: true,
 			icon: "x-logo",
 			logo: "/logos/social/x.svg",
+			invertOnDark: true,
 			tone: "ink",
 		},
 		{
@@ -166,6 +172,7 @@ export const linktree = {
 			external: true,
 			icon: "github-logo",
 			logo: "/logos/social/github.svg",
+			invertOnDark: true,
 			tone: "ink",
 		},
 		{
