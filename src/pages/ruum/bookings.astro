@@ -1,13 +1,14 @@
 ---
 import RUUMLayout from "../../teenueng/layouts/RUUMLayout.astro";
+import { ruumBasePath } from "../../teenueng/ruum-host";
 
-const ruumBase = Astro.url.hostname === "ruum.teenueng.com" ? "" : "/artibition";
+const ruumBase = ruumBasePath(Astro.url);
 const title = "My bookings — RUUM";
 const description = "View your RUUM exhibition bookings.";
 ---
 
-<RUUMLayout title={title} description={description} path="/artibition/bookings">
-	<main class="art-bookings">
+<RUUMLayout title={title} description={description} path="/ruum/bookings">
+	<main class="art-bookings" data-base={ruumBase}>
 		<a class="art-back" href={ruumBase || "/"}>← RUUM</a>
 		<header class="art-bookings-head">
 			<p class="art-label">RUUM</p>
@@ -34,7 +35,7 @@ const description = "View your RUUM exhibition bookings.";
 		const form = document.querySelector<HTMLFormElement>("[data-lookup-form]");
 		const input = document.querySelector<HTMLInputElement>("#booking-ref");
 		const status = document.querySelector<HTMLElement>("[data-lookup-status]");
-		const detailBase = window.location.hostname === "ruum.teenueng.com" ? "" : "/artibition";
+		const detailBase = document.querySelector<HTMLElement>("[data-base]")?.dataset.base ?? "";
 		const seen = new Set<string>();
 
 		function savedIds(): string[] {

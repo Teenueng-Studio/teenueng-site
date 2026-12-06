@@ -1,6 +1,6 @@
 import type { APIRoute } from "astro";
 import { env } from "cloudflare:workers";
-import { artibitionExhibitions } from "../../../../teenueng/artibition-data";
+import { ruumExhibitions } from "../../../../teenueng/ruum-data";
 
 interface BookingBody {
   exhibitionId?: unknown;
@@ -37,7 +37,7 @@ export const POST: APIRoute = async ({ request }) => {
     return json({ booking: { id: crypto.randomUUID() } }, 201);
   }
 
-  const exhibition = artibitionExhibitions.find((entry) => entry.id === text(body.exhibitionId, 40));
+  const exhibition = ruumExhibitions.find((entry) => entry.id === text(body.exhibitionId, 40));
   const name = text(body.name, 80);
   const email = text(body.email, 160).toLowerCase();
   const visitDate = text(body.visitDate, 10);

@@ -1,17 +1,18 @@
 ---
 import RUUMLayout from "../../../teenueng/layouts/RUUMLayout.astro";
-import { artibitionExhibitions } from "../../../teenueng/artibition-data";
+import { ruumExhibitions } from "../../../teenueng/ruum-data";
+import { ruumBasePath } from "../../../teenueng/ruum-host";
 
 const { id } = Astro.params;
-const ruumBase = Astro.url.hostname === "ruum.teenueng.com" ? "" : "/artibition";
-const exhibition = artibitionExhibitions.find((entry) => entry.id === id);
+const ruumBase = ruumBasePath(Astro.url);
+const exhibition = ruumExhibitions.find((entry) => entry.id === id);
 if (!exhibition) return Astro.rewrite("/404");
 ---
 
 <RUUMLayout
 	title={`${exhibition.title} — RUUM`}
 	description={exhibition.description}
-	path={`/artibition/exhibitions/${exhibition.id}`}
+	path={`/ruum/exhibitions/${exhibition.id}`}
 >
 	<main class="art-detail">
 		<a class="art-back" href={ruumBase || "/"}>← RUUM</a>
