@@ -7,7 +7,6 @@ import {
   DropdownMenuContent,
   DropdownMenuItem,
   DropdownMenuLabel,
-  DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { cn } from "@/lib/utils";
@@ -143,13 +142,6 @@ export function Navbar({ items = [], products = [], brand = "Teenueng", lang = "
                     </DropdownMenuItem>
                   ))}
                 </div>
-                <DropdownMenuSeparator className="my-1.5" />
-                <DropdownMenuItem asChild onSelect={() => setProductMenuOpen(false)}>
-                  <a href="/#work" className="justify-between rounded-xl px-3 py-2.5 text-sm font-medium">
-                    Explore all products
-                    <ArrowUpRight className="size-4 text-muted-foreground/60" />
-                  </a>
-                </DropdownMenuItem>
               </DropdownMenuContent>
             </DropdownMenu>
           )}
