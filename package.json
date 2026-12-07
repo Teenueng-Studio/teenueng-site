@@ -30,7 +30,7 @@
     "@radix-ui/react-slot": "^1.5.0",
     "@tailwindcss/vite": "^4.3.5",
     "astro": "^7.3.2",
-    "astro-iconset": "^0.0.4",
+    "astro-iconset": "^0.0.6",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
     "emdash": "^1.5.0",
