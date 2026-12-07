@@ -1,26 +1,31 @@
 ---
-import { getEmDashEntry } from "emdash";
 import RUUMLayout from "../../../teenueng/layouts/RUUMLayout.astro";
 import { ruumExhibitions } from "../../../teenueng/ruum-data";
 import { ruumBasePath } from "../../../teenueng/ruum-host";
 import { mediaImageOptimizedSource } from "../../../utils/media";
+import { getRuumAgenda } from "../../../teenueng/ruum-agenda";
 
 const { id } = Astro.params;
 const ruumBase = ruumBasePath(Astro.url);
 const exhibition = ruumExhibitions.find((entry) => entry.id === id);
 if (!exhibition) return Astro.rewrite("/404");
 
-type AgendaItem = { time?: string; title?: string; detail?: string };
-type AgendaBlock = { title?: string; items?: AgendaItem[] };
-let agenda: AgendaBlock | undefined;
-try {
-	const { entry: agendaEntry } = await getEmDashEntry("teenueng_pages", "ruum-agenda");
-	const content = agendaEntry?.data.content as
-		| { exhibitions?: Record<string, AgendaBlock>; default?: AgendaBlock }
-		| undefined;
-	agenda = content?.exhibitions?.[exhibition.id] ?? content?.default;
-} catch {}
+const agenda = await getRuumAgenda(exhibition.id);
 const agendaItems = (agenda?.items ?? []).filter((item) => item.title || item.time);
+const visitSlots = [...(agenda?.visitSlots ?? [])].sort();
+const formatVisitSlot = (slot: string) => {
+	const [datePart, timePart] = slot.split("T");
+	const date = new Date(`${datePart}T12:00:00Z`);
+	if (Number.isNaN(date.getTime())) return slot;
+	const label = new Intl.DateTimeFormat("en", {
+		weekday: "short",
+		day: "numeric",
+		month: "short",
+		year: "numeric",
+		timeZone: "UTC",
+	}).format(date);
+	return timePart ? `${label} · ${timePart.slice(0, 5)}` : label;
+};
 ---
 
 <RUUMLayout
@@ -80,14 +85,25 @@ const agendaItems = (agenda?.items ?? []).filter((item) => item.title || item.ti
 			<div class="art-book-grid">
 				<label>Name<input name="name" autocomplete="name" required maxlength="80" /></label>
 				<label>Email<input name="email" type="email" autocomplete="email" required maxlength="160" /></label>
-				<label>Visit date<input name="visitDate" type="date" required /></label>
+				<label>Visit date
+					{visitSlots.length > 0 ? (
+						<select name="visitDate" required>
+							<option value="" disabled selected>Choose a date</option>
+							{visitSlots.map((slot) => <option value={slot}>{formatVisitSlot(slot)}</option>)}
+						</select>
+					) : (
+						<select name="visitDate" disabled>
+							<option>No visit slots available</option>
+						</select>
+					)}
+				</label>
 				<label>Guests<select name="guests">
 					{[1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map((n) => <option value={n}>{n}</option>)}
 				</select></label>
 			</div>
 			<label class="art-book-note">Note (optional)<textarea name="note" rows="3" maxlength="500"></textarea></label>
 			<label class="art-book-honeypot" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off" /></label>
-			<button class="art-book-submit" type="submit">Confirm booking <span aria-hidden="true">→</span></button>
+			<button class="art-book-submit" type="submit" disabled={visitSlots.length === 0}>Confirm booking <span aria-hidden="true">→</span></button>
 			<p class="art-book-status" data-book-status role="status"></p>
 		</form>
 		<div class="art-book-success" data-book-success hidden>

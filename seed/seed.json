@@ -48015,7 +48015,8 @@
                     "title": "Doors close",
                     "detail": "Last entry at 19:30."
                   }
-                ]
+                ],
+                "visitSlots": []
               }
             },
             "default": {
@@ -48033,7 +48034,8 @@
                   "time": "20:00",
                   "title": "Doors close"
                 }
-              ]
+              ],
+              "visitSlots": []
             }
           }
         }

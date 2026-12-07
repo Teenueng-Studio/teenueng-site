@@ -1,6 +1,7 @@
 import type { APIRoute } from "astro";
 import { env } from "cloudflare:workers";
 import { ruumExhibitions } from "../../../../teenueng/ruum-data";
+import { getRuumAgenda } from "../../../../teenueng/ruum-agenda";
 
 interface BookingBody {
   exhibitionId?: unknown;
@@ -40,18 +41,23 @@ export const POST: APIRoute = async ({ request }) => {
   const exhibition = ruumExhibitions.find((entry) => entry.id === text(body.exhibitionId, 40));
   const name = text(body.name, 80);
   const email = text(body.email, 160).toLowerCase();
-  const visitDate = text(body.visitDate, 10);
+  const visitDate = text(body.visitDate, 32);
   const note = text(body.note, 500);
   const guests = Math.max(1, Math.min(10, Number.parseInt(String(body.guests ?? "1"), 10) || 1));
 
   if (!exhibition) return json({ error: "Exhibition not found" }, 404);
   if (name.length < 2) return json({ error: "Please enter your name" }, 400);
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return json({ error: "Please enter a valid email" }, 400);
-  if (!/^\d{4}-\d{2}-\d{2}$/.test(visitDate)) return json({ error: "Please choose a visit date" }, 400);
-  const visit = new Date(`${visitDate}T00:00:00Z`);
+  if (!/^\d{4}-\d{2}-\d{2}(?:[T ]\d{2}:\d{2})?$/.test(visitDate))
+    return json({ error: "Please choose an available visit date" }, 400);
+  const visit = new Date(`${visitDate.slice(0, 10)}T00:00:00Z`);
   const year = visit.getUTCFullYear();
   if (Number.isNaN(visit.getTime()) || year < 2024 || year > 2100) {
     return json({ error: "Please choose a valid visit date" }, 400);
+  }
+  const agenda = await getRuumAgenda(exhibition.id);
+  if (!(agenda?.visitSlots ?? []).includes(visitDate)) {
+    return json({ error: "Please choose an available visit date" }, 400);
   }
 
   const id = crypto.randomUUID();
