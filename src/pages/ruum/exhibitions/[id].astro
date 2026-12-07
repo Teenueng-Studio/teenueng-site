@@ -211,7 +211,12 @@ if (!exhibition) return Astro.rewrite("/404");
 		flex-wrap: wrap;
 		align-items: center;
 		gap: 18px;
+		width: 100%;
 		margin-top: 0;
+	}
+	.art-book-open {
+		width: 100%;
+		justify-content: center;
 	}
 	.art-book-open,
 	.art-book-submit {
@@ -392,16 +397,6 @@ if (!exhibition) return Astro.rewrite("/404");
 		.art-book-grid {
 			grid-template-columns: 1fr;
 			gap: 16px;
-		}
-	}
-
-	@media (max-width: 1023px) {
-		.art-detail-actions {
-			width: 100%;
-		}
-		.art-book-open {
-			width: 100%;
-			justify-content: center;
 		}
 	}
 
