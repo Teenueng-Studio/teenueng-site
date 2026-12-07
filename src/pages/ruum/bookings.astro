@@ -9,23 +9,31 @@ const description = "View your RUUM exhibition bookings.";
 
 <RUUMLayout title={title} description={description} path="/ruum/bookings">
 	<main class="art-bookings" data-base={ruumBase}>
-		<a class="art-back" href={ruumBase || "/"}>← RUUM</a>
-		<header class="art-bookings-head">
-			<p class="art-label">RUUM</p>
-			<h1>My bookings</h1>
-			<p>Your confirmed exhibition visits, saved in this browser.</p>
-		</header>
-		<div class="art-bookings-list" data-bookings-list>
-			<p class="art-bookings-empty" data-bookings-empty>Loading bookings…</p>
-		</div>
-		<form class="art-bookings-lookup" data-lookup-form>
-			<label for="booking-ref">Have a booking reference?</label>
-			<div>
-				<input id="booking-ref" name="ref" placeholder="Paste full booking ID" autocomplete="off" />
-				<button type="submit">View booking</button>
+		<aside class="art-bookings-rail art-bookings-column">
+			<a class="art-back" href={ruumBase || "/"}>← Back</a>
+			<p class="art-bookings-rail-label">RUUM<br />My bookings</p>
+		</aside>
+		<div class="art-bookings-main art-bookings-column">
+			<header class="art-bookings-head">
+				<p class="art-label">RUUM</p>
+				<h1>My bookings</h1>
+				<p>Your confirmed exhibition visits, saved in this browser.</p>
+			</header>
+			<div class="art-bookings-list" data-bookings-list>
+				<p class="art-bookings-empty" data-bookings-empty>Loading bookings…</p>
 			</div>
-			<p data-lookup-status role="status"></p>
-		</form>
+		</div>
+		<aside class="art-bookings-side art-bookings-column">
+			<form class="art-bookings-lookup" data-lookup-form>
+				<label for="booking-ref">Have a booking reference?</label>
+				<div>
+					<input id="booking-ref" name="ref" placeholder="Paste full booking ID" autocomplete="off" />
+					<button type="submit">View booking</button>
+				</div>
+				<p data-lookup-status role="status"></p>
+			</form>
+			<a class="art-bookings-browse" href={ruumBase || "/"}>Browse exhibitions →</a>
+		</aside>
 	</main>
 
 	<script>
@@ -131,8 +139,17 @@ const description = "View your RUUM exhibition bookings.";
 			letter-spacing: 0.18em;
 			text-transform: uppercase;
 		}
+		.art-bookings-rail-label {
+			margin-top: 32px;
+			color: var(--art-muted);
+			font-size: 11px;
+			font-weight: 700;
+			letter-spacing: 0.18em;
+			line-height: 1.8;
+			text-transform: uppercase;
+		}
 		.art-bookings-head {
-			margin-top: 52px;
+			margin-top: 36px;
 			max-width: 780px;
 		}
 		.art-label {
@@ -198,9 +215,13 @@ const description = "View your RUUM exhibition bookings.";
 			color: var(--art-muted);
 			font-size: 14px;
 		}
+		.art-bookings-side {
+			margin-top: 48px;
+		}
 		.art-bookings-lookup {
-			margin-top: 64px;
 			max-width: 520px;
+			border-top: 1px solid var(--art-line);
+			padding-top: 18px;
 		}
 		.art-bookings-lookup label {
 			color: var(--art-muted);
@@ -248,9 +269,68 @@ const description = "View your RUUM exhibition bookings.";
 			color: var(--art-muted);
 			font-size: 11px;
 		}
+		.art-bookings-browse {
+			display: inline-block;
+			margin-top: 24px;
+			border-bottom: 2px solid currentColor;
+			padding-bottom: 3px;
+			font-size: 11px;
+			font-weight: 800;
+			letter-spacing: 0.16em;
+			text-transform: uppercase;
+		}
 		@media (min-width: 760px) {
 			.art-bookings {
 				padding: 150px 40px 100px;
+			}
+		}
+
+		@media (min-width: 1280px) {
+			.art-bookings {
+				width: 100%;
+				height: 100dvh;
+				margin: 0;
+				padding: 0 40px;
+				display: grid;
+				grid-template-columns: minmax(160px, 240px) minmax(0, 1fr) minmax(220px, 320px);
+				column-gap: clamp(32px, 5vw, 80px);
+				align-items: stretch;
+				overflow: hidden;
+			}
+			.art-bookings-rail,
+			.art-bookings-main,
+			.art-bookings-side {
+				height: 100%;
+				min-height: 0;
+				overflow-y: auto;
+				overscroll-behavior: contain;
+				scrollbar-width: none;
+				padding-top: 128px;
+				padding-bottom: 40px;
+			}
+			.art-bookings-column::-webkit-scrollbar {
+				display: none;
+			}
+			.art-bookings-rail {
+				grid-column: 1;
+			}
+			.art-bookings-main {
+				grid-column: 2;
+				width: 100%;
+				max-width: 900px;
+				justify-self: center;
+				padding-right: 12px;
+			}
+			.art-bookings-side {
+				grid-column: 3;
+				margin-top: 0;
+				padding-right: 12px;
+			}
+			.art-bookings-head {
+				margin-top: 0;
+			}
+			.art-bookings-lookup {
+				max-width: none;
 			}
 		}
 	</style>

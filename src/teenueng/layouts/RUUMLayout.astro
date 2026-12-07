@@ -20,7 +20,7 @@ const canonical = new URL(canonicalPath, canonicalOrigin).toString();
 const fullTitle = title.includes("RUUM") ? title : `${title} | RUUM`;
 const ruumBase = ruumBasePath(Astro.url);
 const isAdmin = path.startsWith("/ruum/admin");
-const isDetail = path.startsWith("/ruum/exhibitions/");
+const isDetail = path.startsWith("/ruum/exhibitions/") || path.startsWith("/ruum/bookings");
 ---
 
 <!doctype html>
