@@ -2,6 +2,7 @@ import type { APIRoute } from "astro";
 import { env } from "cloudflare:workers";
 import { ruumExhibitions } from "../../../../teenueng/ruum-data";
 import { getRuumAgenda } from "../../../../teenueng/ruum-agenda";
+import { sendReceiptEmail } from "../../../../utils/ruum-email";
 
 interface BookingBody {
   exhibitionId?: unknown;
@@ -71,6 +72,23 @@ export const POST: APIRoute = async ({ request }) => {
     .bind(id, exhibition.id, exhibition.title, name, email, visitDate, guests, note, createdAt)
     .run();
 
+  let emailSent = false;
+  try {
+    emailSent = await sendReceiptEmail({
+      id,
+      exhibitionTitle: exhibition.title,
+      visitDate,
+      guests,
+      name,
+      email,
+      note,
+      status: "confirmed",
+      createdAt,
+    });
+  } catch (error) {
+    console.error("Could not send RUUM receipt email", error);
+  }
+
   return json(
     {
       booking: {
@@ -82,6 +100,7 @@ export const POST: APIRoute = async ({ request }) => {
         status: "confirmed",
         createdAt,
       },
+      emailSent,
     },
     201,
   );

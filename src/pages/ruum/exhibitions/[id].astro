@@ -110,7 +110,9 @@ const formatVisitSlot = (slot: string) => {
 			<p class="art-book-eyebrow">Booking confirmed</p>
 			<h2>See you there.</h2>
 			<p class="art-book-ref">Booking ID <strong data-book-ref></strong></p>
+			<p class="art-book-email-status" data-email-status></p>
 			<div class="art-book-success-actions">
+				<a class="art-book-receipt" data-receipt-link href="#" download hidden>Download receipt PDF</a>
 				<a class="art-book-submit" href={`${ruumBase}/bookings`}>View my bookings <span aria-hidden="true">→</span></a>
 				<button type="button" data-book-close>Done</button>
 			</div>
@@ -123,6 +125,8 @@ const formatVisitSlot = (slot: string) => {
 		const status = document.querySelector<HTMLElement>("[data-book-status]");
 		const success = document.querySelector<HTMLElement>("[data-book-success]");
 		const ref = document.querySelector<HTMLElement>("[data-book-ref]");
+		const receiptLink = document.querySelector<HTMLAnchorElement>("[data-receipt-link]");
+		const emailStatus = document.querySelector<HTMLElement>("[data-email-status]");
 		const key = "ruum_bookings";
 
 		document.querySelectorAll("[data-book-open]").forEach((button) => {
@@ -161,7 +165,7 @@ const formatVisitSlot = (slot: string) => {
 					headers: { "content-type": "application/json" },
 					body: JSON.stringify(payload),
 				});
-				const result = (await response.json()) as { error?: string; booking: { id: string } };
+				const result = (await response.json()) as { error?: string; emailSent?: boolean; booking: { id: string } };
 				if (!response.ok) throw new Error(result.error ?? "Could not complete booking");
 
 				const booking = result.booking;
@@ -170,6 +174,16 @@ const formatVisitSlot = (slot: string) => {
 				localStorage.setItem(key, JSON.stringify(next));
 
 				if (ref) ref.textContent = String(booking.id);
+				if (receiptLink) {
+					receiptLink.href = `/api/ruum/bookings/${encodeURIComponent(booking.id)}/receipt`;
+					receiptLink.download = `ruum-receipt-${String(booking.id).slice(0, 8).toUpperCase()}.pdf`;
+					receiptLink.removeAttribute("hidden");
+				}
+				if (emailStatus) {
+					emailStatus.textContent = result.emailSent
+						? "The receipt has also been sent to your email."
+						: "Your receipt is ready to download below.";
+				}
 				form.setAttribute("hidden", "");
 				success?.removeAttribute("hidden");
 			} catch (error) {
@@ -479,9 +493,28 @@ const formatVisitSlot = (slot: string) => {
 		font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
 		word-break: break-all;
 	}
+	.art-book-email-status {
+		margin-top: 14px;
+		color: var(--art-muted);
+		font-size: 11px;
+		line-height: 1.5;
+	}
 	.art-book-success-actions {
 		display: grid;
 		gap: 16px;
+	}
+	.art-book-receipt {
+		display: inline-flex;
+		justify-content: center;
+		border: 1px solid var(--art-ink);
+		padding: 12px 16px;
+		font-size: 10px;
+		font-weight: 800;
+		letter-spacing: 0.14em;
+		text-transform: uppercase;
+	}
+	.art-book-receipt[hidden] {
+		display: none;
 	}
 	.art-book-success-actions button {
 		justify-self: center;
