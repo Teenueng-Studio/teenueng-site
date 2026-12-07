@@ -175,6 +175,28 @@ const isDetail = path.startsWith("/ruum/exhibitions/");
 				background: var(--art-ink);
 			}
 
+			@media (min-width: 1280px) {
+				.art-detail-page .art-nav {
+					position: fixed;
+					inset: 0 0 auto;
+					background: transparent;
+					color: #fff;
+					mix-blend-mode: difference;
+				}
+				.art-detail-page .art-logo,
+				.art-detail-page .art-link {
+					color: #fff;
+				}
+				.art-detail-page .art-link:hover,
+				.art-detail-page .art-link.is-active {
+					border-color: #fff;
+					color: #fff;
+				}
+				.art-detail-page .art-menu-toggle span {
+					background: #fff;
+				}
+			}
+
 			.art-logo {
 				color: #fff;
 				font-size: 24px;
