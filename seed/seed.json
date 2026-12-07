@@ -47977,6 +47977,67 @@
           }
         }
       }
+,
+      {
+        "id": "teen-page-ruum-agenda",
+        "slug": "ruum-agenda",
+        "status": "published",
+        "data": {
+          "title": "RUUM Agenda",
+          "description": "Programme and daily schedule for RUUM exhibitions.",
+          "content": {
+            "exhibitions": {
+              "1": {
+                "title": "Agenda",
+                "items": [
+                  {
+                    "time": "10:00",
+                    "title": "Doors open",
+                    "detail": "Welcome desk and exhibition entrance."
+                  },
+                  {
+                    "time": "11:30",
+                    "title": "Curator walkthrough",
+                    "detail": "A short guided walk through the main rooms."
+                  },
+                  {
+                    "time": "14:00",
+                    "title": "Artist talk",
+                    "detail": "Conversation with the artists in the courtyard."
+                  },
+                  {
+                    "time": "18:00",
+                    "title": "Evening viewing",
+                    "detail": "Late access with ambient sound."
+                  },
+                  {
+                    "time": "20:00",
+                    "title": "Doors close",
+                    "detail": "Last entry at 19:30."
+                  }
+                ]
+              }
+            },
+            "default": {
+              "title": "Agenda",
+              "items": [
+                {
+                  "time": "10:00",
+                  "title": "Doors open"
+                },
+                {
+                  "time": "18:00",
+                  "title": "Evening viewing"
+                },
+                {
+                  "time": "20:00",
+                  "title": "Doors close"
+                }
+              ]
+            }
+          }
+        }
+      }
     ],
     "posts": [
       {

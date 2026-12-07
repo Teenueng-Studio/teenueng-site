@@ -1,4 +1,5 @@
 ---
+import { getEmDashEntry } from "emdash";
 import RUUMLayout from "../../../teenueng/layouts/RUUMLayout.astro";
 import { ruumExhibitions } from "../../../teenueng/ruum-data";
 import { ruumBasePath } from "../../../teenueng/ruum-host";
@@ -8,6 +9,18 @@ const { id } = Astro.params;
 const ruumBase = ruumBasePath(Astro.url);
 const exhibition = ruumExhibitions.find((entry) => entry.id === id);
 if (!exhibition) return Astro.rewrite("/404");
+
+type AgendaItem = { time?: string; title?: string; detail?: string };
+type AgendaBlock = { title?: string; items?: AgendaItem[] };
+let agenda: AgendaBlock | undefined;
+try {
+	const { entry: agendaEntry } = await getEmDashEntry("teenueng_pages", "ruum-agenda");
+	const content = agendaEntry?.data.content as
+		| { exhibitions?: Record<string, AgendaBlock>; default?: AgendaBlock }
+		| undefined;
+	agenda = content?.exhibitions?.[exhibition.id] ?? content?.default;
+} catch {}
+const agendaItems = (agenda?.items ?? []).filter((item) => item.title || item.time);
 ---
 
 <RUUMLayout
@@ -32,9 +45,27 @@ if (!exhibition) return Astro.rewrite("/404");
 				{exhibition.categories.map((category) => <span>{category}</span>)}
 			</div>
 		</header>
-		<figure class="art-detail-image">
-			<img src={mediaImageOptimizedSource(exhibition.imageUrl, 1400)} alt={exhibition.title} />
-		</figure>
+		<div class="art-detail-body">
+			<figure class="art-detail-image">
+				<img src={mediaImageOptimizedSource(exhibition.imageUrl, 1400)} alt={exhibition.title} />
+			</figure>
+			{agendaItems.length > 0 && (
+				<aside class="art-agenda" aria-labelledby="agenda-title">
+					<h2 id="agenda-title">{agenda?.title ?? "Agenda"}</h2>
+					<ol class="art-agenda-list">
+						{agendaItems.map((item) => (
+							<li class="art-agenda-item">
+								<span class="art-agenda-time">{item.time ?? ""}</span>
+								<div class="art-agenda-copy">
+									<p class="art-agenda-item-title">{item.title ?? ""}</p>
+									{item.detail && <p class="art-agenda-detail">{item.detail}</p>}
+								</div>
+							</li>
+						))}
+					</ol>
+				</aside>
+			)}
+		</div>
 	</main>
 
 	<dialog class="art-book-dialog" data-book-dialog aria-labelledby="book-title">
@@ -194,10 +225,14 @@ if (!exhibition) return Astro.rewrite("/404");
 		font-weight: 300;
 		line-height: 1.55;
 	}
+	.art-detail-body {
+		width: 100%;
+		margin-top: 60px;
+	}
 	.art-detail-image {
 		width: 100%;
 		max-width: 900px;
-		margin: 60px 0 0;
+		margin: 0;
 		background: #f3f4f6;
 	}
 	.art-detail-image img {
@@ -206,6 +241,51 @@ if (!exhibition) return Astro.rewrite("/404");
 		height: auto;
 		max-height: 600px;
 		object-fit: cover;
+	}
+	.art-agenda {
+		margin-top: 40px;
+		border-top: 1px solid #e5e7eb;
+		padding-top: 16px;
+	}
+	.art-agenda h2 {
+		margin: 0;
+		font-size: 11px;
+		font-weight: 700;
+		letter-spacing: 0.18em;
+		text-transform: uppercase;
+	}
+	.art-agenda-list {
+		display: grid;
+		gap: 0;
+		margin: 18px 0 0;
+		padding: 0;
+		list-style: none;
+	}
+	.art-agenda-item {
+		display: grid;
+		grid-template-columns: 54px minmax(0, 1fr);
+		gap: 14px;
+		border-top: 1px solid #e5e7eb;
+		padding: 14px 0;
+	}
+	.art-agenda-time {
+		color: var(--art-muted);
+		font-size: 10px;
+		font-weight: 700;
+		letter-spacing: 0.16em;
+		line-height: 1.6;
+	}
+	.art-agenda-item-title {
+		margin: 0;
+		font-size: 13px;
+		font-weight: 700;
+		line-height: 1.5;
+	}
+	.art-agenda-detail {
+		margin: 4px 0 0;
+		color: #6b7280;
+		font-size: 12px;
+		line-height: 1.5;
 	}
 
 	.art-detail-actions {
@@ -416,10 +496,20 @@ if (!exhibition) return Astro.rewrite("/404");
 			grid-column: 2;
 			margin-top: 0;
 		}
-		.art-detail-image {
+		.art-detail-body {
 			grid-column: 2;
-			width: 100%;
-			margin-top: 60px;
+		}
+	}
+
+	@media (min-width: 1280px) {
+		.art-detail-body {
+			display: grid;
+			grid-template-columns: minmax(0, 1fr) minmax(220px, 340px);
+			column-gap: clamp(32px, 4vw, 64px);
+			align-items: start;
+		}
+		.art-agenda {
+			margin-top: 0;
 		}
 	}
 
