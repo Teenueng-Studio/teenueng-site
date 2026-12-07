@@ -19,6 +19,19 @@ const description = "View your RUUM exhibition bookings.";
 			</header>
 			<div class="art-bookings-list" data-bookings-list>
 				<p class="art-bookings-empty" data-bookings-empty>Loading bookings…</p>
+				<table class="art-bookings-table" data-bookings-table hidden>
+					<thead>
+						<tr>
+							<th scope="col">Exhibition</th>
+							<th scope="col">Visit</th>
+							<th scope="col">Guests</th>
+							<th scope="col">Reference</th>
+							<th scope="col">Status</th>
+							<th scope="col"><span class="sr-only">Action</span></th>
+						</tr>
+					</thead>
+					<tbody data-bookings-body></tbody>
+				</table>
 			</div>
 		</div>
 		<aside class="art-bookings-side art-bookings-column">
@@ -36,7 +49,8 @@ const description = "View your RUUM exhibition bookings.";
 
 	<script>
 		const key = "ruum_bookings";
-		const list = document.querySelector("[data-bookings-list]") as any;
+		const table = document.querySelector<HTMLTableElement>("[data-bookings-table]");
+		const body = document.querySelector<HTMLTableSectionElement>("[data-bookings-body]");
 		const empty = document.querySelector<HTMLElement>("[data-bookings-empty]");
 		const form = document.querySelector<HTMLFormElement>("[data-lookup-form]");
 		const input = document.querySelector<HTMLInputElement>("#booking-ref");
@@ -60,31 +74,41 @@ const description = "View your RUUM exhibition bookings.";
 
 		function formatDate(value: string) {
 			const date = new Date(value.length === 10 ? `${value}T12:00:00` : value);
-			return Number.isNaN(date.getTime())
+			const label = Number.isNaN(date.getTime())
 				? value
 				: date.toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" });
+			return value.length > 10 ? `${label} · ${value.slice(11, 16)}` : label;
+		}
+
+		function cell(text: string) {
+			const td = document.createElement("td");
+			td.textContent = text;
+			return td;
 		}
 
 		function render(booking: any) {
 			if (!booking || seen.has(booking.id)) return;
 			seen.add(booking.id);
 			empty?.setAttribute("hidden", "");
+			table?.removeAttribute("hidden");
 
-			const card = document.createElement("article") as any;
-			card.className = "art-booking-card";
-			const meta = document.createElement("p");
-			meta.className = "art-booking-meta";
-			meta.textContent = `${formatDate(booking.visitDate)} · ${booking.guests} ${booking.guests === 1 ? "guest" : "guests"}`;
-			const title = document.createElement("h2");
-			title.textContent = booking.exhibitionTitle;
-			const ref = document.createElement("p");
-			ref.className = "art-booking-ref";
-			ref.textContent = `Reference ${String(booking.id).slice(0, 8).toUpperCase()} · ${booking.status}`;
+			const row = document.createElement("tr");
+			const title = document.createElement("td");
+			const strong = document.createElement("strong");
+			strong.textContent = booking.exhibitionTitle;
+			title.appendChild(strong);
+			const action = document.createElement("td");
 			const link = document.createElement("a");
 			link.href = `${detailBase}/exhibitions/${booking.exhibitionId}`;
-			link.textContent = "View exhibition →";
-			card.append(meta, title, ref, link);
-			list?.append(card);
+			link.textContent = "View →";
+			action.appendChild(link);
+			row.appendChild(title);
+			row.appendChild(cell(formatDate(booking.visitDate)));
+			row.appendChild(cell(String(booking.guests)));
+			row.appendChild(cell(String(booking.id).slice(0, 8).toUpperCase()));
+			row.appendChild(cell(booking.status));
+			row.appendChild(action);
+			body?.appendChild(row);
 		}
 
 		async function load(id: string) {
@@ -174,41 +198,67 @@ const description = "View your RUUM exhibition bookings.";
 			line-height: 1.55;
 		}
 		.art-bookings-list {
-			display: grid;
-			gap: 0;
 			margin-top: 40px;
-			border-top: 1px solid var(--art-line);
+			overflow-x: auto;
 		}
-		.art-booking-card {
-			display: grid;
-			gap: 12px;
+		.art-bookings-table {
+			width: 100%;
+			min-width: 680px;
+			border-collapse: collapse;
+			text-align: left;
+		}
+		.art-bookings-table th {
 			border-bottom: 1px solid var(--art-line);
-			background: transparent;
-			padding: 24px 0 28px;
-		}
-		.art-booking-meta,
-		.art-booking-ref {
+			padding: 0 14px 12px 0;
 			color: var(--art-muted);
-			font-size: 11px;
+			font-size: 10px;
 			font-weight: 700;
-			letter-spacing: 0.14em;
-			text-transform: uppercase;
-		}
-		.art-booking-card h2 {
-			font-size: clamp(28px, 4vw, 48px);
-			font-weight: 900;
-			letter-spacing: -0.05em;
-			line-height: 0.9;
-			text-transform: uppercase;
-		}
-		.art-booking-card a {
-			width: fit-content;
-			border-bottom: 2px solid currentColor;
-			padding-bottom: 3px;
-			font-size: 11px;
-			font-weight: 800;
 			letter-spacing: 0.16em;
 			text-transform: uppercase;
+			white-space: nowrap;
+		}
+		.art-bookings-table td {
+			border-bottom: 1px solid var(--art-line);
+			padding: 18px 14px 18px 0;
+			vertical-align: top;
+			font-size: 13px;
+			line-height: 1.5;
+		}
+		.art-bookings-table td:first-child {
+			min-width: 180px;
+		}
+		.art-bookings-table td strong {
+			display: block;
+			font-size: 20px;
+			font-weight: 900;
+			letter-spacing: -0.03em;
+			line-height: 1.1;
+			text-transform: uppercase;
+		}
+		.art-bookings-table th:last-child,
+		.art-bookings-table td:last-child {
+			padding-right: 0;
+			text-align: right;
+		}
+		.art-bookings-table a {
+			border-bottom: 2px solid currentColor;
+			padding-bottom: 2px;
+			font-size: 10px;
+			font-weight: 800;
+			letter-spacing: 0.14em;
+			text-transform: uppercase;
+			white-space: nowrap;
+		}
+		.art-bookings-table .sr-only {
+			position: absolute;
+			width: 1px;
+			height: 1px;
+			padding: 0;
+			margin: -1px;
+			overflow: hidden;
+			clip: rect(0, 0, 0, 0);
+			white-space: nowrap;
+			border: 0;
 		}
 		.art-bookings-empty {
 			padding: 24px 0;
