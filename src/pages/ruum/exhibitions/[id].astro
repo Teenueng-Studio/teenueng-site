@@ -509,6 +509,7 @@ const agendaItems = (agenda?.items ?? []).filter((item) => item.title || item.ti
 			height: calc(100dvh - 88px);
 			overflow: hidden;
 			align-items: stretch;
+			padding: 0 40px;
 		}
 		.art-detail-top,
 		.art-detail-main,
@@ -516,6 +517,8 @@ const agendaItems = (agenda?.items ?? []).filter((item) => item.title || item.ti
 			grid-row: 1;
 			min-height: 0;
 			height: 100%;
+			padding-top: 40px;
+			padding-bottom: 40px;
 			overflow-y: auto;
 			overscroll-behavior: contain;
 			scrollbar-width: none;
@@ -531,7 +534,6 @@ const agendaItems = (agenda?.items ?? []).filter((item) => item.title || item.ti
 			width: 100%;
 			max-width: 900px;
 			justify-self: center;
-			padding-top: 24px;
 			padding-right: 12px;
 		}
 		.art-detail-head {
@@ -548,7 +550,7 @@ const agendaItems = (agenda?.items ?? []).filter((item) => item.title || item.ti
 		}
 	}
 
-	@media (min-width: 760px) {
+	@media (min-width: 760px) and (max-width: 1279px) {
 		.art-detail {
 			padding: 40px 40px 100px;
 		}
