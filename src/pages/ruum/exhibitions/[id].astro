@@ -46,11 +46,9 @@ const agendaItems = (agenda?.items ?? []).filter((item) => item.title || item.ti
 					{exhibition.categories.map((category) => <span>{category}</span>)}
 				</div>
 			</header>
-			<div class="art-detail-scroll">
-				<figure class="art-detail-image">
-					<img src={mediaImageOptimizedSource(exhibition.imageUrl, 1400)} alt={exhibition.title} />
-				</figure>
-			</div>
+			<figure class="art-detail-image">
+				<img src={mediaImageOptimizedSource(exhibition.imageUrl, 1400)} alt={exhibition.title} />
+			</figure>
 		</div>
 		{agendaItems.length > 0 && (
 			<aside class="art-agenda art-detail-column" aria-labelledby="agenda-title">
@@ -230,13 +228,10 @@ const agendaItems = (agenda?.items ?? []).filter((item) => item.title || item.ti
 	.art-detail-main {
 		width: 100%;
 	}
-	.art-detail-scroll {
-		padding-top: 32px;
-	}
 	.art-detail-image {
 		width: 100%;
 		max-width: 900px;
-		margin: 0;
+		margin: 32px 0 0;
 		background: #f3f4f6;
 	}
 	.art-detail-image img {
@@ -536,24 +531,10 @@ const agendaItems = (agenda?.items ?? []).filter((item) => item.title || item.ti
 		}
 		.art-detail-main {
 			grid-column: 2;
-			display: flex;
-			flex-direction: column;
 			width: 100%;
 			max-width: 900px;
 			justify-self: center;
 			padding-right: 12px;
-			overflow: hidden;
-		}
-		.art-detail-scroll {
-			flex: 1 1 auto;
-			min-height: 0;
-			overflow-y: auto;
-			overscroll-behavior: contain;
-			scrollbar-width: none;
-			padding-bottom: 40px;
-		}
-		.art-detail-scroll::-webkit-scrollbar {
-			display: none;
 		}
 		.art-agenda {
 			grid-column: 3;
