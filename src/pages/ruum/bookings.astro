@@ -174,25 +174,24 @@ const description = "View your RUUM exhibition bookings.";
 			line-height: 1.55;
 		}
 		.art-bookings-list {
-			margin-top: 54px;
-			border-top: 1px solid var(--art-line);
+			display: grid;
+			gap: 16px;
+			margin-top: 40px;
 		}
 		.art-booking-card {
 			display: grid;
-			gap: 10px;
-			border-bottom: 1px solid var(--art-line);
-			background: var(--art-bg);
-			padding: 30px 0 38px;
-		}
-		.art-booking-card + .art-booking-card {
-			margin-top: 10px;
+			gap: 12px;
+			border: 1px solid var(--art-line);
+			border-radius: 18px;
+			background: #fff;
+			padding: 24px;
 		}
 		.art-booking-meta,
 		.art-booking-ref {
 			color: var(--art-muted);
-			font-size: 10px;
+			font-size: 11px;
 			font-weight: 700;
-			letter-spacing: 0.16em;
+			letter-spacing: 0.14em;
 			text-transform: uppercase;
 		}
 		.art-booking-card h2 {
