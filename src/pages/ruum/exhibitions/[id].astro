@@ -194,12 +194,16 @@ if (!exhibition) return Astro.rewrite("/404");
 		line-height: 1.55;
 	}
 	.art-detail-image {
+		width: 100%;
+		max-width: 900px;
 		margin-top: 60px;
 		background: #f3f4f6;
 	}
 	.art-detail-image img {
 		width: 100%;
 		height: auto;
+		max-height: 600px;
+		object-fit: cover;
 	}
 
 	.art-detail-actions {
