@@ -148,8 +148,7 @@ if (!exhibition) return Astro.rewrite("/404");
 	}
 	.art-detail-head,
 	.art-detail-image {
-		width: min(1240px, 100%);
-		margin: 0 auto;
+		width: 100%;
 	}
 	.art-detail-head {
 		margin-top: 36px;
@@ -393,24 +392,23 @@ if (!exhibition) return Astro.rewrite("/404");
 	}
 
 	@media (min-width: 1024px) {
-		.art-detail-head {
+		.art-detail {
 			display: grid;
-			grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-			column-gap: clamp(48px, 7vw, 96px);
+			grid-template-columns: minmax(160px, 260px) minmax(0, 1fr);
+			column-gap: clamp(32px, 5vw, 80px);
 			align-items: start;
 		}
-		.art-detail-head h1 {
+		.art-detail-top {
 			grid-column: 1;
-			grid-row: 1 / span 2;
 		}
-		.art-detail-lede {
+		.art-detail-head {
 			grid-column: 2;
-			grid-row: 1;
-			margin-top: 20px;
+			margin-top: 0;
 		}
-		.art-detail-tags {
-			grid-column: 2;
-			grid-row: 2;
+		.art-detail-image {
+			grid-column: 1 / -1;
+			width: 100%;
+			margin-top: 60px;
 		}
 	}
 
