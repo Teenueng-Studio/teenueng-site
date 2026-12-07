@@ -395,6 +395,16 @@ if (!exhibition) return Astro.rewrite("/404");
 		}
 	}
 
+	@media (max-width: 1023px) {
+		.art-detail-actions {
+			width: 100%;
+		}
+		.art-book-open {
+			width: 100%;
+			justify-content: center;
+		}
+	}
+
 	@media (min-width: 1024px) {
 		.art-detail {
 			display: grid;
