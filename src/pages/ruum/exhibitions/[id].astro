@@ -29,7 +29,7 @@ const agendaItems = (agenda?.items ?? []).filter((item) => item.title || item.ti
 	path={`/ruum/exhibitions/${exhibition.id}`}
 >
 	<main class="art-detail">
-		<div class="art-detail-top">
+		<div class="art-detail-top art-detail-column">
 			<a class="art-back" href={ruumBase || "/"}>← Back</a>
 			<p class="art-detail-meta">{exhibition.date}<br />{exhibition.location}</p>
 			<div class="art-detail-actions">
@@ -38,34 +38,34 @@ const agendaItems = (agenda?.items ?? []).filter((item) => item.title || item.ti
 				</button>
 			</div>
 		</div>
-		<header class="art-detail-head">
-			<h1>{exhibition.title}</h1>
-			<p class="art-detail-lede">{exhibition.longDescription}</p>
-			<div class="art-detail-tags">
-				{exhibition.categories.map((category) => <span>{category}</span>)}
-			</div>
-		</header>
-		<div class="art-detail-body">
+		<div class="art-detail-main art-detail-column">
+			<header class="art-detail-head">
+				<h1>{exhibition.title}</h1>
+				<p class="art-detail-lede">{exhibition.longDescription}</p>
+				<div class="art-detail-tags">
+					{exhibition.categories.map((category) => <span>{category}</span>)}
+				</div>
+			</header>
 			<figure class="art-detail-image">
 				<img src={mediaImageOptimizedSource(exhibition.imageUrl, 1400)} alt={exhibition.title} />
 			</figure>
-			{agendaItems.length > 0 && (
-				<aside class="art-agenda" aria-labelledby="agenda-title">
-					<h2 id="agenda-title">{agenda?.title ?? "Agenda"}</h2>
-					<ol class="art-agenda-list">
-						{agendaItems.map((item) => (
-							<li class="art-agenda-item">
-								<span class="art-agenda-time">{item.time ?? ""}</span>
-								<div class="art-agenda-copy">
-									<p class="art-agenda-item-title">{item.title ?? ""}</p>
-									{item.detail && <p class="art-agenda-detail">{item.detail}</p>}
-								</div>
-							</li>
-						))}
-					</ol>
-				</aside>
-			)}
 		</div>
+		{agendaItems.length > 0 && (
+			<aside class="art-agenda art-detail-column" aria-labelledby="agenda-title">
+				<h2 id="agenda-title">{agenda?.title ?? "Agenda"}</h2>
+				<ol class="art-agenda-list">
+					{agendaItems.map((item) => (
+						<li class="art-agenda-item">
+							<span class="art-agenda-time">{item.time ?? ""}</span>
+							<div class="art-agenda-copy">
+								<p class="art-agenda-item-title">{item.title ?? ""}</p>
+								{item.detail && <p class="art-agenda-detail">{item.detail}</p>}
+							</div>
+						</li>
+					))}
+				</ol>
+			</aside>
+		)}
 	</main>
 
 	<dialog class="art-book-dialog" data-book-dialog aria-labelledby="book-title">
@@ -225,9 +225,8 @@ const agendaItems = (agenda?.items ?? []).filter((item) => item.title || item.ti
 		font-weight: 300;
 		line-height: 1.55;
 	}
-	.art-detail-body {
+	.art-detail-main {
 		width: 100%;
-		margin-top: 60px;
 	}
 	.art-detail-image {
 		width: 100%;
@@ -492,35 +491,49 @@ const agendaItems = (agenda?.items ?? []).filter((item) => item.title || item.ti
 		.art-detail-top {
 			grid-column: 1;
 		}
-		.art-detail-head {
+		.art-detail-main {
 			grid-column: 2;
+		}
+		.art-detail-head {
 			margin-top: 0;
 		}
-		.art-detail-body {
+		.art-agenda {
 			grid-column: 2;
+			grid-row: 2;
 		}
 	}
 
 	@media (min-width: 1280px) {
 		.art-detail {
 			grid-template-columns: minmax(160px, 240px) minmax(0, 1fr) minmax(200px, 320px);
+			height: calc(100dvh - 88px);
+			overflow: hidden;
+			align-items: stretch;
 		}
 		.art-detail-top,
-		.art-detail-head,
+		.art-detail-main,
 		.art-agenda {
 			grid-row: 1;
+			min-height: 0;
+			height: 100%;
+			overflow-y: auto;
+			overscroll-behavior: contain;
+			scrollbar-width: thin;
 		}
-		.art-detail-body {
-			display: contents;
+		.art-detail-top {
+			grid-column: 1;
 		}
-		.art-detail-image {
+		.art-detail-main {
 			grid-column: 2;
-			grid-row: 2;
-			margin-top: 60px;
+			width: 100%;
+			max-width: 900px;
+			justify-self: center;
+			padding-right: 12px;
 		}
 		.art-agenda {
 			grid-column: 3;
 			margin-top: 0;
+			padding-right: 12px;
 		}
 	}
 
