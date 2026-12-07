@@ -21,6 +21,7 @@ const fullTitle = title.includes("RUUM") ? title : `${title} | RUUM`;
 const ruumBase = ruumBasePath(Astro.url);
 const isAdmin = path.startsWith("/ruum/admin");
 const isDetail = path.startsWith("/ruum/exhibitions/") || path.startsWith("/ruum/bookings");
+const isHome = path === "/" || path === "/ruum" || path === "/ruum/";
 ---
 
 <!doctype html>
@@ -78,7 +79,7 @@ const isDetail = path.startsWith("/ruum/exhibitions/") || path.startsWith("/ruum
 		</script>
 		<script is:inline>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({"gtm.start":new Date().getTime(),event:"gtm.js"});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!="dataLayer"?"&l="+l:"";j.async=true;j.src="https://www.googletagmanager.com/gtm.js?id="+i+dl;f.parentNode.insertBefore(j,f);})(window,document,"script","dataLayer","GTM-KFGM2WD4");</script>
 	</head>
-	<body class:list={["art-site", isDetail && "art-detail-page"]}>
+	<body class:list={["art-site", isDetail && "art-detail-page", isHome && "art-home-page"]}>
 		<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KFGM2WD4" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
 
@@ -172,6 +173,33 @@ const isDetail = path.startsWith("/ruum/exhibitions/") || path.startsWith("/ruum
 				color: var(--art-ink);
 			}
 			.art-detail-page .art-menu-toggle span {
+				background: var(--art-ink);
+			}
+
+			.art-home-page .art-nav {
+				color: var(--art-ink);
+				mix-blend-mode: normal;
+			}
+			.art-home-page .art-logo,
+			.art-home-page .art-link {
+				color: var(--art-ink);
+			}
+			.art-home-page .art-link:hover,
+			.art-home-page .art-link.is-active {
+				border-color: var(--art-ink);
+				color: var(--art-ink);
+			}
+			.art-home-page .art-links {
+				gap: 22px;
+				padding: 10px 20px;
+				border: 1px solid rgb(0 0 0 / 0.06);
+				border-radius: 999px;
+				background: linear-gradient(180deg, rgb(255 255 255 / 0.88), rgb(255 255 255 / 0.62));
+				backdrop-filter: blur(20px) saturate(160%);
+				-webkit-backdrop-filter: blur(20px) saturate(160%);
+				box-shadow: 0 1px 0 rgb(255 255 255 / 0.8) inset, 0 10px 30px rgb(0 0 0 / 0.05);
+			}
+			.art-home-page .art-menu-toggle span {
 				background: var(--art-ink);
 			}
 
