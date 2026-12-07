@@ -149,7 +149,7 @@ if (!exhibition) return Astro.rewrite("/404");
 	.art-detail-head,
 	.art-detail-image {
 		width: min(1240px, 100%);
-		margin: 0;
+		margin: 0 auto;
 	}
 	.art-detail-head {
 		margin-top: 36px;
@@ -389,6 +389,28 @@ if (!exhibition) return Astro.rewrite("/404");
 		.art-book-grid {
 			grid-template-columns: 1fr;
 			gap: 16px;
+		}
+	}
+
+	@media (min-width: 1024px) {
+		.art-detail-head {
+			display: grid;
+			grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+			column-gap: clamp(48px, 7vw, 96px);
+			align-items: start;
+		}
+		.art-detail-head h1 {
+			grid-column: 1;
+			grid-row: 1 / span 2;
+		}
+		.art-detail-lede {
+			grid-column: 2;
+			grid-row: 1;
+			margin-top: 20px;
+		}
+		.art-detail-tags {
+			grid-column: 2;
+			grid-row: 2;
 		}
 	}
 
