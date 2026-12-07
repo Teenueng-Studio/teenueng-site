@@ -518,7 +518,10 @@ const agendaItems = (agenda?.items ?? []).filter((item) => item.title || item.ti
 			height: 100%;
 			overflow-y: auto;
 			overscroll-behavior: contain;
-			scrollbar-width: thin;
+			scrollbar-width: none;
+		}
+		.art-detail-column::-webkit-scrollbar {
+			display: none;
 		}
 		.art-detail-top {
 			grid-column: 1;
