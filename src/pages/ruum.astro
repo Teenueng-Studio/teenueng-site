@@ -11,22 +11,31 @@ const description =
 ---
 
 <RUUMLayout title={title} description={description} path="/ruum">
+	<style is:inline>
+		.art-home-image { overflow: hidden; width: 100%; aspect-ratio: 1 / 1; background: #f3f4f6; }
+		.art-home-image img { display: block; width: 100%; height: 100%; min-height: 0; object-fit: cover; }
+		@media (min-width: 900px) {
+			.art-home-image { width: min(100%, calc(100dvh - 160px)); height: auto; aspect-ratio: 1 / 1; margin: 96px auto 0; align-self: start; }
+		}
+	</style>
 	<main class="art-home">
 		<h1 class="art-visually-hidden">RUUM — Global Art Exhibition Collector</h1>
 		{ruumExhibitions.map((exhibition, index) => (
 			<section class:list={["art-home-slide", index % 2 !== 0 && "is-reverse"]}>
 				<div class="art-home-index">
-					<span>{String(index + 1).padStart(2, "0")} <em>/ {String(ruumExhibitions.length).padStart(2, "0")}</em></span>
+					<div class="art-home-index-meta">
+						<span>{String(index + 1).padStart(2, "0")} <em>/ {String(ruumExhibitions.length).padStart(2, "0")}</em></span>
+						<p class="art-home-meta">{exhibition.date}<br />{exhibition.location}</p>
+					</div>
 					<span class="art-home-scroll">Scroll <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m19.5 8.25-7.5 7.5-7.5-7.5" /></svg></span>
 				</div>
 				<figure class="art-home-image">
-					<img src={exhibition.imageUrl} alt={exhibition.title} loading={index === 0 ? "eager" : "lazy"} />
+					<img src={exhibition.imageUrl} alt={exhibition.title} width="1200" height="800" loading={index === 0 ? "eager" : "lazy"} decoding="async" />
 				</figure>
 				<div class="art-home-copy">
-					<p class="art-home-meta">{exhibition.date}<br />{exhibition.location}</p>
 					<h2>{exhibition.title}</h2>
-					<p class="art-home-categories">{exhibition.categories.join(" · ")}</p>
 					<p class="art-home-description">{exhibition.description}</p>
+					<p class="art-home-categories">{exhibition.categories.join(" · ")}</p>
 					<a class="art-home-cta" href={`${ruumBase}/exhibitions/${exhibition.id}`}>Discover</a>
 				</div>
 			</section>
@@ -77,6 +86,11 @@ const description =
 		color: var(--art-muted);
 		font-style: normal;
 	}
+	.art-home-index-meta {
+		display: flex;
+		flex-direction: column;
+		gap: 10px;
+	}
 	.art-home-scroll {
 		display: flex;
 		align-items: center;
@@ -95,13 +109,15 @@ const description =
 	}
 	.art-home-image {
 		overflow: hidden;
+		width: 100%;
+		aspect-ratio: 1 / 1;
 		margin: 16px 0;
 		background: #f3f4f6;
 	}
 	.art-home-image img {
 		width: 100%;
 		height: 100%;
-		min-height: 38vh;
+		min-height: 0;
 		object-fit: cover;
 		transition: transform 2s ease-out;
 	}
@@ -116,6 +132,7 @@ const description =
 		padding: 8px 4px;
 	}
 	.art-home-meta {
+		margin: 0;
 		color: var(--art-muted);
 		font-size: 11px;
 		font-weight: 700;
@@ -125,7 +142,7 @@ const description =
 	}
 	.art-home-copy h2 {
 		max-width: 11ch;
-		margin-top: 14px;
+		margin-top: 0;
 		font-size: clamp(44px, 13vw, 88px);
 		font-weight: 900;
 		letter-spacing: -0.055em;
@@ -183,11 +200,14 @@ const description =
 			transform-origin: left bottom;
 		}
 		.art-home-image {
-			height: 100dvh;
-			margin: 0;
+			width: min(100%, calc(100dvh - 160px));
+			height: auto;
+			aspect-ratio: 1 / 1;
+			margin: 96px auto 0;
+			align-self: start;
 		}
 		.art-home-image img {
-			min-height: 100dvh;
+			min-height: 0;
 		}
 		.art-home-copy {
 			padding: 80px 64px;

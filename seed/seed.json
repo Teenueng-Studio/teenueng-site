@@ -48172,6 +48172,299 @@
           ],
           "published_on": "2026-11-25T09:00:00.000Z"
         }
+      },
+      {
+        "id": "post-rebuilding-ruum",
+        "slug": "rebuilding-ruum-a-quieter-way-to-find-exhibitions",
+        "status": "published",
+        "data": {
+          "title": "Rebuilding RUUM: a quieter way to find exhibitions",
+          "excerpt": "RUUM moved to the shared Teenueng Astro stack. The goal was not more features, but a calmer way to browse exhibitions, read an event page and book a visit.",
+          "author": "Teenueng",
+          "body": [
+            {
+              "_type": "block",
+              "_key": "p0",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "p0s",
+                  "text": "RUUM started as a separate Next.js application. It worked, but every small change meant maintaining a second frontend, a second deployment and a second set of design decisions.",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "p1",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "p1s",
+                  "text": "We rebuilt it on the shared Teenueng Astro + EmDash stack. The result is smaller: one host, one design system, one place to publish. The public site now lives at `ruum.teenueng.com`, with no `/artibition` prefix and no legacy redirects in the way.",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "p2",
+              "style": "h2",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "p2s",
+                  "text": "The home page is the exhibition list",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "p3",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "p3s",
+                  "text": "The home page is a full-screen sequence of exhibitions. Each slide keeps the same rhythm: index, date and location on the left, the work and a short description on the right. The image is a fixed square so the layout does not jump while it loads. The header stays out of the way and the navigation only carries the two things a visitor needs: Event and Bookings.",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "p4",
+              "style": "h2",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "p4s",
+                  "text": "An event page should answer three questions",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "p5",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "p5s",
+                  "text": "The detail page is built around the questions a visitor actually has:",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "p6",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "p6s",
+                  "text": "1. What is this exhibition?\n2. When and where is it?\n3. How do I book a visit?",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "p7",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "p7s",
+                  "text": "The title and description come first. The date, location and booking action stay together in a quiet left column. The image arrives after the useful information, not before it.",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "p8",
+              "style": "h2",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "p8s",
+                  "text": "Booking without an account",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "p9",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "p9s",
+                  "text": "A visitor can book with a name, email, visit date and guest count. The booking is stored in D1, returned with a short reference and saved in the browser so it can be found again later. No account, no password, no app.",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "p10",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "p10s",
+                  "text": "The admin side is protected by Teenueng OIDC. The same identity that opens the studio opens the booking desk. Sign-in failures and booking-status changes are written to a small security-event table, not mixed into the public booking data.",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "p11",
+              "style": "h2",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "p11s",
+                  "text": "The platform work behind the page",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "p12",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "p12s",
+                  "text": "The visible changes are small, but they depend on a few structural decisions:",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "p13",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "p13s",
+                  "text": "Host-based routing, so RUUM can live at its own origin without exposing the internal route",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "p14",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "p14s",
+                  "text": "A shared header that becomes static on detail pages, so the page can start at the same left edge as its content",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "p15",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "p15s",
+                  "text": "Dev and production caching kept separate, so a refresh always shows the current build",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "p16",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "p16s",
+                  "text": "A single seed and content model, so the public site and the admin view agree on the same exhibitions",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "p17",
+              "style": "h2",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "p17s",
+                  "text": "What comes next",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "p18",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "p18s",
+                  "text": "The next pass is about the quiet parts: better empty states, a clearer booking reference flow and a small archive for past exhibitions. The aim is not to add more screens. It is to make the existing ones feel inevitable.",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "p19",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "p19s",
+                  "text": "RUUM is live at ruum.teenueng.com.",
+                  "marks": []
+                }
+              ]
+            }
+          ],
+          "published_on": "2026-12-07T09:00:00.000Z"
+        }
       }
     ],
     "announcements": [

@@ -101,7 +101,6 @@ const { product } = page;
 			{
 				product.features.map((feature, index) => (
 					<div class="bg-background p-6">
-						<span class={["mb-5 block h-1 w-8 rounded-full bg-brand-mint", "mb-5 block h-1 w-8 rounded-full bg-brand-yellow", "mb-5 block h-1 w-8 rounded-full bg-brand-pink", "mb-5 block h-1 w-8 rounded-full bg-brand-violet"][index % 4]} />
 						<p class="text-[15px] leading-6">{feature}</p>
 					</div>
 				))

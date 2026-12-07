@@ -5,92 +5,6 @@
 
 import type { BylineSummary, ContentBylineCredit, TaxonomyTerm, PortableTextBlock } from "emdash";
 
-export interface Product {
-  id: string;
-  slug: string | null;
-  status: string;
-  name: string;
-  summary?: string;
-  content?: unknown;
-  link?: string;
-  sort_order?: number;
-  createdAt: Date;
-  updatedAt: Date;
-  publishedAt: Date | null;
-  byline?: BylineSummary | null;
-  bylines?: ContentBylineCredit[];
-  terms?: Record<string, TaxonomyTerm[]>;
-}
-
-export interface TeenuengPage {
-  id: string;
-  slug: string | null;
-  status: string;
-  title: string;
-  description?: string;
-  content?: unknown;
-  createdAt: Date;
-  updatedAt: Date;
-  publishedAt: Date | null;
-  byline?: BylineSummary | null;
-  bylines?: ContentBylineCredit[];
-  terms?: Record<string, TaxonomyTerm[]>;
-}
-
-export interface Post {
-  id: string;
-  slug: string | null;
-  status: string;
-  title: string;
-  excerpt?: string;
-  cover?: { id: string; src?: string; alt?: string; width?: number; height?: number } | null;
-  author?: string;
-  published_on?: string;
-  body?: PortableTextBlock[];
-  createdAt: Date;
-  updatedAt: Date;
-  publishedAt: Date | null;
-  byline?: BylineSummary | null;
-  bylines?: ContentBylineCredit[];
-  terms?: Record<string, TaxonomyTerm[]>;
-}
-
-export interface Announcement {
-  id: string;
-  slug: string | null;
-  status: string;
-  title: string;
-  release_version: string;
-  summary?: string;
-  released_at?: string;
-  channel?: "stable" | "beta";
-  changes?: { type: "feature" | "improvement" | "fix"; text: string }[];
-  body?: PortableTextBlock[];
-  createdAt: Date;
-  updatedAt: Date;
-  publishedAt: Date | null;
-  byline?: BylineSummary | null;
-  bylines?: ContentBylineCredit[];
-  terms?: Record<string, TaxonomyTerm[]>;
-}
-
-export interface Doc {
-  id: string;
-  slug: string | null;
-  status: string;
-  title: string;
-  description?: string;
-  section?: string;
-  order?: number;
-  body?: PortableTextBlock[];
-  createdAt: Date;
-  updatedAt: Date;
-  publishedAt: Date | null;
-  byline?: BylineSummary | null;
-  bylines?: ContentBylineCredit[];
-  terms?: Record<string, TaxonomyTerm[]>;
-}
-
 export interface PageContentMarketingHeroV1Block {
   _type: "marketing_hero";
   _version: 1;
@@ -255,13 +169,120 @@ export interface Page {
   terms?: Record<string, TaxonomyTerm[]>;
 }
 
+export interface Post {
+  id: string;
+  slug: string | null;
+  status: string;
+  title: string;
+  excerpt?: string;
+  cover?: { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown>; darkVariant?: { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown> } };
+  author?: string;
+  published_on?: string;
+  body?: PortableTextBlock[];
+  createdAt: Date;
+  updatedAt: Date;
+  publishedAt: Date | null;
+  byline?: BylineSummary | null;
+  bylines?: ContentBylineCredit[];
+  terms?: Record<string, TaxonomyTerm[]>;
+}
+
+export interface Product {
+  id: string;
+  slug: string | null;
+  status: string;
+  name: string;
+  summary?: string;
+  content: unknown;
+  link?: string;
+  sort_order?: number;
+  createdAt: Date;
+  updatedAt: Date;
+  publishedAt: Date | null;
+  byline?: BylineSummary | null;
+  bylines?: ContentBylineCredit[];
+  terms?: Record<string, TaxonomyTerm[]>;
+}
+
+export interface Announcement {
+  id: string;
+  slug: string | null;
+  status: string;
+  title: string;
+  release_version: string;
+  summary?: string;
+  released_at?: string;
+  channel?: "stable" | "beta";
+  changes?: { "type": "feature" | "improvement" | "fix"; "text": string }[];
+  body?: PortableTextBlock[];
+  createdAt: Date;
+  updatedAt: Date;
+  publishedAt: Date | null;
+  byline?: BylineSummary | null;
+  bylines?: ContentBylineCredit[];
+  terms?: Record<string, TaxonomyTerm[]>;
+}
+
+export interface Doc {
+  id: string;
+  slug: string | null;
+  status: string;
+  title: string;
+  description?: string;
+  section?: string;
+  order?: number;
+  body?: PortableTextBlock[];
+  createdAt: Date;
+  updatedAt: Date;
+  publishedAt: Date | null;
+  byline?: BylineSummary | null;
+  bylines?: ContentBylineCredit[];
+  terms?: Record<string, TaxonomyTerm[]>;
+}
+
+export interface TeenuengPage {
+  id: string;
+  slug: string | null;
+  status: string;
+  title: string;
+  description?: string;
+  content: unknown;
+  createdAt: Date;
+  updatedAt: Date;
+  publishedAt: Date | null;
+  byline?: BylineSummary | null;
+  bylines?: ContentBylineCredit[];
+  terms?: Record<string, TaxonomyTerm[]>;
+}
+
+export interface Linktree {
+  id: string;
+  slug: string | null;
+  status: string;
+  title: string;
+  handle?: string;
+  bio_en?: string;
+  bio_th?: string;
+  email?: string;
+  location_en?: string;
+  location_th?: string;
+  links?: { "group": "connect" | "social" | "products" | "resources"; "label_en": string; "label_th"?: string | null; "detail_en"?: string | null; "detail_th"?: string | null; "url": string; "icon"?: string | null; "logo"?: { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown>; darkVariant?: { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown> } } | null; "wordmark"?: boolean | null; "invert_on_dark"?: boolean | null; "primary"?: boolean | null; "enabled"?: boolean | null }[];
+  createdAt: Date;
+  updatedAt: Date;
+  publishedAt: Date | null;
+  byline?: BylineSummary | null;
+  bylines?: ContentBylineCredit[];
+  terms?: Record<string, TaxonomyTerm[]>;
+}
+
 declare module "emdash" {
   interface EmDashCollections {
-    docs: Doc;
     pages: Page;
-    teenueng_pages: TeenuengPage;
     posts: Post;
-    announcements: Announcement;
     products: Product;
+    announcements: Announcement;
+    docs: Doc;
+    teenueng_pages: TeenuengPage;
+    linktree: Linktree;
   }
 }

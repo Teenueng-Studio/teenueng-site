@@ -9,6 +9,8 @@ import emdash from "emdash/astro";
 import { github } from "emdash/auth/providers/github";
 import { Features } from "lightningcss";
 
+const ruumDev = process.env.RUUM_DEV === "1";
+
 export default defineConfig({
 	site: "https://www.teenueng.com",
 	output: "server",
@@ -18,7 +20,13 @@ export default defineConfig({
 		responsiveStyles: true,
 	},
 	vite: {
+		define: {
+			__RUUM_DEV__: JSON.stringify(ruumDev),
+		},
 		plugins: [tailwindcss()],
+		server: {
+			allowedHosts: ["ruum.localhost", ".localhost"],
+		},
 		css: {
 			// Keep light-dark() native so the footer theme switcher works in
 			// production. For older browsers, Lightning CSS otherwise rewrites

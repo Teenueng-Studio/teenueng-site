@@ -147,7 +147,7 @@ const productImages: Record<string, ImageMetadata> = {
 	mock: mockImage,
 	pugu: mockImage,
 	huuk: mockImage,
-	artibition: mockImage,
+	ruum: mockImage,
 };
 
 const teamPhotos: Record<string, ImageMetadata> = {
@@ -209,7 +209,7 @@ export function defaultHomeContent(): HomeContent {
 				localized(`product.${index}.feature.${featureIndex}`),
 			),
 			{ en: product.alt, th: product.alt },
-			index === 0 ? "pugu" : index === 1 ? "huuk" : "artibition",
+			index === 0 ? "pugu" : index === 1 ? "huuk" : "ruum",
 			index === 0 ? "/pugu" : index === 1 ? "/huuk" : "https://ruum.teenueng.com",
 		),
 	);

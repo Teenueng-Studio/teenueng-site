@@ -13,7 +13,7 @@ interface Props {
 
 const { items = [], siteTitle = "Teenueng", email = "info@teenueng.com" } = Astro.props;
 const year = new Date().getFullYear();
-const productPaths = new Set(["/huuk", "/pugu", "/artibition"]);
+const productPaths = new Set(["/huuk", "/pugu", "/ruum"]);
 const productLabels = new Set(["HUUK", "PUGU", "RUUM", "PUP"]);
 const companyItems = items.filter(
 	(item) => !productPaths.has(item.url) && !productLabels.has(item.label),

@@ -1,14 +1,10 @@
-function devRuumFlag(): boolean {
-	if (!import.meta.env.DEV) return false;
-	const env = (globalThis as { process?: { env?: Record<string, string | undefined> } }).process?.env;
-	return env?.RUUM_DEV === "1";
-}
+declare const __RUUM_DEV__: boolean;
 
 export function isRuumHost(url: URL): boolean {
 	return (
+		__RUUM_DEV__ ||
 		url.hostname === "ruum.teenueng.com" ||
-		url.hostname === "ruum.localhost" ||
-		devRuumFlag()
+		url.hostname === "ruum.localhost"
 	);
 }
 

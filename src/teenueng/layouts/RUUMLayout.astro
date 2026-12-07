@@ -1,6 +1,7 @@
 ---
 import CookieConsent from "../components/CookieConsent.astro";
 import RuumHeader from "../components/RuumHeader.astro";
+import { isRuumHost, ruumBasePath } from "../ruum-host";
 import "@fontsource-variable/ibm-plex-sans";
 
 interface Props {
@@ -10,15 +11,16 @@ interface Props {
 }
 
 const { title, description, path = Astro.url.pathname } = Astro.props;
-const isRuumHost = Astro.url.hostname === "ruum.teenueng.com";
-const canonicalOrigin = isRuumHost ? "https://ruum.teenueng.com" : "https://www.teenueng.com";
-const canonicalPath = isRuumHost
-	? path.replace(/^\/artibition/, "").replace(/\/+$/, "") || "/"
+const ruumHost = isRuumHost(Astro.url);
+const canonicalOrigin = ruumHost ? "https://ruum.teenueng.com" : "https://www.teenueng.com";
+const canonicalPath = ruumHost
+	? path.replace(/^\/ruum/, "").replace(/\/+$/, "") || "/"
 	: path === "/" ? "/" : path.replace(/\/+$/, "");
 const canonical = new URL(canonicalPath, canonicalOrigin).toString();
 const fullTitle = title.includes("RUUM") ? title : `${title} | RUUM`;
-const ruumBase = isRuumHost ? "" : "/artibition";
-const isAdmin = path.startsWith("/artibition/admin");
+const ruumBase = ruumBasePath(Astro.url);
+const isAdmin = path.startsWith("/ruum/admin");
+const isDetail = path.startsWith("/ruum/exhibitions/");
 ---
 
 <!doctype html>
@@ -76,7 +78,7 @@ const isAdmin = path.startsWith("/artibition/admin");
 		</script>
 		<script is:inline>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({"gtm.start":new Date().getTime(),event:"gtm.js"});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!="dataLayer"?"&l="+l:"";j.async=true;j.src="https://www.googletagmanager.com/gtm.js?id="+i+dl;f.parentNode.insertBefore(j,f);})(window,document,"script","dataLayer","GTM-KFGM2WD4");</script>
 	</head>
-	<body class="art-site">
+	<body class:list={["art-site", isDetail && "art-detail-page"]}>
 		<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KFGM2WD4" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
 
@@ -146,6 +148,8 @@ const isAdmin = path.startsWith("/artibition/admin");
 				height: 88px;
 				padding: 0 40px;
 				background: transparent;
+				color: #fff;
+				mix-blend-mode: difference;
 				pointer-events: none;
 			}
 
@@ -153,7 +157,24 @@ const isAdmin = path.startsWith("/artibition/admin");
 				pointer-events: auto;
 			}
 
+			.art-detail-page .art-nav {
+				position: static;
+				color: var(--art-ink);
+				mix-blend-mode: normal;
+			}
+			.art-detail-page .art-logo,
+			.art-detail-page .art-link {
+				color: var(--art-ink);
+			}
+			.art-detail-page .art-link.is-active {
+				border-color: var(--art-ink);
+			}
+			.art-detail-page .art-menu-toggle span {
+				background: var(--art-ink);
+			}
+
 			.art-logo {
+				color: #fff;
 				font-size: 24px;
 				font-weight: 800;
 				letter-spacing: -0.06em;
@@ -169,7 +190,7 @@ const isAdmin = path.startsWith("/artibition/admin");
 			.art-link {
 				padding-bottom: 4px;
 				border-bottom: 2px solid transparent;
-				color: var(--art-muted);
+				color: #fff;
 				font-size: 12px;
 				font-weight: 700;
 				letter-spacing: 0.18em;
@@ -179,8 +200,8 @@ const isAdmin = path.startsWith("/artibition/admin");
 
 			.art-link:hover,
 			.art-link.is-active {
-				border-color: var(--art-ink);
-				color: var(--art-ink);
+				border-color: #fff;
+				color: #fff;
 			}
 
 			.art-search-open {
@@ -217,7 +238,7 @@ const isAdmin = path.startsWith("/artibition/admin");
 				display: block;
 				height: 2px;
 				width: 100%;
-				background: var(--art-ink);
+				background: #fff;
 			}
 
 			.art-mobile-menu {
