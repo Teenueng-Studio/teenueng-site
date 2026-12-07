@@ -4,6 +4,7 @@ import { Image } from "astro:assets";
 import type { HomeView } from "../cms";
 import Avatar from "./kit/Avatar.vue";
 import CardBase from "./kit/CardBase.vue";
+import { mediaImageOptimizedSource } from "../../utils/media";
 
 interface Props {
 	team: HomeView["team"];
@@ -25,7 +26,7 @@ const { team } = Astro.props;
 						<Avatar style="width:72px;height:72px;margin-bottom:16px;">
 							{typeof member.photo === "string" ? (
 								<img
-									src={member.photo}
+									src={mediaImageOptimizedSource(member.photo, 144)}
 									alt={member.name}
 									width="144"
 									height="144"

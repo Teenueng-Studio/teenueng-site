@@ -2,6 +2,7 @@
 import RUUMLayout from "../teenueng/layouts/RUUMLayout.astro";
 import { ruumExhibitions } from "../teenueng/ruum-data";
 import { ruumBasePath } from "../teenueng/ruum-host";
+import { mediaImageOptimizedSource } from "../utils/media";
 
 const ruumBase = ruumBasePath(Astro.url);
 
@@ -30,7 +31,7 @@ const description =
 					<span class="art-home-scroll">Scroll <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m19.5 8.25-7.5 7.5-7.5-7.5" /></svg></span>
 				</div>
 				<figure class="art-home-image">
-					<img src={exhibition.imageUrl} alt={exhibition.title} width="1200" height="800" loading={index === 0 ? "eager" : "lazy"} decoding="async" />
+					<img src={mediaImageOptimizedSource(exhibition.imageUrl, 1200)} alt={exhibition.title} width="1200" height="800" loading={index === 0 ? "eager" : "lazy"} decoding="async" />
 				</figure>
 				<div class="art-home-copy">
 					<h2>{exhibition.title}</h2>

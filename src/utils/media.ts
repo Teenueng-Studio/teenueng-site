@@ -32,8 +32,11 @@ export function mediaImageSource(image: unknown): string | undefined {
 export function mediaImageOptimizedSource(image: unknown, width = 1200): string | undefined {
 	const src = mediaImageSource(image);
 	if (!src) return undefined;
-	if (!src.startsWith("/_emdash/api/media/file/")) return src;
-	return `/_image?href=${encodeURIComponent(src)}&w=${width}&q=80&f=webp`;
+	if (src.startsWith("/_image?") || src.startsWith("data:") || /\.svg(?:\?|$)/i.test(src)) return src;
+	if (src.startsWith("/") || src.startsWith("./") || src.startsWith("../")) {
+		return `/_image?href=${encodeURIComponent(src)}&w=${width}&q=80&f=webp`;
+	}
+	return src;
 }
 
 export function mediaImageAlt(image: unknown): string {

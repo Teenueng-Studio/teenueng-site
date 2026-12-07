@@ -2,6 +2,7 @@
 import { buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import type { ProductPageView } from "../cms";
+import { mediaImageOptimizedSource } from "../../utils/media";
 
 interface Props {
 	page: ProductPageView;
@@ -21,7 +22,7 @@ const { product } = page;
 				{product.logo ? (
 					<img
 						class="block h-[0.78em] w-auto max-w-full object-contain"
-						src={product.logo}
+						src={mediaImageOptimizedSource(product.logo, 400)}
 						alt={product.name}
 						loading="eager"
 						decoding="async"

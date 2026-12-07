@@ -4,6 +4,7 @@ import { Image } from "astro:assets";
 import type { ProductPageView } from "../cms";
 import Badge from "./kit/Badge.vue";
 import Button from "./kit/Button.vue";
+import { mediaImageOptimizedSource } from "../../utils/media";
 
 interface Props {
 	page: ProductPageView;
@@ -34,7 +35,7 @@ const imageProps =
 	{
 		typeof product.image === "string" ? (
 			<img
-				src={product.image}
+				src={mediaImageOptimizedSource(product.image, 1400)}
 				alt={product.alt}
 				loading="eager"
 				decoding="async"

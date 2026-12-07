@@ -2,6 +2,7 @@
 import RUUMLayout from "../../../teenueng/layouts/RUUMLayout.astro";
 import { ruumExhibitions } from "../../../teenueng/ruum-data";
 import { ruumBasePath } from "../../../teenueng/ruum-host";
+import { mediaImageOptimizedSource } from "../../../utils/media";
 
 const { id } = Astro.params;
 const ruumBase = ruumBasePath(Astro.url);
@@ -32,7 +33,7 @@ if (!exhibition) return Astro.rewrite("/404");
 			</div>
 		</header>
 		<figure class="art-detail-image">
-			<img src={exhibition.imageUrl} alt={exhibition.title} />
+			<img src={mediaImageOptimizedSource(exhibition.imageUrl, 1400)} alt={exhibition.title} />
 		</figure>
 	</main>
 

@@ -3,7 +3,7 @@ import { Icon } from "astro-iconset/components";
 import { getEmDashEntry } from "emdash";
 import Layout from "../teenueng/layouts/Layout.astro";
 import { linktree } from "../teenueng/linktree";
-import { mediaImageSource } from "../utils/media";
+import { mediaImageOptimizedSource } from "../utils/media";
 import type { LinktreeLink } from "../teenueng/linktree";
 
 const lang = Astro.url.searchParams.get("lang") === "th" ? "th" : "en";
@@ -101,7 +101,7 @@ const cmsLinks: LinktreeLink[] = linkRows(cms?.links)
 			external: /^https?:\/\//i.test(url),
 			primary: Boolean(row.primary),
 			icon: row.icon?.trim() || "globe",
-			logo: mediaImageSource(row.logo) || undefined,
+			logo: mediaImageOptimizedSource(row.logo, 96) || undefined,
 			wordmark: Boolean(row.wordmark),
 			invertOnDark: Boolean(row.invert_on_dark),
 			tone: "ink",
