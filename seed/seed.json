@@ -48667,6 +48667,93 @@
           "release_version": "1.3.2"
         }
       }
+,
+      {
+        "id": "ann-huuk-150",
+        "slug": "huuk-1-5-0",
+        "status": "published",
+        "data": {
+          "title": "HUUK 1.5.0",
+          "release_version": "1.5.0",
+          "summary": "Release notes now publish from the shared CMS, with a more consistent public site and faster image delivery.",
+          "released_at": "2026-12-08T09:00:00.000Z",
+          "channel": "stable",
+          "changes": [
+            {
+              "type": "feature",
+              "text": "Release notes are now published from EmDash and linked from the public site."
+            },
+            {
+              "type": "improvement",
+              "text": "Public pages use the shared Teenueng design system and WebP imagery."
+            },
+            {
+              "type": "fix",
+              "text": "Navigation and footer are consistent across HUUK pages."
+            }
+          ]
+        }
+      },
+      {
+        "id": "ann-pugu-120",
+        "slug": "pugu-1-2-0",
+        "status": "published",
+        "data": {
+          "title": "PUGU 1.2.0",
+          "release_version": "1.2.0",
+          "summary": "A calmer PUGU product page with cleaner feature cards, CMS-managed content and better image sizing.",
+          "released_at": "2026-12-08T09:00:00.000Z",
+          "channel": "stable",
+          "changes": [
+            {
+              "type": "improvement",
+              "text": "Feature cards use a quieter layout without decorative accent bars."
+            },
+            {
+              "type": "improvement",
+              "text": "Product content and imagery are delivered through the shared CMS."
+            },
+            {
+              "type": "fix",
+              "text": "Improved image sizing and mobile spacing on the product page."
+            }
+          ]
+        }
+      },
+      {
+        "id": "ann-ruum-100",
+        "slug": "ruum-1-0-0",
+        "status": "published",
+        "data": {
+          "title": "RUUM 1.0.0",
+          "release_version": "1.0.0",
+          "summary": "RUUM moves to the shared Teenueng stack with a new exhibition layout, CMS-managed agenda and visit slots, and PDF e-receipts.",
+          "released_at": "2026-12-08T09:00:00.000Z",
+          "channel": "stable",
+          "changes": [
+            {
+              "type": "feature",
+              "text": "Exhibition detail now has separate left, centre and agenda columns, each with its own scroll."
+            },
+            {
+              "type": "feature",
+              "text": "Exhibitions, agenda items and visit slots are managed in EmDash."
+            },
+            {
+              "type": "feature",
+              "text": "Bookings include a downloadable PDF e-receipt and short-reference lookup."
+            },
+            {
+              "type": "improvement",
+              "text": "Images are delivered as WebP and the bookings table is responsive."
+            },
+            {
+              "type": "fix",
+              "text": "Fixed navbar hover, title clipping and unavailable visit dates."
+            }
+          ]
+        }
+      }
     ],
     "products": [
       {
