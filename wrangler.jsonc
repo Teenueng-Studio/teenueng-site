@@ -5,6 +5,7 @@
 	"compatibility_date": "2026-02-24",
 	"compatibility_flags": ["nodejs_compat"],
 	"vars": {
+		"RUUM_BOOKINGS_FROM": "RUUM <bookings@teenueng.com>",
 		"RUUM_OIDC_ISSUER": "https://auth.teenueng.com",
 		"RUUM_OIDC_CLIENT_ID": "402289162939596804",
 		"RUUM_OIDC_REDIRECT_URI": "https://ruum.teenueng.com/api/auth/oidc/callback",
