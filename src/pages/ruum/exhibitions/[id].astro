@@ -233,12 +233,12 @@ const formatVisitSlot = (slot: string) => {
 		text-transform: uppercase;
 	}
 	.art-detail-head h1 {
-		max-width: 12ch;
+		max-width: 14ch;
 		margin-top: 20px;
-		font-size: clamp(52px, 12vw, 160px);
+		font-size: clamp(52px, 11vw, 150px);
 		font-weight: 900;
-		letter-spacing: -0.065em;
-		line-height: 0.82;
+		letter-spacing: -0.04em;
+		line-height: 1.02;
 		text-transform: uppercase;
 	}
 	.art-detail-tags {
@@ -270,14 +270,14 @@ const formatVisitSlot = (slot: string) => {
 	.art-detail-image {
 		width: 100%;
 		max-width: 900px;
+		aspect-ratio: 1 / 1;
 		margin: 32px 0 0;
 		background: #f3f4f6;
 	}
 	.art-detail-image img {
 		display: block;
 		width: 100%;
-		height: auto;
-		max-height: 600px;
+		height: 100%;
 		object-fit: cover;
 	}
 	.art-detail-gallery {
@@ -289,7 +289,8 @@ const formatVisitSlot = (slot: string) => {
 	.art-detail-gallery img {
 		display: block;
 		width: 100%;
-		height: auto;
+		aspect-ratio: 1 / 1;
+		object-fit: cover;
 		background: #f3f4f6;
 	}
 	@media (max-width: 760px) {

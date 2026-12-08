@@ -275,6 +275,26 @@ export interface Linktree {
   terms?: Record<string, TaxonomyTerm[]>;
 }
 
+export interface RuumExhibition {
+  id: string;
+  slug: string | null;
+  status: string;
+  title: string;
+  date: string;
+  location: string;
+  categories?: string;
+  description?: string;
+  long_description?: string;
+  image?: string;
+  sort_order?: number;
+  createdAt: Date;
+  updatedAt: Date;
+  publishedAt: Date | null;
+  byline?: BylineSummary | null;
+  bylines?: ContentBylineCredit[];
+  terms?: Record<string, TaxonomyTerm[]>;
+}
+
 declare module "emdash" {
   interface EmDashCollections {
     pages: Page;
@@ -284,5 +304,6 @@ declare module "emdash" {
     docs: Doc;
     teenueng_pages: TeenuengPage;
     linktree: Linktree;
+    ruum_exhibitions: RuumExhibition;
   }
 }
