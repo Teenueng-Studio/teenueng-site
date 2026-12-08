@@ -1,13 +1,13 @@
 ---
 import RUUMLayout from "../../../teenueng/layouts/RUUMLayout.astro";
-import { ruumExhibitions } from "../../../teenueng/ruum-data";
+import { getRuumExhibition } from "../../../teenueng/ruum-exhibitions";
 import { ruumBasePath } from "../../../teenueng/ruum-host";
 import { mediaImageOptimizedSource } from "../../../utils/media";
 import { getRuumAgenda } from "../../../teenueng/ruum-agenda";
 
 const { id } = Astro.params;
 const ruumBase = ruumBasePath(Astro.url);
-const exhibition = ruumExhibitions.find((entry) => entry.id === id);
+const exhibition = await getRuumExhibition(id ?? "");
 if (!exhibition) return Astro.rewrite("/404");
 
 const agenda = await getRuumAgenda(exhibition.id);

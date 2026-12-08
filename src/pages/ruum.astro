@@ -1,10 +1,11 @@
 ---
 import RUUMLayout from "../teenueng/layouts/RUUMLayout.astro";
-import { ruumExhibitions } from "../teenueng/ruum-data";
+import { getRuumExhibitions } from "../teenueng/ruum-exhibitions";
 import { ruumBasePath } from "../teenueng/ruum-host";
 import { mediaImageOptimizedSource } from "../utils/media";
 
 const ruumBase = ruumBasePath(Astro.url);
+const ruumExhibitions = await getRuumExhibitions();
 
 const title = "RUUM — Global Art Exhibition Collector";
 const description =

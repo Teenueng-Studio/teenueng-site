@@ -1,6 +1,6 @@
 import type { APIRoute } from "astro";
 import { env } from "cloudflare:workers";
-import { ruumExhibitions } from "../../../../teenueng/ruum-data";
+import { getRuumExhibitions } from "../../../../teenueng/ruum-exhibitions";
 import { getRuumAgenda } from "../../../../teenueng/ruum-agenda";
 import { sendReceiptEmail } from "../../../../utils/ruum-email";
 
@@ -39,7 +39,7 @@ export const POST: APIRoute = async ({ request }) => {
     return json({ booking: { id: crypto.randomUUID() } }, 201);
   }
 
-  const exhibition = ruumExhibitions.find((entry) => entry.id === text(body.exhibitionId, 40));
+  const exhibition = (await getRuumExhibitions()).find((entry) => entry.id === text(body.exhibitionId, 40));
   const name = text(body.name, 80);
   const email = text(body.email, 160).toLowerCase();
   const visitDate = text(body.visitDate, 32);
