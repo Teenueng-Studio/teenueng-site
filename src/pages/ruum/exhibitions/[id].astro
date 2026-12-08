@@ -54,6 +54,15 @@ const formatVisitSlot = (slot: string) => {
 			<figure class="art-detail-image">
 				<img src={mediaImageOptimizedSource(exhibition.imageUrl, 1400)} alt={exhibition.title} />
 			</figure>
+			{exhibition.images && exhibition.images.length > 1 && (
+				<div class="art-detail-gallery">
+					{exhibition.images.slice(1).map((image) => (
+						<figure>
+							<img src={mediaImageOptimizedSource(image, 1200)} alt={exhibition.title} loading="lazy" />
+						</figure>
+					))}
+				</div>
+			)}
 		</div>
 		{agendaItems.length > 0 && (
 			<aside class="art-agenda art-detail-column" aria-labelledby="agenda-title">
@@ -270,6 +279,23 @@ const formatVisitSlot = (slot: string) => {
 		height: auto;
 		max-height: 600px;
 		object-fit: cover;
+	}
+	.art-detail-gallery {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: 16px;
+		margin-top: 20px;
+	}
+	.art-detail-gallery img {
+		display: block;
+		width: 100%;
+		height: auto;
+		background: #f3f4f6;
+	}
+	@media (max-width: 760px) {
+		.art-detail-gallery {
+			grid-template-columns: 1fr;
+		}
 	}
 	.art-agenda {
 		margin-top: 40px;

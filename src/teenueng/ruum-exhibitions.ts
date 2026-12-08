@@ -1,4 +1,5 @@
 import { getEmDashCollection, getEmDashEntry } from "emdash";
+import { mediaImageSource } from "../utils/media";
 import { ruumExhibitions as fallback, type RUUMExhibition } from "./ruum-data";
 
 type ExhibitionEntry = {
@@ -11,6 +12,7 @@ type ExhibitionEntry = {
 		description?: string;
 		long_description?: string;
 		image?: unknown;
+		images?: unknown;
 		sort_order?: number;
 	};
 };
@@ -18,6 +20,16 @@ type ExhibitionEntry = {
 function toView(entry: ExhibitionEntry): RUUMExhibition | null {
 	const data = entry.data;
 	if (!data?.title) return null;
+	const rawImages = Array.isArray(data.images) ? data.images : [];
+	const images = rawImages
+		.map((item) => {
+			if (item && typeof item === "object" && "image" in item) {
+				return mediaImageSource((item as { image?: unknown }).image);
+			}
+			return mediaImageSource(item);
+		})
+		.filter((image): image is string => Boolean(image));
+	const fallbackImage = typeof data.image === "string" ? data.image : "";
 	return {
 		id: entry.id,
 		title: data.title,
@@ -29,7 +41,8 @@ function toView(entry: ExhibitionEntry): RUUMExhibition | null {
 		location: data.location ?? "",
 		description: data.description ?? "",
 		longDescription: data.long_description ?? data.description ?? "",
-		imageUrl: typeof data.image === "string" ? data.image : "",
+		imageUrl: images[0] ?? fallbackImage,
+		images,
 	};
 }
 

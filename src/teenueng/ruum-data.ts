@@ -7,6 +7,7 @@ export interface RUUMExhibition {
 	description: string;
 	longDescription: string;
 	imageUrl: string;
+	images?: string[];
 }
 
 export const ruumExhibitions: RUUMExhibition[] = [
