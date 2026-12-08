@@ -12,7 +12,9 @@ const isBookings = path.startsWith("/ruum/bookings");
 ---
 
 <header class="art-nav">
-	<a class="art-logo" href={homeHref} aria-label="RUUM home">RUUM</a>
+	<a class="art-logo" href={homeHref} aria-label="RUUM home">
+		<img src="/logos/ruum.svg" alt="RUUM" width="78" height="26" />
+	</a>
 	<nav class="art-links" aria-label="RUUM">
 		<a class:list={["art-link", isHome && "is-active"]} href={homeHref}>Event</a>
 		<a class:list={["art-link", isBookings && "is-active"]} href={bookingsHref}>Bookings</a>
