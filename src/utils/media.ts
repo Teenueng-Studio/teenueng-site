@@ -14,6 +14,11 @@ export function mediaImageSource(image: unknown): string | undefined {
 		if (typeof candidate === "string" && candidate.trim()) return candidate.trim();
 	}
 
+	// CMS image pickers can store a public path in `id` (for seeded logos),
+	// rather than an R2 storage key. Return those paths directly.
+	const directId = typeof value.id === "string" ? value.id.trim() : "";
+	if (directId.startsWith("/") || /^https?:\/\//i.test(directId)) return directId;
+
 	const provider = typeof value.provider === "string" ? value.provider : "local";
 	if (provider !== "local") return undefined;
 
