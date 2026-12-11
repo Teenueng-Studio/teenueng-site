@@ -63,6 +63,21 @@ Production routes:
 
 The Worker configuration is in [`wrangler.jsonc`](wrangler.jsonc); bindings are D1 `DB`, R2 `MEDIA` and KV `SESSION`.
 
+## Automatic announcements
+
+Every push to `main` publishes the pushed commits to `/announcements` through the EmDash content API. One entry is created per day (Asia/Bangkok); later pushes on the same day append to that entry. Commit prefixes map to change types: `feat` → feature, `fix` → fix, everything else → improvement. Add `[skip announcement]` to a commit subject to leave it out. The workflow lives in [`.github/workflows/announce.yml`](.github/workflows/announce.yml) and the script in [`scripts/announce-from-push.mjs`](scripts/announce-from-push.mjs).
+
+One-time setup:
+
+1. Open `https://www.teenueng.com/_emdash/admin` → Settings → API Tokens and create a token with the `content:read` and `content:write` scopes.
+2. Store the token as a repository secret:
+
+```bash
+gh secret set EMDASH_API_TOKEN --repo Teenueng-Studio/teenueng-site
+```
+
+`SITE_URL` defaults to `https://www.teenueng.com`. Override it with a repository variable (`gh variable set SITE_URL`) if the site moves. Run the workflow manually with **Run workflow → dry_run** to preview the payload without publishing.
+
 ## Security
 
 Report vulnerabilities privately via GitHub Security Advisories or `info@teenueng.com`. Do not open a public issue for a vulnerability.

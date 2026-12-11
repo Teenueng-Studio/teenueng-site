@@ -1,0 +1,39 @@
+name: Announce
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: Print the announcement payload without publishing it
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: announce-main
+  cancel-in-progress: false
+
+jobs:
+  announce:
+    runs-on: ubuntu-latest
+    env:
+      EMDASH_API_TOKEN: ${{ secrets.EMDASH_API_TOKEN }}
+      SITE_URL: ${{ vars.SITE_URL || 'https://www.teenueng.com' }}
+      DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run && '1' || '0' }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: Warn when the API token is missing
+        if: env.EMDASH_API_TOKEN == '' && env.DRY_RUN != '1'
+        run: |
+          echo "::warning::EMDASH_API_TOKEN is not set. Create an API token in the CMS (Settings > API Tokens) and add it as a repository secret."
+
+      - name: Publish announcement
+        if: env.EMDASH_API_TOKEN != '' || env.DRY_RUN == '1'
+        run: node scripts/announce-from-push.mjs
