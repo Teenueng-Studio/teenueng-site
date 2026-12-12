@@ -55,6 +55,8 @@ bun run build
 bun run deploy
 ```
 
+Production deploys can also run from GitHub Actions: **Actions → Deploy → Run workflow**. The job uses the protected `production` environment, runs typecheck and build before `wrangler deploy`, and records the Worker version in the run summary. It needs a repository `CLOUDFLARE_API_TOKEN` secret (Workers Scripts, KV Storage, R2 Storage, D1 and Workers Routes edit) and a `CLOUDFLARE_ACCOUNT_ID` variable or secret.
+
 Production routes:
 
 - `www.teenueng.com/*` → Teenueng site and CMS
