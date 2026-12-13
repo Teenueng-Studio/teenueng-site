@@ -31,10 +31,10 @@ export async function sendReceiptEmail(booking: RuumReceiptBooking): Promise<boo
 	const html = `
 		<div style="font-family:Arial,sans-serif;max-width:560px;margin:0 auto;color:#171717">
 			<p style="font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#777">RUUM</p>
-			<h1 style="font-size:32px;line-height:1;margin:24px 0 8px">${escapeHtml(booking.exhibitionTitle)}</h1>
+			<h1 style="font-size:32px;line-height:1;margin:24px 0 8px">${escapeHtml(booking.workshopTitle)}</h1>
 			<p style="color:#666;margin:0 0 24px">${escapeHtml(receiptVisitLabel(booking.visitDate))} · ${booking.guests} ${booking.guests === 1 ? "guest" : "guests"}</p>
 			<p>Hi ${escapeHtml(booking.name)},</p>
-			<p>Your visit is confirmed. Your receipt is attached as a PDF.</p>
+			<p>Your workshop is confirmed. Your receipt is attached as a PDF.</p>
 			<table style="width:100%;border-collapse:collapse;margin:24px 0">
 				<tr><td style="padding:8px 0;color:#777;font-size:11px;text-transform:uppercase">Reference</td><td style="padding:8px 0;text-align:right;font-weight:700">${reference}</td></tr>
 				<tr><td style="padding:8px 0;color:#777;font-size:11px;text-transform:uppercase">Visit</td><td style="padding:8px 0;text-align:right">${escapeHtml(receiptVisitLabel(booking.visitDate))}</td></tr>
@@ -51,7 +51,7 @@ export async function sendReceiptEmail(booking: RuumReceiptBooking): Promise<boo
 		body: JSON.stringify({
 			from,
 			to: booking.email,
-			subject: `Your RUUM booking — ${booking.exhibitionTitle}`,
+			subject: `Your RUUM booking — ${booking.workshopTitle}`,
 			html,
 			attachments: [
 				{

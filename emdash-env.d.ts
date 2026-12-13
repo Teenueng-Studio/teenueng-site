@@ -275,16 +275,20 @@ export interface Linktree {
   terms?: Record<string, TaxonomyTerm[]>;
 }
 
-export interface RuumExhibition {
+export interface RuumWorkshop {
   id: string;
   slug: string | null;
   status: string;
   title: string;
-  date: string;
-  location: string;
-  categories?: string;
+  summary: string;
   description?: string;
-  long_description?: string;
+  instructor: string;
+  duration_minutes: number;
+  price_thb: number;
+  capacity: number;
+  categories?: string;
+  what_to_bring?: string;
+  images?: { "image": { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown>; darkVariant?: { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown> } }; "alt"?: string | null }[];
   image?: string;
   sort_order?: number;
   createdAt: Date;
@@ -304,6 +308,6 @@ declare module "emdash" {
     docs: Doc;
     teenueng_pages: TeenuengPage;
     linktree: Linktree;
-    ruum_exhibitions: RuumExhibition;
+    ruum_workshops: RuumWorkshop;
   }
 }

@@ -13,7 +13,7 @@ export const GET: APIRoute = async ({ request }) => {
   if (!db) return json({ error: "Booking service unavailable" }, 503);
   const result = await db
     .prepare(
-      `SELECT id, exhibition_id AS exhibitionId, exhibition_title AS exhibitionTitle,
+      `SELECT id, workshop_id AS workshopId, workshop_title AS workshopTitle,
               name, email, visit_date AS visitDate, guests, note, status, created_at AS createdAt
        FROM ruum_bookings ORDER BY created_at DESC`,
     )

@@ -1,110 +1,111 @@
-export interface RUUMExhibition {
+export interface RuumWorkshop {
 	id: string;
 	title: string;
-	categories: string[];
-	date: string;
-	location: string;
+	summary: string;
 	description: string;
-	longDescription: string;
-	imageUrl: string;
-	images?: string[];
+	instructor: string;
+	durationMinutes: number;
+	priceTHB: number;
+	capacity: number;
+	categories: string[];
+	images: string[];
+	whatToBring: string[];
 }
 
-export const ruumExhibitions: RUUMExhibition[] = [
+export const ruumWorkshops: RuumWorkshop[] = [
 	{
-		id: "1",
-		title: "Echoes of Silence",
-		categories: ["Installation", "Minimalism"],
-		date: "Oct 12 - Nov 30, 2026",
-		location: "Paris, France",
+		id: "hand-built-ceramics",
+		title: "Hand-Built Ceramics",
+		summary:
+			"Shape a set of cups and a small vessel by hand, then finish them in a stoneware glaze.",
 		description:
-			"A profound exploration of minimalistic spaces and the absence of noise in contemporary urban environments.",
-		longDescription:
-			"Echoes of Silence challenges the viewer to step into a realm where sound is deliberately removed from the sensory equation. Through immersive installations, brutalist structures and delicate line work, the collection forces introspection.",
-		imageUrl: "/mock/exhibition-1.svg",
+			"A slow, grounding introduction to hand-building. You will learn pinch, coil and slab techniques, then use them to make three pieces of your own. Mali works with each maker individually on form, surface and proportion. All clay, tools, firing and glazes are included, and your finished pieces will be ready for collection three weeks after the session.",
+		instructor: "Mali Thongchai",
+		durationMinutes: 180,
+		priceTHB: 1850,
+		capacity: 12,
+		categories: ["Ceramics", "Hand-building"],
+		images: ["/workshops/ceramics.jpg"],
+		whatToBring: [
+			"An apron or clothes you do not mind dusting with clay",
+			"A hand towel",
+			"Your favourite trimming tool, if you have one",
+		],
 	},
 	{
-		id: "2",
-		title: "Neon Horizons",
-		categories: ["Digital Art", "Installation"],
-		date: "Dec 05 - Jan 20, 2027",
-		location: "Tokyo, Japan",
+		id: "abstract-painting",
+		title: "Abstract Painting",
+		summary:
+			"Build colour, gesture and texture across a large canvas in a single, generous session.",
 		description:
-			"Illuminating the future through vibrant light installations and cyberpunk-inspired digital artworks.",
-		longDescription:
-			"An electrifying journey into the cyberpunk aesthetic, Neon Horizons showcases the intersection of technology and art.",
-		imageUrl: "/mock/exhibition-2.svg",
+			"Anan introduces the language of abstract painting through colour mixing, mark-making and composition. The session moves from quick warm-up studies to a larger canvas, with space to work intuitively and quiet guidance when you want it. Acrylic paint, brushes, canvas and aprons are provided.",
+		instructor: "Anan Srisuk",
+		durationMinutes: 150,
+		priceTHB: 1650,
+		capacity: 14,
+		categories: ["Painting", "Abstraction"],
+		images: ["/workshops/abstract-painting.jpg"],
+		whatToBring: [
+			"Clothes you are happy to paint in",
+			"A reference image or two, optional",
+			"A notebook for colour notes",
+		],
 	},
 	{
-		id: "3",
-		title: "The Raw Canvas",
-		categories: ["Painting", "Mixed Media"],
-		date: "Feb 14 - Mar 25, 2027",
-		location: "New York, USA",
+		id: "risograph-zine-studio",
+		title: "Risograph Zine Studio",
+		summary:
+			"Turn sketches into a two-colour risograph zine, from layout to the final staple.",
 		description:
-			"Unfiltered, unedited, and raw. A collection of brutalist expressions from emerging underground artists.",
-		longDescription:
-			"A visceral survey of raw, unmediated painting and mixed media. No themes, no filters — just the unedited voice of a new generation.",
-		imageUrl: "/mock/exhibition-3.svg",
+			"A hands-on afternoon in the print studio. Petch explains how risograph colour separation works, then helps you prepare artwork, expose screens and print a short run of your own zine. You will leave with twenty copies and a clear understanding of the process. Paper and two ink colours are included.",
+		instructor: "Petch Lertwattana",
+		durationMinutes: 120,
+		priceTHB: 1200,
+		capacity: 10,
+		categories: ["Printmaking", "Zines"],
+		images: ["/workshops/risograph.jpg"],
+		whatToBring: [
+			"A5 sketches or digital files on a USB drive",
+			"An idea for a short zine",
+			"A light jacket for the print room",
+		],
 	},
 	{
-		id: "4",
-		title: "Material Reverie",
-		categories: ["Sculpture", "Textile"],
-		date: "Mar 01 - Apr 15, 2027",
-		location: "Berlin, Germany",
+		id: "observational-portrait",
+		title: "Observational Portrait",
+		summary:
+			"Draw a portrait from life with a focus on structure, light and a steadier line.",
 		description:
-			"Textile and sculptural works exploring memory, decay, and the poetry of material.",
-		longDescription:
-			"An intimate dialogue between cloth, clay, and rust. Artists transform the discarded and the fragile into meditations on time and touch.",
-		imageUrl: "/mock/exhibition-4.svg",
+			"Nok guides a small group through the fundamentals of observational portraiture. Short warm-up studies build into a longer sitting with a live model, and the focus stays on seeing clearly rather than making something polished. Easels, boards and paper are provided; please bring your preferred dry media.",
+		instructor: "Nok Chaiyaporn",
+		durationMinutes: 180,
+		priceTHB: 1450,
+		capacity: 10,
+		categories: ["Drawing", "Portrait"],
+		images: ["/workshops/portrait.jpg"],
+		whatToBring: [
+			"A sketchbook and your preferred dry media",
+			"A favourite object or photograph to draw",
+			"An eraser and a soft cloth",
+		],
 	},
 	{
-		id: "5",
-		title: "After Fire",
-		categories: ["Installation", "Photography"],
-		date: "Apr 20 - Jun 10, 2027",
-		location: "Athens, Greece",
+		id: "botanical-ink-watercolour",
+		title: "Botanical Ink & Watercolour",
+		summary:
+			"Make your own botanical ink and use it to paint loose, observant studies of plants.",
 		description:
-			"Artists respond to climate disasters with works made from ash, burnt wood, and recovered materials.",
-		longDescription:
-			"A powerful collective response to recent wildfires. Artists from affected regions present works created directly from the ruins.",
-		imageUrl: "/mock/exhibition-5.svg",
-	},
-	{
-		id: "6",
-		title: "Infinite Loop",
-		categories: ["Digital Art", "AI Art"],
-		date: "May 01 - Jul 01, 2027",
-		location: "Singapore",
-		description:
-			"Generative systems and recursive algorithms that never resolve, presented by artists working with code and feedback loops.",
-		longDescription:
-			"A group show of artists working with code, feedback loops, and self-modifying systems. The works are alive — they change every time you look.",
-		imageUrl: "/mock/exhibition-6.svg",
-	},
-	{
-		id: "7",
-		title: "Shadow Archive",
-		categories: ["Photography", "Mixed Media"],
-		date: "Jun 15 - Aug 20, 2027",
-		location: "Mexico City, Mexico",
-		description:
-			"Photographic and archival works that question what gets preserved and what is erased.",
-		longDescription:
-			"Using found photographs, redacted documents, and personal archives, artists explore memory as both evidence and fiction.",
-		imageUrl: "/mock/exhibition-7.svg",
-	},
-	{
-		id: "8",
-		title: "Machine Reverie",
-		categories: ["Digital Art", "AI Art"],
-		date: "Oct 05 - Nov 22, 2027",
-		location: "Seoul, South Korea",
-		description:
-			"New media artists explore what happens when machines begin to dream, from neural hallucinations to robotic sculpture.",
-		longDescription:
-			"An ambitious survey of AI-generated art, robotic sculpture, and neural network hallucinations. The exhibition asks: when machines create, who is the real artist?",
-		imageUrl: "/mock/exhibition-8.svg",
+			"Kanya begins with a short walk through the courtyard to gather leaves and flowers, then shows you how to extract colour into a simple ink. The rest of the session is spent painting botanical studies with ink and watercolour, learning how to layer washes without losing the line. Materials and a take-home ink bottle are included.",
+		instructor: "Kanya Prasert",
+		durationMinutes: 120,
+		priceTHB: 1350,
+		capacity: 12,
+		categories: ["Painting", "Botanical"],
+		images: ["/workshops/botanical-ink.jpg"],
+		whatToBring: [
+			"An apron",
+			"A few leaves or flowers from your garden, optional",
+			"A small jar for your ink",
+		],
 	},
 ];

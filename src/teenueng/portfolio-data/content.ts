@@ -44,15 +44,15 @@ export const products: Product[] = [
     name: "RUUM",
     meta: "Community · Culture",
     description:
-      "A global platform for discovering art exhibitions anywhere in the world, with a light publishing CMS and a bilingual public site quietly behind it.",
+      "A small-group art workshop platform: browse the programme, book a place, and keep every booking in one calm place, with a light publishing CMS behind it.",
     features: [
-      "Discover exhibitions worldwide",
+      "Small-group art workshops",
       "Bilingual EN / TH",
       "Publishing CMS",
-      "Exhibition galleries",
+      "Workshop galleries",
     ],
     image: mockImage,
-    alt: "RUUM exhibition discovery platform",
+    alt: "RUUM art workshop platform",
   },
 ];
 

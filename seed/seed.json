@@ -1266,6 +1266,125 @@
           }
         }
       ]
+    },
+    {
+      "slug": "ruum_workshops",
+      "label": "RUUM Workshops",
+      "labelSingular": "RUUM Workshop",
+      "description": "Workshop programme for RUUM, with instructor, duration, price and capacity.",
+      "icon": "calendar",
+      "group": "Content",
+      "sortOrder": 40,
+      "routable": false,
+      "titleField": "title",
+      "supports": [
+        "drafts",
+        "revisions",
+        "preview"
+      ],
+      "admin": {
+        "listColumns": [
+          "instructor",
+          "duration_minutes",
+          "price_thb",
+          "sort_order"
+        ]
+      },
+      "fields": [
+        {
+          "slug": "title",
+          "label": "Title",
+          "type": "string",
+          "required": true,
+          "searchable": true
+        },
+        {
+          "slug": "summary",
+          "label": "Summary",
+          "type": "text",
+          "required": true
+        },
+        {
+          "slug": "description",
+          "label": "Description",
+          "type": "text"
+        },
+        {
+          "slug": "instructor",
+          "label": "Instructor",
+          "type": "string",
+          "required": true
+        },
+        {
+          "slug": "duration_minutes",
+          "label": "Duration (minutes)",
+          "type": "integer",
+          "required": true
+        },
+        {
+          "slug": "price_thb",
+          "label": "Price (THB)",
+          "type": "integer",
+          "required": true
+        },
+        {
+          "slug": "capacity",
+          "label": "Capacity",
+          "type": "integer",
+          "required": true
+        },
+        {
+          "slug": "categories",
+          "label": "Categories (comma separated)",
+          "type": "string"
+        },
+        {
+          "slug": "what_to_bring",
+          "label": "What to bring (one item per line)",
+          "type": "text"
+        },
+        {
+          "slug": "images",
+          "label": "Images",
+          "type": "repeater",
+          "validation": {
+            "subFields": [
+              {
+                "slug": "image",
+                "label": "Image",
+                "type": "image",
+                "required": true,
+                "validation": {
+                  "allowedMimeTypes": [
+                    "image/jpeg",
+                    "image/png",
+                    "image/webp",
+                    "image/avif"
+                  ]
+                }
+              },
+              {
+                "slug": "alt",
+                "label": "Alt text",
+                "type": "string"
+              }
+            ],
+            "maxItems": 20
+          }
+        },
+        {
+          "slug": "image",
+          "label": "Fallback image URL (optional)",
+          "type": "string"
+        },
+        {
+          "slug": "sort_order",
+          "label": "Order",
+          "type": "integer",
+          "defaultValue": 100,
+          "indexed": true
+        }
+      ]
     }
   ],
   "menus": [
@@ -47765,17 +47884,17 @@
                 {
                   "name": "RUUM",
                   "meta": {
-                    "en": "Community · Culture",
-                    "th": "คอมมูนิตี้ · วัฒนธรรม"
+                    "en": "Workshops · Craft",
+                    "th": "เวิร์กช็อป · งานคราฟต์"
                   },
                   "description": {
-                    "en": "A global platform for discovering art exhibitions anywhere in the world, with a light publishing CMS and a bilingual public site quietly behind it.",
-                    "th": "แพลตฟอร์มระดับโลกสำหรับค้นหานิทรรศการศิลปะได้ทุกที่ทั่วโลก พร้อมระบบ CMS เบา ๆ และเว็บสาธารณะสองภาษาที่ทำงานอยู่เบื้องหลัง"
+                    "en": "A small-group art workshop platform: browse the programme, book a place, and keep every booking in one calm place, with a light publishing CMS behind it.",
+                    "th": "แพลตฟอร์มเวิร์กช็อปศิลปะแบบกลุ่มเล็ก: เลือกคอร์ส จองที่นั่ง และจัดการการจองในที่เดียว พร้อมระบบ CMS เบา ๆ ที่ทำงานอยู่เบื้องหลัง"
                   },
                   "features": [
                     {
-                      "en": "Discover exhibitions worldwide",
-                      "th": "ค้นหานิทรรศการทั่วโลก"
+                      "en": "Small-group art workshops",
+                      "th": "เวิร์กช็อปศิลปะแบบกลุ่มเล็ก"
                     },
                     {
                       "en": "Bilingual EN / TH",
@@ -47786,13 +47905,13 @@
                       "th": "ระบบ CMS สำหรับเผยแพร่"
                     },
                     {
-                      "en": "Exhibition galleries",
-                      "th": "แกลเลอรีนิทรรศการ"
+                      "en": "Workshop galleries",
+                      "th": "แกลเลอรีเวิร์กช็อป"
                     }
                   ],
                   "alt": {
-                    "en": "RUUM exhibition discovery platform",
-                    "th": "RUUM exhibition discovery platform"
+                    "en": "RUUM art workshop platform",
+                    "th": "RUUM art workshop platform"
                   },
                   "imageKey": "ruum"
                 }
@@ -47976,44 +48095,43 @@
             }
           }
         }
-      }
-,
+      },
       {
         "id": "teen-page-ruum-agenda",
         "slug": "ruum-agenda",
         "status": "published",
         "data": {
           "title": "RUUM Agenda",
-          "description": "Programme and daily schedule for RUUM exhibitions.",
+          "description": "Programme and daily schedule for RUUM workshops.",
           "content": {
-            "exhibitions": {
-              "1": {
+            "workshops": {
+              "hand-built-ceramics": {
                 "title": "Agenda",
                 "items": [
                   {
-                    "time": "10:00",
+                    "time": "09:30",
                     "title": "Doors open",
-                    "detail": "Welcome desk and exhibition entrance."
+                    "detail": "Welcome coffee and apron pick-up."
                   },
                   {
-                    "time": "11:30",
-                    "title": "Curator walkthrough",
-                    "detail": "A short guided walk through the main rooms."
+                    "time": "10:00",
+                    "title": "Workshop begins",
+                    "detail": "Mali introduces the clay, tools and hand-building techniques."
                   },
                   {
-                    "time": "14:00",
-                    "title": "Artist talk",
-                    "detail": "Conversation with the artists in the courtyard."
+                    "time": "12:00",
+                    "title": "Break",
+                    "detail": "Tea, fruit and a stretch in the courtyard."
                   },
                   {
-                    "time": "18:00",
-                    "title": "Evening viewing",
-                    "detail": "Late access with ambient sound."
+                    "time": "12:45",
+                    "title": "Finishing",
+                    "detail": "Refine your pieces and choose a glaze."
                   },
                   {
-                    "time": "20:00",
-                    "title": "Doors close",
-                    "detail": "Last entry at 19:30."
+                    "time": "13:00",
+                    "title": "Session ends",
+                    "detail": "Finished work stays with us for firing and collection."
                   }
                 ],
                 "visitSlots": []
@@ -48023,16 +48141,20 @@
               "title": "Agenda",
               "items": [
                 {
-                  "time": "10:00",
+                  "time": "09:30",
                   "title": "Doors open"
                 },
                 {
-                  "time": "18:00",
-                  "title": "Evening viewing"
+                  "time": "10:00",
+                  "title": "Workshop begins"
                 },
                 {
-                  "time": "20:00",
-                  "title": "Doors close"
+                  "time": "12:00",
+                  "title": "Break"
+                },
+                {
+                  "time": "13:00",
+                  "title": "Session ends"
                 }
               ],
               "visitSlots": []
@@ -48666,8 +48788,7 @@
           ],
           "release_version": "1.3.2"
         }
-      }
-,
+      },
       {
         "id": "ann-huuk-150",
         "slug": "huuk-1-5-0",
@@ -48855,29 +48976,29 @@
         }
       },
       {
-        "id": "product-ruum-exhibitions",
-        "slug": "ruum-exhibitions",
+        "id": "product-ruum-workshops",
+        "slug": "ruum-workshops",
         "status": "published",
         "data": {
           "name": "RUUM",
           "summary": {
-            "en": "A global platform for discovering art exhibitions anywhere in the world, with a light publishing CMS and a bilingual public site quietly behind it.",
-            "th": "แพลตฟอร์มระดับโลกสำหรับค้นหานิทรรศการศิลปะได้ทุกที่ทั่วโลก พร้อมระบบ CMS เบา ๆ และเว็บสาธารณะสองภาษาที่ทำงานอยู่เบื้องหลัง"
+            "en": "A small-group art workshop platform: browse the programme, book a place, and keep every booking in one calm place, with a light publishing CMS behind it.",
+            "th": "แพลตฟอร์มเวิร์กช็อปศิลปะแบบกลุ่มเล็ก: เลือกคอร์ส จองที่นั่ง และจัดการการจองในที่เดียว พร้อมระบบ CMS เบา ๆ ที่ทำงานอยู่เบื้องหลัง"
           },
           "content": {
             "name": "RUUM",
             "meta": {
-              "en": "Community · Culture",
-              "th": "คอมมูนิตี้ · วัฒนธรรม"
+              "en": "Workshops · Craft",
+              "th": "เวิร์กช็อป · งานคราฟต์"
             },
             "description": {
-              "en": "A global platform for discovering art exhibitions anywhere in the world, with a light publishing CMS and a bilingual public site quietly behind it.",
-              "th": "แพลตฟอร์มระดับโลกสำหรับค้นหานิทรรศการศิลปะได้ทุกที่ทั่วโลก พร้อมระบบ CMS เบา ๆ และเว็บสาธารณะสองภาษาที่ทำงานอยู่เบื้องหลัง"
+              "en": "A small-group art workshop platform: browse the programme, book a place, and keep every booking in one calm place, with a light publishing CMS behind it.",
+              "th": "แพลตฟอร์มเวิร์กช็อปศิลปะแบบกลุ่มเล็ก: เลือกคอร์ส จองที่นั่ง และจัดการการจองในที่เดียว พร้อมระบบ CMS เบา ๆ ที่ทำงานอยู่เบื้องหลัง"
             },
             "features": [
               {
-                "en": "Discover exhibitions worldwide",
-                "th": "ค้นหานิทรรศการทั่วโลก"
+                "en": "Small-group art workshops",
+                "th": "เวิร์กช็อปศิลปะแบบกลุ่มเล็ก"
               },
               {
                 "en": "Bilingual EN / TH",
@@ -48888,13 +49009,13 @@
                 "th": "ระบบ CMS สำหรับเผยแพร่"
               },
               {
-                "en": "Exhibition galleries",
-                "th": "แกลเลอรีนิทรรศการ"
+                "en": "Workshop galleries",
+                "th": "แกลเลอรีเวิร์กช็อป"
               }
             ],
             "alt": {
-              "en": "RUUM exhibition discovery platform",
-              "th": "RUUM exhibition discovery platform"
+              "en": "RUUM art workshop platform",
+              "th": "RUUM art workshop platform"
             },
             "imageKey": "ruum"
           },
@@ -49008,8 +49129,8 @@
               "group": "products",
               "label_en": "RUUM",
               "label_th": "RUUM",
-              "detail_en": "Discover art exhibitions worldwide",
-              "detail_th": "ค้นพบนิทรรศการศิลปะทั่วโลก",
+              "detail_en": "Small-group art workshops",
+              "detail_th": "เวิร์กช็อปศิลปะแบบกลุ่มเล็ก",
               "url": "https://ruum.teenueng.com",
               "icon": "sparkle",
               "logo": {
@@ -49126,6 +49247,143 @@
               "enabled": true
             }
           ]
+        }
+      }
+    ],
+    "ruum_workshops": [
+      {
+        "id": "hand-built-ceramics",
+        "slug": "hand-built-ceramics",
+        "status": "published",
+        "data": {
+          "title": "Hand-Built Ceramics",
+          "summary": "Shape a set of cups and a small vessel by hand, then finish them in a stoneware glaze.",
+          "description": "A slow, grounding introduction to hand-building. You will learn pinch, coil and slab techniques, then use them to make three pieces of your own. Mali works with each maker individually on form, surface and proportion. All clay, tools, firing and glazes are included, and your finished pieces will be ready for collection three weeks after the session.",
+          "instructor": "Mali Thongchai",
+          "duration_minutes": 180,
+          "price_thb": 1850,
+          "capacity": 12,
+          "categories": "Ceramics, Hand-building",
+          "what_to_bring": "An apron or clothes you do not mind dusting with clay\nA hand towel\nYour favourite trimming tool, if you have one",
+          "images": [
+            {
+              "image": {
+                "id": "/workshops/ceramics.jpg",
+                "src": "/workshops/ceramics.jpg"
+              },
+              "alt": "Hands shaping a clay vessel on a pottery wheel"
+            }
+          ],
+          "image": "/workshops/ceramics.jpg",
+          "sort_order": 10
+        }
+      },
+      {
+        "id": "abstract-painting",
+        "slug": "abstract-painting",
+        "status": "published",
+        "data": {
+          "title": "Abstract Painting",
+          "summary": "Build colour, gesture and texture across a large canvas in a single, generous session.",
+          "description": "Anan introduces the language of abstract painting through colour mixing, mark-making and composition. The session moves from quick warm-up studies to a larger canvas, with space to work intuitively and quiet guidance when you want it. Acrylic paint, brushes, canvas and aprons are provided.",
+          "instructor": "Anan Srisuk",
+          "duration_minutes": 150,
+          "price_thb": 1650,
+          "capacity": 14,
+          "categories": "Painting, Abstraction",
+          "what_to_bring": "Clothes you are happy to paint in\nA reference image or two, optional\nA notebook for colour notes",
+          "images": [
+            {
+              "image": {
+                "id": "/workshops/abstract-painting.jpg",
+                "src": "/workshops/abstract-painting.jpg"
+              },
+              "alt": "A colourful abstract painting in progress"
+            }
+          ],
+          "image": "/workshops/abstract-painting.jpg",
+          "sort_order": 20
+        }
+      },
+      {
+        "id": "risograph-zine-studio",
+        "slug": "risograph-zine-studio",
+        "status": "published",
+        "data": {
+          "title": "Risograph Zine Studio",
+          "summary": "Turn sketches into a two-colour risograph zine, from layout to the final staple.",
+          "description": "A hands-on afternoon in the print studio. Petch explains how risograph colour separation works, then helps you prepare artwork, expose screens and print a short run of your own zine. You will leave with twenty copies and a clear understanding of the process. Paper and two ink colours are included.",
+          "instructor": "Petch Lertwattana",
+          "duration_minutes": 120,
+          "price_thb": 1200,
+          "capacity": 10,
+          "categories": "Printmaking, Zines",
+          "what_to_bring": "A5 sketches or digital files on a USB drive\nAn idea for a short zine\nA light jacket for the print room",
+          "images": [
+            {
+              "image": {
+                "id": "/workshops/risograph.jpg",
+                "src": "/workshops/risograph.jpg"
+              },
+              "alt": "Geometric risograph prints in bold colours"
+            }
+          ],
+          "image": "/workshops/risograph.jpg",
+          "sort_order": 30
+        }
+      },
+      {
+        "id": "observational-portrait",
+        "slug": "observational-portrait",
+        "status": "published",
+        "data": {
+          "title": "Observational Portrait",
+          "summary": "Draw a portrait from life with a focus on structure, light and a steadier line.",
+          "description": "Nok guides a small group through the fundamentals of observational portraiture. Short warm-up studies build into a longer sitting with a live model, and the focus stays on seeing clearly rather than making something polished. Easels, boards and paper are provided; please bring your preferred dry media.",
+          "instructor": "Nok Chaiyaporn",
+          "duration_minutes": 180,
+          "price_thb": 1450,
+          "capacity": 10,
+          "categories": "Drawing, Portrait",
+          "what_to_bring": "A sketchbook and your preferred dry media\nA favourite object or photograph to draw\nAn eraser and a soft cloth",
+          "images": [
+            {
+              "image": {
+                "id": "/workshops/portrait.jpg",
+                "src": "/workshops/portrait.jpg"
+              },
+              "alt": "Paint brushes resting in a studio"
+            }
+          ],
+          "image": "/workshops/portrait.jpg",
+          "sort_order": 40
+        }
+      },
+      {
+        "id": "botanical-ink-watercolour",
+        "slug": "botanical-ink-watercolour",
+        "status": "published",
+        "data": {
+          "title": "Botanical Ink & Watercolour",
+          "summary": "Make your own botanical ink and use it to paint loose, observant studies of plants.",
+          "description": "Kanya begins with a short walk through the courtyard to gather leaves and flowers, then shows you how to extract colour into a simple ink. The rest of the session is spent painting botanical studies with ink and watercolour, learning how to layer washes without losing the line. Materials and a take-home ink bottle are included.",
+          "instructor": "Kanya Prasert",
+          "duration_minutes": 120,
+          "price_thb": 1350,
+          "capacity": 12,
+          "categories": "Painting, Botanical",
+          "what_to_bring": "An apron\nA few leaves or flowers from your garden, optional\nA small jar for your ink",
+          "images": [
+            {
+              "image": {
+                "id": "/workshops/botanical-ink.jpg",
+                "src": "/workshops/botanical-ink.jpg"
+              },
+              "alt": "Painting supplies layered with colour on a studio table"
+            }
+          ],
+          "image": "/workshops/botanical-ink.jpg",
+          "sort_order": 50
         }
       }
     ]
