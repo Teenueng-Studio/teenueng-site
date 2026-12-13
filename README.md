@@ -55,13 +55,14 @@ bun run build
 bun run deploy
 ```
 
-Production deploys can also run from GitHub Actions: **Actions → Deploy → Run workflow**. The job uses the protected `production` environment, runs typecheck and build before `wrangler deploy`, and records the Worker version in the run summary. It needs a repository `CLOUDFLARE_API_TOKEN` secret (Workers Scripts, KV Storage, R2 Storage, D1 and Workers Routes edit) and a `CLOUDFLARE_ACCOUNT_ID` variable or secret.
+Production deploys can also run from GitHub Actions: **Actions → Deploy → Run workflow**. The job uses the protected `production` environment, runs typecheck and build before `wrangler deploy`, and records the Worker version in the run summary. It needs a repository or `production` environment `CLOUDFLARE_API_TOKEN` secret (Workers Scripts, KV Storage, R2 Storage, D1 and Workers Routes edit) and a `CLOUDFLARE_ACCOUNT_ID` variable or secret. Pull requests only run CI; the Deploy workflow is manual and does not trigger on push or preview branches.
 
 Production routes:
 
 - `www.teenueng.com/*` → Teenueng site and CMS
 - `teenueng.com/*` → 301 redirect to `www.teenueng.com`
 - `/_emdash/*` → CMS admin, API and media
+- `ruum.teenueng.com/*` → RUUM Worker, deployed from [`Teenueng-Studio/ruum`](https://github.com/Teenueng-Studio/ruum); this repository must not claim that route
 
 The Worker configuration is in [`wrangler.jsonc`](wrangler.jsonc); bindings are D1 `DB`, R2 `MEDIA` and KV `SESSION`.
 
