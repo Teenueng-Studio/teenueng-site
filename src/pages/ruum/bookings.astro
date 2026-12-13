@@ -4,7 +4,7 @@ import { ruumBasePath } from "../../teenueng/ruum-host";
 
 const ruumBase = ruumBasePath(Astro.url);
 const title = "My bookings — RUUM";
-const description = "View your RUUM exhibition bookings.";
+const description = "View your RUUM workshop bookings.";
 ---
 
 <RUUMLayout title={title} description={description} path="/ruum/bookings">
@@ -15,14 +15,14 @@ const description = "View your RUUM exhibition bookings.";
 		<div class="art-bookings-main art-bookings-column">
 			<header class="art-bookings-head">
 				<h1>My bookings</h1>
-				<p>Your confirmed exhibition visits, saved in this browser.</p>
+				<p>Your confirmed workshop places, saved in this browser.</p>
 			</header>
 			<div class="art-bookings-list" data-bookings-list>
 				<p class="art-bookings-empty" data-bookings-empty>Loading bookings…</p>
 				<table class="art-bookings-table" data-bookings-table hidden>
 					<thead>
 						<tr>
-							<th scope="col">Exhibition</th>
+							<th scope="col">Workshop</th>
 							<th scope="col">Visit</th>
 							<th scope="col">Guests</th>
 							<th scope="col">Reference</th>
@@ -43,7 +43,7 @@ const description = "View your RUUM exhibition bookings.";
 				</div>
 				<p data-lookup-status role="status"></p>
 			</form>
-			<a class="art-bookings-browse" href={ruumBase || "/"}>Browse exhibitions →</a>
+			<a class="art-bookings-browse" href={ruumBase || "/"}>Browse workshops →</a>
 		</aside>
 	</main>
 
@@ -116,7 +116,7 @@ const description = "View your RUUM exhibition bookings.";
 		}
 
 		function openDetails(booking: any) {
-			setDetail("title", booking.exhibitionTitle);
+			setDetail("title", booking.workshopTitle);
 			setDetail("ref", `Reference ${booking.id} · ${booking.status}`);
 			setDetail("visit", formatDate(booking.visitDate));
 			setDetail("guests", String(booking.guests));
@@ -145,7 +145,7 @@ const description = "View your RUUM exhibition bookings.";
 			const row = document.createElement("tr");
 			const title = document.createElement("td");
 			const strong = document.createElement("strong");
-			strong.textContent = booking.exhibitionTitle;
+			strong.textContent = booking.workshopTitle;
 			title.appendChild(strong);
 			const actions = document.createElement("td");
 			actions.className = "art-booking-actions";
@@ -158,8 +158,8 @@ const description = "View your RUUM exhibition bookings.";
 			receipt.download = `ruum-receipt-${String(booking.id).slice(0, 8).toUpperCase()}.pdf`;
 			receipt.textContent = "Receipt";
 			const view = document.createElement("a");
-			view.href = `${detailBase}/exhibitions/${booking.exhibitionId}`;
-			view.textContent = "Exhibition →";
+			view.href = `${detailBase}/exhibitions/${booking.workshopId}`;
+			view.textContent = "Workshop →";
 			actions.appendChild(details);
 			actions.appendChild(receipt);
 			actions.appendChild(view);
@@ -194,7 +194,7 @@ const description = "View your RUUM exhibition bookings.";
 		for (const id of ids) void load(id);
 		if (!ids.length && !queryRef) {
 			empty?.removeAttribute("hidden");
-			if (empty) empty.textContent = "No bookings yet. Book an exhibition to see it here.";
+			if (empty) empty.textContent = "No bookings yet. Book a workshop to see it here.";
 		}
 
 		form?.addEventListener("submit", (event) => {

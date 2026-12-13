@@ -107,8 +107,8 @@ export const linktree = {
 			group: "products",
 			label: { en: "RUUM", th: "RUUM" },
 			detail: {
-				en: "Discover art exhibitions worldwide",
-				th: "ค้นพบนิทรรศการศิลปะทั่วโลก",
+				en: "Small-group art workshops",
+				th: "เวิร์กช็อปศิลปะแบบกลุ่มเล็ก",
 			},
 			href: "https://ruum.teenueng.com",
 			external: true,

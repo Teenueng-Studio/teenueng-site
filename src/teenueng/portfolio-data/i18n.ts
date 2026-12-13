@@ -29,10 +29,10 @@ export const dict: Record<string, Entry> = {
     en: "A bilingual content planner for Thai and English teams, rebuilt from a spreadsheet people already trusted: plan, review, measure, and budget in one place.",
     th: "เครื่องมือวางแผนคอนเทนต์สองภาษาไทยและอังกฤษ สร้างใหม่จากสเปรดชีตที่ทีมเชื่อถืออยู่แล้ว: วางแผน รีวิว วัดผล และคุมงบในที่เดียว",
   },
-  "product.2.meta": { en: "Community · Culture", th: "คอมมูนิตี้ · วัฒนธรรม" },
+  "product.2.meta": { en: "Workshops · Craft", th: "เวิร์กช็อป · งานคราฟต์" },
   "product.2.desc": {
-    en: "A global platform for discovering art exhibitions anywhere in the world, with a light publishing CMS and a bilingual public site quietly behind it.",
-    th: "แพลตฟอร์มระดับโลกสำหรับค้นหานิทรรศการศิลปะได้ทุกที่ทั่วโลก พร้อมระบบ CMS เบา ๆ และเว็บสาธารณะสองภาษาที่ทำงานอยู่เบื้องหลัง",
+    en: "A small-group art workshop platform: browse the programme, book a place, and keep every booking in one calm place, with a light publishing CMS behind it.",
+    th: "แพลตฟอร์มเวิร์กช็อปศิลปะแบบกลุ่มเล็ก: เลือกคอร์ส จองที่นั่ง และจัดการการจองในที่เดียว พร้อมระบบ CMS เบา ๆ ที่ทำงานอยู่เบื้องหลัง",
   },
 
   "product.0.feature.0": { en: "Private AI secretary", th: "เลขา AI ส่วนตัว" },
@@ -43,10 +43,10 @@ export const dict: Record<string, Entry> = {
   "product.1.feature.1": { en: "Smart calendar", th: "ปฏิทินอัตโนมัติ" },
   "product.1.feature.2": { en: "Feed review & approvals", th: "รีวิวฟีดและอนุมัติ" },
   "product.1.feature.3": { en: "Performance & budget", th: "วัดผลและงบประมาณ" },
-  "product.2.feature.0": { en: "Discover exhibitions worldwide", th: "ค้นหานิทรรศการทั่วโลก" },
+  "product.2.feature.0": { en: "Small-group art workshops", th: "เวิร์กช็อปศิลปะแบบกลุ่มเล็ก" },
   "product.2.feature.1": { en: "Bilingual EN / TH", th: "สองภาษา EN / TH" },
   "product.2.feature.2": { en: "Publishing CMS", th: "ระบบ CMS สำหรับเผยแพร่" },
-  "product.2.feature.3": { en: "Exhibition galleries", th: "แกลเลอรีนิทรรศการ" },
+  "product.2.feature.3": { en: "Workshop galleries", th: "แกลเลอรีเวิร์กช็อป" },
 
   "principles.title": { en: "Why Teenueng", th: "ทำไมต้อง Teenueng" },
   "principle.0.title": { en: "Born from real content work", th: "เกิดจากงานคอนเทนต์จริง" },

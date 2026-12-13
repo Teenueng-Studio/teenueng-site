@@ -3,18 +3,18 @@ import RUUMLayout from "../../teenueng/layouts/RUUMLayout.astro";
 
 const title = "About — RUUM";
 const description =
-	"Learn about RUUM, the global art exhibition collector. Behind the curation and our vision.";
+	"Learn about RUUM, the small-group art workshop studio. Behind the programme and our vision.";
 
 const disciplines = [
-	"Installation",
-	"Digital Art",
+	"Ceramics",
 	"Painting",
+	"Printmaking",
+	"Textiles",
+	"Drawing",
 	"Sculpture",
-	"Mixed Media",
-	"Performance Art",
 	"Photography",
-	"AI Art",
-	"Textile",
+	"Digital Art",
+	"Mixed Media",
 ];
 ---
 
@@ -24,7 +24,7 @@ const disciplines = [
 			<div class="art-about-center">
 				<p class="art-label">Welcome to</p>
 				<h1 class="art-about-wordmark">RUUM</h1>
-				<p class="art-about-lede">Never miss an exhibition that matters to you, anywhere in the world.</p>
+				<p class="art-about-lede">Make something with your hands, guided by artists who care about the craft.</p>
 			</div>
 			<span class="art-about-scroll">Scroll down <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m19.5 8.25-7.5 7.5-7.5-7.5" /></svg></span>
 		</section>
@@ -32,14 +32,14 @@ const disciplines = [
 		<section class="art-about-section" id="concept">
 			<div class="art-about-grid">
 				<p class="art-label art-about-kicker">The Concept</p>
-				<p class="art-about-large">RUUM is a global art exhibition collector. We bridge the gap between extraordinary exhibitions and the audiences who crave them.</p>
+				<p class="art-about-large">RUUM is a workshop platform for people who want to make things. We bring working artists and curious beginners into the same room.</p>
 			</div>
 		</section>
 
 		<section class="art-about-section" id="curation">
 			<div class="art-about-grid">
-				<p class="art-label art-about-kicker">Behind the Curation</p>
-				<p class="art-about-medium">Driven by a solo passion for art, RUUM serves as a dedicated promoter for artists and organizers.</p>
+				<p class="art-label art-about-kicker">Behind the Programme</p>
+				<p class="art-about-medium">Driven by a love of making, RUUM curates small-group workshops across ceramics, print, textiles and more.</p>
 			</div>
 		</section>
 
@@ -47,7 +47,7 @@ const disciplines = [
 			<div class="art-about-grid">
 				<p class="art-label art-about-kicker">Our Disciplines</p>
 				<div>
-					<p class="art-about-large">We collect and promote a wide spectrum of creative expression. Our curated exhibitions span across contemporary and traditional disciplines:</p>
+					<p class="art-about-large">We host workshops across a wide spectrum of creative practice. Every session is taught by a working artist and kept intentionally small:</p>
 					<div class="art-disciplines">
 						{disciplines.map((discipline) => <span>{discipline}</span>)}
 					</div>

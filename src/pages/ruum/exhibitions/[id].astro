@@ -1,18 +1,24 @@
 ---
 import RUUMLayout from "../../../teenueng/layouts/RUUMLayout.astro";
-import { getRuumExhibition } from "../../../teenueng/ruum-exhibitions";
+import { getRuumWorkshop } from "../../../teenueng/ruum-workshops";
 import { ruumBasePath } from "../../../teenueng/ruum-host";
 import { mediaImageOptimizedSource } from "../../../utils/media";
 import { getRuumAgenda } from "../../../teenueng/ruum-agenda";
 
 const { id } = Astro.params;
 const ruumBase = ruumBasePath(Astro.url);
-const exhibition = await getRuumExhibition(id ?? "");
-if (!exhibition) return Astro.rewrite("/404");
+const workshop = await getRuumWorkshop(id ?? "");
+if (!workshop) return Astro.rewrite("/404");
 
-const agenda = await getRuumAgenda(exhibition.id);
+const agenda = await getRuumAgenda(workshop.id);
 const agendaItems = (agenda?.items ?? []).filter((item) => item.title || item.time);
 const visitSlots = [...(agenda?.visitSlots ?? [])].sort();
+const durationLabel = (minutes: number) => {
+	const hours = Math.floor(minutes / 60);
+	const rest = minutes % 60;
+	return [hours > 0 ? `${hours}h` : "", rest > 0 ? `${rest}m` : ""].filter(Boolean).join(" ");
+};
+const priceLabel = (value: number) => `฿${value.toLocaleString("en-US")}`;
 const formatVisitSlot = (slot: string) => {
 	const [datePart, timePart] = slot.split("T");
 	const date = new Date(`${datePart}T12:00:00Z`);
@@ -29,39 +35,53 @@ const formatVisitSlot = (slot: string) => {
 ---
 
 <RUUMLayout
-	title={`${exhibition.title} — RUUM`}
-	description={exhibition.description}
-	path={`/ruum/exhibitions/${exhibition.id}`}
+	title={`${workshop.title} — RUUM`}
+	description={workshop.summary}
+	path={`/ruum/exhibitions/${workshop.id}`}
 >
 	<main class="art-detail">
 		<div class="art-detail-top art-detail-column">
 			<a class="art-back" href={ruumBase || "/"}>← Back</a>
-			<p class="art-detail-meta">{exhibition.date}<br />{exhibition.location}</p>
+			<p class="art-detail-meta">{workshop.instructor}<br />{durationLabel(workshop.durationMinutes)} · {priceLabel(workshop.priceTHB)}<br />{workshop.capacity} seats</p>
 			<div class="art-detail-actions">
 				<button class="art-book-open" type="button" data-book-open>
-					Book event
+					Book workshop
 				</button>
 			</div>
 		</div>
 		<div class="art-detail-main art-detail-column">
 			<header class="art-detail-head">
-				<h1>{exhibition.title}</h1>
-				<p class="art-detail-lede">{exhibition.longDescription}</p>
+				<h1>{workshop.title}</h1>
+				<p class="art-detail-lede">{workshop.description}</p>
 				<div class="art-detail-tags">
-					{exhibition.categories.map((category) => <span>{category}</span>)}
+					{workshop.categories.map((category) => <span>{category}</span>)}
 				</div>
+				<dl class="art-detail-facts">
+					<div><dt>Instructor</dt><dd>{workshop.instructor}</dd></div>
+					<div><dt>Duration</dt><dd>{durationLabel(workshop.durationMinutes)}</dd></div>
+					<div><dt>Price</dt><dd>{priceLabel(workshop.priceTHB)} per person</dd></div>
+					<div><dt>Group size</dt><dd>Up to {workshop.capacity} people</dd></div>
+				</dl>
 			</header>
 			<figure class="art-detail-image">
-				<img src={mediaImageOptimizedSource(exhibition.imageUrl, 1400)} alt={exhibition.title} />
+				<img src={mediaImageOptimizedSource(workshop.images[0], 1400)} alt={workshop.title} />
 			</figure>
-			{exhibition.images && exhibition.images.length > 1 && (
+			{workshop.images.length > 1 && (
 				<div class="art-detail-gallery">
-					{exhibition.images.slice(1).map((image) => (
+					{workshop.images.slice(1).map((image) => (
 						<figure>
-							<img src={mediaImageOptimizedSource(image, 1200)} alt={exhibition.title} loading="lazy" />
+							<img src={mediaImageOptimizedSource(image, 1200)} alt={workshop.title} loading="lazy" />
 						</figure>
 					))}
 				</div>
+			)}
+			{workshop.whatToBring.length > 0 && (
+				<section class="art-detail-bring">
+					<h2>What to bring</h2>
+					<ul>
+						{workshop.whatToBring.map((item) => <li>{item}</li>)}
+					</ul>
+				</section>
 			)}
 		</div>
 		{agendaItems.length > 0 && (
@@ -85,12 +105,12 @@ const formatVisitSlot = (slot: string) => {
 	<dialog class="art-book-dialog" data-book-dialog aria-labelledby="book-title">
 		<form class="art-book-form" data-book-form>
 			<div class="art-book-head">
-				<p>Book event</p>
+				<p>Book workshop</p>
 				<button type="button" data-book-close aria-label="Close booking form">Close</button>
 			</div>
-			<h2 id="book-title">{exhibition.title}</h2>
-			<p class="art-book-meta">{exhibition.date} · {exhibition.location}</p>
-			<input type="hidden" name="exhibitionId" value={exhibition.id} />
+			<h2 id="book-title">{workshop.title}</h2>
+			<p class="art-book-meta">{workshop.instructor} · {durationLabel(workshop.durationMinutes)} · {priceLabel(workshop.priceTHB)}</p>
+			<input type="hidden" name="workshopId" value={workshop.id} />
 			<div class="art-book-grid">
 				<label>Name<input name="name" autocomplete="name" required maxlength="80" /></label>
 				<label>Email<input name="email" type="email" autocomplete="email" required maxlength="160" /></label>
@@ -159,7 +179,7 @@ const formatVisitSlot = (slot: string) => {
 			if (status) status.textContent = "Sending…";
 			const data = new FormData(form);
 			const payload = {
-				exhibitionId: data.get("exhibitionId"),
+				workshopId: data.get("workshopId"),
 				name: data.get("name"),
 				email: data.get("email"),
 				visitDate: data.get("visitDate"),
@@ -263,6 +283,64 @@ const formatVisitSlot = (slot: string) => {
 		font-size: clamp(17px, 2vw, 22px);
 		font-weight: 300;
 		line-height: 1.55;
+	}
+	.art-detail-facts {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: 16px 24px;
+		max-width: 44rem;
+		margin: 30px 0 0;
+	}
+	.art-detail-facts div {
+		border-top: 1px solid var(--art-line);
+		padding-top: 10px;
+	}
+	.art-detail-facts dt {
+		color: var(--art-muted);
+		font-size: 9px;
+		font-weight: 700;
+		letter-spacing: 0.16em;
+		text-transform: uppercase;
+	}
+	.art-detail-facts dd {
+		margin: 6px 0 0;
+		font-size: 13px;
+		font-weight: 600;
+		line-height: 1.5;
+	}
+	.art-detail-bring {
+		width: 100%;
+		max-width: 900px;
+		margin-top: 32px;
+		border-top: 1px solid var(--art-line);
+		padding-top: 18px;
+	}
+	.art-detail-bring h2 {
+		margin: 0;
+		font-size: 11px;
+		font-weight: 700;
+		letter-spacing: 0.18em;
+		text-transform: uppercase;
+	}
+	.art-detail-bring ul {
+		display: grid;
+		gap: 8px;
+		margin: 16px 0 0;
+		padding: 0;
+		list-style: none;
+	}
+	.art-detail-bring li {
+		position: relative;
+		padding-left: 18px;
+		color: #6b7280;
+		font-size: 13px;
+		line-height: 1.55;
+	}
+	.art-detail-bring li::before {
+		position: absolute;
+		left: 0;
+		content: "—";
+		color: var(--art-muted);
 	}
 	.art-detail-main {
 		width: 100%;
@@ -554,6 +632,9 @@ const formatVisitSlot = (slot: string) => {
 		.art-book-grid {
 			grid-template-columns: 1fr;
 			gap: 16px;
+		}
+		.art-detail-facts {
+			grid-template-columns: 1fr;
 		}
 	}
 

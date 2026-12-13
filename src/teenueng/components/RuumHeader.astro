@@ -16,7 +16,7 @@ const isBookings = path.startsWith("/ruum/bookings");
 		<img src="/logos/ruum.svg" alt="RUUM" width="78" height="26" />
 	</a>
 	<nav class="art-links" aria-label="RUUM">
-		<a class:list={["art-link", isHome && "is-active"]} href={homeHref}>Event</a>
+		<a class:list={["art-link", isHome && "is-active"]} href={homeHref}>Workshops</a>
 		<a class:list={["art-link", isBookings && "is-active"]} href={bookingsHref}>Bookings</a>
 	</nav>
 	<button class="art-menu-toggle" type="button" data-menu-toggle aria-label="Open menu" aria-expanded="false">
@@ -25,7 +25,7 @@ const isBookings = path.startsWith("/ruum/bookings");
 </header>
 
 <div class="art-mobile-menu" data-mobile-menu>
-	<a href={homeHref}>Event</a>
+	<a href={homeHref}>Workshops</a>
 	<a href={bookingsHref}>Bookings</a>
 </div>
 

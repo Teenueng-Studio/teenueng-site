@@ -13,8 +13,8 @@ const authError = Astro.url.searchParams.get("error");
 
 interface Booking {
   id: string;
-  exhibitionId: string;
-  exhibitionTitle: string;
+  workshopId: string;
+  workshopTitle: string;
   name: string;
   email: string;
   visitDate: string;
@@ -38,7 +38,7 @@ if (authed) {
     const [bookingResult, eventResult] = await Promise.all([
       db
         .prepare(
-          `SELECT id, exhibition_id AS exhibitionId, exhibition_title AS exhibitionTitle,
+          `SELECT id, workshop_id AS workshopId, workshop_title AS workshopTitle,
                   name, email, visit_date AS visitDate, guests, note, status, created_at AS createdAt
            FROM ruum_bookings ORDER BY created_at DESC`,
         )
@@ -106,7 +106,7 @@ const stamp = (value: string) => {
             <button type="button" data-filter="cancelled">Cancelled</button>
           </div>
           <div class="art-admin-actions">
-            <input type="search" placeholder="Search name, email, exhibition…" aria-label="Search bookings" data-search />
+            <input type="search" placeholder="Search name, email, workshop…" aria-label="Search bookings" data-search />
             <button type="button" data-export>Export CSV</button>
           </div>
         </section>
@@ -117,7 +117,7 @@ const stamp = (value: string) => {
             <thead>
               <tr>
                 <th>Reference</th>
-                <th>Exhibition</th>
+                <th>Workshop</th>
                 <th>Guest</th>
                 <th>Visit</th>
                 <th>People</th>
@@ -131,10 +131,10 @@ const stamp = (value: string) => {
                   data-row
                   data-id={booking.id}
                   data-status={booking.status}
-                  data-search={`${booking.name} ${booking.email} ${booking.exhibitionTitle} ${shortRef(booking.id)}`.toLowerCase()}
+                  data-search={`${booking.name} ${booking.email} ${booking.workshopTitle} ${shortRef(booking.id)}`.toLowerCase()}
                 >
                   <td class="art-admin-ref">{shortRef(booking.id)}</td>
-                  <td><strong>{booking.exhibitionTitle}</strong><small>{booking.note || "—"}</small></td>
+                  <td><strong>{booking.workshopTitle}</strong><small>{booking.note || "—"}</small></td>
                   <td><strong>{booking.name}</strong><small>{booking.email}</small></td>
                   <td>{booking.visitDate}</td>
                   <td>{booking.guests}</td>

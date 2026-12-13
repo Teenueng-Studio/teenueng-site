@@ -1,15 +1,22 @@
 ---
 import RUUMLayout from "../teenueng/layouts/RUUMLayout.astro";
-import { getRuumExhibitions } from "../teenueng/ruum-exhibitions";
+import { getRuumWorkshops } from "../teenueng/ruum-workshops";
 import { ruumBasePath } from "../teenueng/ruum-host";
 import { mediaImageOptimizedSource } from "../utils/media";
 
 const ruumBase = ruumBasePath(Astro.url);
-const ruumExhibitions = await getRuumExhibitions();
+const ruumWorkshops = await getRuumWorkshops();
 
-const title = "RUUM — Global Art Exhibition Collector";
+const durationLabel = (minutes: number) => {
+	const hours = Math.floor(minutes / 60);
+	const rest = minutes % 60;
+	return [hours > 0 ? `${hours}h` : "", rest > 0 ? `${rest}m` : ""].filter(Boolean).join(" ");
+};
+const priceLabel = (value: number) => `฿${value.toLocaleString("en-US")}`;
+
+const title = "RUUM — Small-Group Art Workshops";
 const description =
-	"Never miss an exhibition that matters to you, anywhere in the world. RUUM connects art lovers with extraordinary physical and digital art exhibitions.";
+	"Book small-group workshops led by working artists. Ceramics, painting, printmaking and more, with every material included.";
 ---
 
 <RUUMLayout title={title} description={description} path="/ruum">
@@ -21,24 +28,24 @@ const description =
 		}
 	</style>
 	<main class="art-home">
-		<h1 class="art-visually-hidden">RUUM — Global Art Exhibition Collector</h1>
-		{ruumExhibitions.map((exhibition, index) => (
+		<h1 class="art-visually-hidden">RUUM — Small-Group Art Workshops</h1>
+		{ruumWorkshops.map((workshop, index) => (
 			<section class:list={["art-home-slide", index % 2 !== 0 && "is-reverse"]}>
 				<div class="art-home-index">
 					<div class="art-home-index-meta">
-						<span>{String(index + 1).padStart(2, "0")} <em>/ {String(ruumExhibitions.length).padStart(2, "0")}</em></span>
-						<p class="art-home-meta">{exhibition.date}<br />{exhibition.location}</p>
+						<span>{String(index + 1).padStart(2, "0")} <em>/ {String(ruumWorkshops.length).padStart(2, "0")}</em></span>
+						<p class="art-home-meta">{workshop.instructor}<br />{durationLabel(workshop.durationMinutes)} · {priceLabel(workshop.priceTHB)}</p>
 					</div>
 					<span class="art-home-scroll">Scroll <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m19.5 8.25-7.5 7.5-7.5-7.5" /></svg></span>
 				</div>
 				<figure class="art-home-image">
-					<img src={mediaImageOptimizedSource(exhibition.imageUrl, 1200)} alt={exhibition.title} width="1200" height="800" loading={index === 0 ? "eager" : "lazy"} decoding="async" />
+					<img src={mediaImageOptimizedSource(workshop.images[0], 1200)} alt={workshop.title} width="1200" height="800" loading={index === 0 ? "eager" : "lazy"} decoding="async" />
 				</figure>
 				<div class="art-home-copy">
-					<h2>{exhibition.title}</h2>
-					<p class="art-home-description">{exhibition.description}</p>
-					<p class="art-home-categories">{exhibition.categories.join(" · ")}</p>
-					<a class="art-home-cta" href={`${ruumBase}/exhibitions/${exhibition.id}`}>Discover</a>
+					<h2>{workshop.title}</h2>
+					<p class="art-home-description">{workshop.summary}</p>
+					<p class="art-home-categories">{workshop.categories.join(" · ")}</p>
+					<a class="art-home-cta" href={`${ruumBase}/exhibitions/${workshop.id}`}>View workshop</a>
 				</div>
 			</section>
 		))}

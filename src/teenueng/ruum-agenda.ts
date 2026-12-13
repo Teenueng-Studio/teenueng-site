@@ -7,15 +7,15 @@ export type RuumAgendaBlock = {
 	visitSlots?: string[];
 };
 type RuumAgendaContent = {
-	exhibitions?: Record<string, RuumAgendaBlock>;
+	workshops?: Record<string, RuumAgendaBlock>;
 	default?: RuumAgendaBlock;
 };
 
-export async function getRuumAgenda(exhibitionId: string): Promise<RuumAgendaBlock | undefined> {
+export async function getRuumAgenda(workshopId: string): Promise<RuumAgendaBlock | undefined> {
 	try {
 		const { entry } = await getEmDashEntry("teenueng_pages", "ruum-agenda");
 		const content = entry?.data.content as RuumAgendaContent | undefined;
-		return content?.exhibitions?.[exhibitionId] ?? content?.default;
+		return content?.workshops?.[workshopId] ?? content?.default;
 	} catch {
 		return undefined;
 	}

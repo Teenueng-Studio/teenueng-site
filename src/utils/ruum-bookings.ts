@@ -2,8 +2,8 @@ import { env } from "cloudflare:workers";
 
 export interface RuumBookingRecord {
 	id: string;
-	exhibitionId: string;
-	exhibitionTitle: string;
+	workshopId: string;
+	workshopTitle: string;
 	visitDate: string;
 	guests: number;
 	name: string;
@@ -28,10 +28,10 @@ export async function findRuumBooking(value: string): Promise<RuumBookingRecord 
 	if (!isValidBookingRef(id)) return null;
 	const query =
 		id.length === 36
-			? `SELECT id, exhibition_id AS exhibitionId, exhibition_title AS exhibitionTitle,
+			? `SELECT id, workshop_id AS workshopId, workshop_title AS workshopTitle,
 			          visit_date AS visitDate, guests, name, email, note, status, created_at AS createdAt
 			   FROM ruum_bookings WHERE id = ? LIMIT 1`
-			: `SELECT id, exhibition_id AS exhibitionId, exhibition_title AS exhibitionTitle,
+			: `SELECT id, workshop_id AS workshopId, workshop_title AS workshopTitle,
 			          visit_date AS visitDate, guests, name, email, note, status, created_at AS createdAt
 			   FROM ruum_bookings WHERE id LIKE ? || '%' ORDER BY created_at DESC LIMIT 1`;
 	const result = await db.prepare(query).bind(id).first<RuumBookingRecord>();

@@ -2,7 +2,7 @@ import { PDFDocument, StandardFonts, rgb } from "pdf-lib";
 
 export interface RuumReceiptBooking {
 	id: string;
-	exhibitionTitle: string;
+	workshopTitle: string;
 	visitDate: string;
 	guests: number;
 	name: string;
@@ -66,7 +66,7 @@ export async function createReceiptPdf(booking: RuumReceiptBooking): Promise<Uin
 	page.drawLine({ start: { x: margin, y }, end: { x: width - margin, y }, thickness: 1, color: line });
 	y -= 38;
 
-	const titleLines = wrapText(booking.exhibitionTitle, bold, 30, width - margin * 2);
+	const titleLines = wrapText(booking.workshopTitle, bold, 30, width - margin * 2);
 	for (const titleLine of titleLines) {
 		page.drawText(titleLine, { x: margin, y, size: 30, font: bold, color: ink });
 		y -= 34;
@@ -123,7 +123,7 @@ export async function createReceiptPdf(booking: RuumReceiptBooking): Promise<Uin
 
 	pdf.setTitle(`RUUM receipt ${receiptReference(booking.id)}`);
 	pdf.setAuthor("RUUM");
-	pdf.setSubject(booking.exhibitionTitle);
+	pdf.setSubject(booking.workshopTitle);
 	return pdf.save();
 }
 

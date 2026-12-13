@@ -1,11 +1,11 @@
 import type { APIRoute } from "astro";
 import { env } from "cloudflare:workers";
-import { getRuumExhibitions } from "../../../../teenueng/ruum-exhibitions";
+import { getRuumWorkshops } from "../../../../teenueng/ruum-workshops";
 import { getRuumAgenda } from "../../../../teenueng/ruum-agenda";
 import { sendReceiptEmail } from "../../../../utils/ruum-email";
 
 interface BookingBody {
-  exhibitionId?: unknown;
+  workshopId?: unknown;
   name?: unknown;
   email?: unknown;
   visitDate?: unknown;
@@ -39,14 +39,14 @@ export const POST: APIRoute = async ({ request }) => {
     return json({ booking: { id: crypto.randomUUID() } }, 201);
   }
 
-  const exhibition = (await getRuumExhibitions()).find((entry) => entry.id === text(body.exhibitionId, 40));
+  const workshop = (await getRuumWorkshops()).find((entry) => entry.id === text(body.workshopId, 60));
   const name = text(body.name, 80);
   const email = text(body.email, 160).toLowerCase();
   const visitDate = text(body.visitDate, 32);
   const note = text(body.note, 500);
   const guests = Math.max(1, Math.min(10, Number.parseInt(String(body.guests ?? "1"), 10) || 1));
 
-  if (!exhibition) return json({ error: "Exhibition not found" }, 404);
+  if (!workshop) return json({ error: "Workshop not found" }, 404);
   if (name.length < 2) return json({ error: "Please enter your name" }, 400);
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return json({ error: "Please enter a valid email" }, 400);
   if (!/^\d{4}-\d{2}-\d{2}(?:[T ]\d{2}:\d{2})?$/.test(visitDate))
@@ -56,7 +56,7 @@ export const POST: APIRoute = async ({ request }) => {
   if (Number.isNaN(visit.getTime()) || year < 2024 || year > 2100) {
     return json({ error: "Please choose a valid visit date" }, 400);
   }
-  const agenda = await getRuumAgenda(exhibition.id);
+  const agenda = await getRuumAgenda(workshop.id);
   if (!(agenda?.visitSlots ?? []).includes(visitDate)) {
     return json({ error: "Please choose an available visit date" }, 400);
   }
@@ -66,17 +66,17 @@ export const POST: APIRoute = async ({ request }) => {
   await db
     .prepare(
       `INSERT INTO ruum_bookings
-       (id, exhibition_id, exhibition_title, name, email, visit_date, guests, note, status, created_at)
+       (id, workshop_id, workshop_title, name, email, visit_date, guests, note, status, created_at)
        VALUES (?, ?, ?, ?, ?, ?, ?, ?, 'confirmed', ?)`,
     )
-    .bind(id, exhibition.id, exhibition.title, name, email, visitDate, guests, note, createdAt)
+    .bind(id, workshop.id, workshop.title, name, email, visitDate, guests, note, createdAt)
     .run();
 
   let emailSent = false;
   try {
     emailSent = await sendReceiptEmail({
       id,
-      exhibitionTitle: exhibition.title,
+      workshopTitle: workshop.title,
       visitDate,
       guests,
       name,
@@ -93,8 +93,8 @@ export const POST: APIRoute = async ({ request }) => {
     {
       booking: {
         id,
-        exhibitionId: exhibition.id,
-        exhibitionTitle: exhibition.title,
+        workshopId: workshop.id,
+        workshopTitle: workshop.title,
         visitDate,
         guests,
         status: "confirmed",
