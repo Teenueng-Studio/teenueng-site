@@ -17,7 +17,7 @@ Public Teenueng site, product pages, documentation and the shared Teenueng CMS. 
 | `/` | Teenueng home |
 | `/huuk` | Huuk product page |
 | `/pugu` | Pugu product page |
-| `/artibition` | Artibition product page |
+| `https://ruum.teenueng.com` | RUUM workshop booking |
 | `/docs` | Documentation hub |
 | `/docs/{slug}` | Documentation article |
 | `/blog` | Blog |
@@ -35,6 +35,16 @@ bun dev
 ```
 
 Open <http://localhost:4321>. The CMS is at <http://localhost:4321/_emdash/admin>.
+
+RUUM workshop booking runs on the RUUM host locally:
+
+```bash
+cp .dev.vars.example .dev.vars
+bun run db:local
+bun run dev:ruum
+```
+
+Then open <http://127.0.0.1:4321>. See [`docs/ruum-launch-runbook.md`](docs/ruum-launch-runbook.md).
 
 The seed file is [`seed/seed.json`](seed/seed.json). It contains the site settings, menus, products, pages, docs, blog posts and announcements.
 
