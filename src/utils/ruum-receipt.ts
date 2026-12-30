@@ -1,32 +1,42 @@
 import { PDFDocument, StandardFonts, rgb } from "pdf-lib";
+import { formatRuumSessionRange } from "../teenueng/ruum-time";
 
 export interface RuumReceiptBooking {
 	id: string;
 	workshopTitle: string;
 	visitDate: string;
+	sessionEndsAt?: string | null;
 	guests: number;
 	name: string;
 	email: string;
 	note?: string | null;
 	status: string;
 	createdAt?: string | null;
+	priceTHB?: number | null;
+	receiptUrl?: string | null;
 }
 
 export function receiptReference(id: string): string {
 	return id.slice(0, 8).toUpperCase();
 }
 
-export function receiptVisitLabel(value: string): string {
+export function receiptVisitLabel(value: string, endsAt?: string | null): string {
+	if (value.includes("T") || value.includes("+")) return formatRuumSessionRange(value, endsAt);
 	const date = new Date(value.length === 10 ? `${value}T12:00:00Z` : value);
 	if (Number.isNaN(date.getTime())) return value;
-	const day = new Intl.DateTimeFormat("en", {
+	return new Intl.DateTimeFormat("en-GB", {
 		weekday: "short",
 		day: "numeric",
 		month: "short",
 		year: "numeric",
 		timeZone: "UTC",
 	}).format(date);
-	return value.length > 10 ? `${day} · ${value.slice(11, 16)}` : day;
+}
+
+export function receiptPriceLabel(priceTHB: number | null | undefined, guests: number): string {
+	if (!priceTHB || priceTHB <= 0) return "Price on record unavailable";
+	const total = priceTHB * guests;
+	return `THB ${priceTHB.toLocaleString("en-US")} per person · THB ${total.toLocaleString("en-US")} total`;
 }
 
 export function receiptFileName(id: string): string {
@@ -44,9 +54,10 @@ export async function createReceiptPdf(booking: RuumReceiptBooking): Promise<Uin
 	const muted = rgb(0.42, 0.45, 0.5);
 	const line = rgb(0.88, 0.89, 0.91);
 	let y = height - 72;
+	const sessionLabel = receiptVisitLabel(booking.visitDate, booking.sessionEndsAt);
 
 	page.drawText("RUUM", { x: margin, y, size: 28, font: bold, color: ink });
-	page.drawText("Booking receipt", { x: margin, y: y - 26, size: 11, font, color: muted });
+	page.drawText("Workshop receipt", { x: margin, y: y - 26, size: 11, font, color: muted });
 	page.drawText(receiptReference(booking.id), {
 		x: width - margin - 90,
 		y,
@@ -73,7 +84,7 @@ export async function createReceiptPdf(booking: RuumReceiptBooking): Promise<Uin
 	}
 
 	y -= 6;
-	page.drawText(receiptVisitLabel(booking.visitDate), { x: margin, y, size: 13, font: bold, color: ink });
+	page.drawText(sessionLabel, { x: margin, y, size: 13, font: bold, color: ink });
 	y -= 20;
 	page.drawText(`${booking.guests} ${booking.guests === 1 ? "guest" : "guests"} · ${booking.status}`, {
 		x: margin,
@@ -90,14 +101,20 @@ export async function createReceiptPdf(booking: RuumReceiptBooking): Promise<Uin
 	const rows: Array<[string, string]> = [
 		["Name", booking.name],
 		["Email", booking.email],
-		["Visit", receiptVisitLabel(booking.visitDate)],
+		["Session", sessionLabel],
 		["Guests", String(booking.guests)],
+		["Price", receiptPriceLabel(booking.priceTHB, booking.guests)],
 		["Status", booking.status],
 	];
 	for (const [label, value] of rows) {
 		page.drawText(label.toUpperCase(), { x: margin, y, size: 7, font, color: muted });
-		page.drawText(value, { x: margin + 110, y, size: 11, font, color: ink });
+		const valueLines = wrapText(value, font, 11, width - margin * 2 - 110);
+		page.drawText(valueLines[0] ?? "", { x: margin + 110, y, size: 11, font, color: ink });
 		y -= 24;
+		for (const extra of valueLines.slice(1)) {
+			page.drawText(extra, { x: margin + 110, y, size: 11, font, color: ink });
+			y -= 16;
+		}
 	}
 
 	if (booking.note) {
@@ -113,7 +130,7 @@ export async function createReceiptPdf(booking: RuumReceiptBooking): Promise<Uin
 	y -= 30;
 	page.drawLine({ start: { x: margin, y }, end: { x: width - margin, y }, thickness: 1, color: line });
 	y -= 26;
-	page.drawText("Keep this receipt for your visit. Present the reference at the door.", {
+	page.drawText("Keep this receipt for your workshop. Present the reference at the door.", {
 		x: margin,
 		y,
 		size: 9,

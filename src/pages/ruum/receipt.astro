@@ -1,0 +1,93 @@
+---
+import RUUMLayout from "../../teenueng/layouts/RUUMLayout.astro";
+import { ruumBasePath } from "../../teenueng/ruum-host";
+import { findOwnedRuumBooking, isValidEmail, normalizeEmail } from "../../utils/ruum-bookings";
+import { formatRuumSessionRange } from "../../teenueng/ruum-time";
+import { receiptPriceLabel, receiptReference } from "../../utils/ruum-receipt";
+
+Astro.response.headers.set("cache-control", "no-store");
+Astro.response.headers.set("x-robots-tag", "noindex, nofollow");
+
+const ruumBase = ruumBasePath(Astro.url);
+const id = Astro.url.searchParams.get("id") ?? "";
+const email = normalizeEmail(Astro.url.searchParams.get("email") ?? "");
+const booking = id && isValidEmail(email) ? await findOwnedRuumBooking(id, email) : null;
+const title = "Receipt — RUUM";
+const description = "Workshop booking receipt.";
+---
+
+<RUUMLayout title={title} description={description} path="/ruum/receipt">
+	<main class="art-receipt">
+		<a class="art-back" href={`${ruumBase}/bookings`}>← My bookings</a>
+		{booking ? (
+			<>
+				<p class="art-label">Workshop receipt</p>
+				<h1>{booking.workshopTitle}</h1>
+				<p class="art-receipt-ref">Reference {receiptReference(booking.id)}</p>
+				<dl>
+					<div><dt>Session</dt><dd>{formatRuumSessionRange(booking.visitDate, booking.sessionEndsAt)}</dd></div>
+					<div><dt>Guests</dt><dd>{booking.guests}</dd></div>
+					<div><dt>Price</dt><dd>{receiptPriceLabel(booking.priceTHB, booking.guests)}</dd></div>
+					<div><dt>Name</dt><dd>{booking.name}</dd></div>
+					<div><dt>Email</dt><dd>{booking.email}</dd></div>
+					<div><dt>Status</dt><dd>{booking.status}</dd></div>
+					{booking.note && <div><dt>Note</dt><dd>{booking.note}</dd></div>}
+				</dl>
+				<a class="art-receipt-pdf" href={`/api/ruum/bookings/${encodeURIComponent(booking.id)}/receipt?email=${encodeURIComponent(booking.email)}`}>Download PDF</a>
+			</>
+		) : (
+			<>
+				<h1>Receipt</h1>
+				<p>Enter the booking reference and email from your confirmation to view a receipt.</p>
+				<form method="get">
+					<label>Booking ID<input name="id" required /></label>
+					<label>Email<input name="email" type="email" required /></label>
+					<button type="submit">View receipt</button>
+				</form>
+			</>
+		)}
+	</main>
+</RUUMLayout>
+
+<style>
+	.art-receipt {
+		max-width: 720px;
+		margin: 0 auto;
+		padding: 120px 20px 90px;
+	}
+	.art-back, .art-label, dt {
+		font-size: 11px;
+		font-weight: 800;
+		letter-spacing: 0.16em;
+		text-transform: uppercase;
+	}
+	.art-label, dt { color: var(--art-muted); }
+	h1 {
+		margin-top: 18px;
+		font-size: clamp(36px, 7vw, 64px);
+		font-weight: 900;
+		letter-spacing: -0.05em;
+		line-height: 0.95;
+		text-transform: uppercase;
+	}
+	.art-receipt-ref, p { margin-top: 16px; color: #4b5563; }
+	dl { display: grid; gap: 14px; margin: 28px 0 0; }
+	dl div { border-top: 1px solid var(--art-line); padding-top: 12px; }
+	dd { margin: 6px 0 0; }
+	.art-receipt-pdf, button {
+		display: inline-flex;
+		margin-top: 28px;
+		background: var(--art-ink);
+		color: #fff;
+		padding: 12px 16px;
+		font-size: 10px;
+		font-weight: 800;
+		letter-spacing: 0.14em;
+		text-transform: uppercase;
+		border: 0;
+		cursor: pointer;
+	}
+	form { display: grid; gap: 16px; margin-top: 24px; }
+	label { display: grid; gap: 6px; font-size: 11px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--art-muted); }
+	input { border: 0; border-bottom: 1px solid var(--art-line); padding: 8px 0; font: inherit; }
+</style>
