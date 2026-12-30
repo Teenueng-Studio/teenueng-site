@@ -1515,7 +1515,7 @@
             {
               "type": "custom",
               "label": "RUUM",
-              "url": "/#work"
+              "url": "https://ruum.teenueng.com"
             }
           ]
         },
@@ -1565,6 +1565,11 @@
           "type": "custom",
           "label": "PUGU",
           "url": "/pugu"
+        },
+        {
+          "type": "custom",
+          "label": "RUUM",
+          "url": "https://ruum.teenueng.com"
         },
         {
           "type": "custom",
@@ -48922,7 +48927,7 @@
             "imageKey": "pugu",
             "href": "/pugu"
           },
-          "link": "/pugu",
+          "link": "https://pugu.teenueng.com",
           "sort_order": 10
         }
       },
@@ -48971,7 +48976,7 @@
             "imageKey": "huuk",
             "href": "/huuk"
           },
-          "link": "/huuk",
+          "link": "https://huuk.teenueng.com/",
           "sort_order": 20
         }
       },

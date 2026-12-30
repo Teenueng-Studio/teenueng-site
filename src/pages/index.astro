@@ -21,7 +21,13 @@ const products = [...productResult.entries]
 	.sort((a, b) => (a.data.sort_order ?? 100) - (b.data.sort_order ?? 100))
 	.map((product) => {
 		const card = productPageView({ product: product.data.content }, lang).product;
-		return { ...card, href: product.data.link || card.href };
+		const launchHref: Record<string, string> = {
+			huuk: "https://huuk.teenueng.com/",
+			pugu: "https://pugu.teenueng.com",
+			ruum: "https://ruum.teenueng.com",
+		};
+		const key = product.data.name.trim().toLowerCase();
+		return { ...card, href: launchHref[key] || product.data.link || card.href };
 	});
 const workProducts =
 	products.length > 0

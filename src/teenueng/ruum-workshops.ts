@@ -28,7 +28,7 @@ function toPositiveInteger(value: unknown, fallbackValue = 0): number {
 function toList(value: unknown): string[] {
 	if (typeof value !== "string") return [];
 	return value
-		.split(/[\n,]/)
+		.split(/\n/)
 		.map((item) => item.trim())
 		.filter(Boolean);
 }

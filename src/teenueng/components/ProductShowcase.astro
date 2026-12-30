@@ -52,7 +52,15 @@ const isExternal = (href: string | undefined) => href?.startsWith("http") ?? fal
 								class={cn(buttonVariants({ size: "lg" }), "mt-7 w-fit")}
 								href={product.href ?? "/#contact"}
 							>
-								{isExternal(product.href) ? "Visit project" : "Open page"}
+								{product.name.trim().toLowerCase() === "ruum"
+									? "Browse workshops"
+									: product.name.trim().toLowerCase() === "huuk"
+										? "Open HUUK"
+										: product.name.trim().toLowerCase() === "pugu"
+											? "Open PUGU"
+											: isExternal(product.href)
+												? "Visit project"
+												: "Open page"}
 							</a>
 						</div>
 

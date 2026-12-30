@@ -119,9 +119,12 @@ export default {
 				"/bookings": "/ruum/bookings",
 				"/privacy-policy": "/ruum/privacy",
 				"/terms-of-service": "/ruum/terms",
+				"/privacy": "/ruum/privacy",
+				"/terms": "/ruum/terms",
+				"/receipt": "/ruum/receipt",
 			};
 			let target = routes[path];
-			if (!target && /^\/exhibitions\/[^/]+$/.test(path)) target = `/ruum${path}`;
+			if (!target && /^\/(workshops|exhibitions)\/[^/]+$/.test(path)) target = `/ruum${path}`;
 			if (target) {
 				url.pathname = target;
 				effectiveRequest = new Request(url.toString(), request) as typeof effectiveRequest;
@@ -142,9 +145,12 @@ export default {
 				"/bookings": "/ruum/bookings",
 				"/privacy-policy": "/ruum/privacy",
 				"/terms-of-service": "/ruum/terms",
+				"/privacy": "/ruum/privacy",
+				"/terms": "/ruum/terms",
+				"/receipt": "/ruum/receipt",
 			};
 			let localTarget = localRoutes[path];
-			if (!localTarget && /^\/exhibitions\/[^/]+$/.test(path)) localTarget = `/ruum${path}`;
+			if (!localTarget && /^\/(workshops|exhibitions)\/[^/]+$/.test(path)) localTarget = `/ruum${path}`;
 			if (localTarget) {
 				url.pathname = localTarget;
 				effectiveRequest = new Request(url.toString(), request) as typeof effectiveRequest;
@@ -158,7 +164,7 @@ export default {
 		const cache = (caches as unknown as { default: Cache }).default;
 		const cacheUrl = new URL(url.toString());
 	// Bump this when HTML/CSS changes must invalidate Workers Cache entries.
-	cacheUrl.searchParams.set("__teen_cache", "20261213workshops1");
+	cacheUrl.searchParams.set("__teen_cache", "20261230launch1");
 	const cacheKey = new Request(cacheUrl.toString(), { method: "GET" });
 		const cached = await cache.match(cacheKey);
 		if (cached) {

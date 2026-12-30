@@ -17,7 +17,7 @@ Public Teenueng site, product pages, documentation and the shared Teenueng CMS. 
 | `/` | Teenueng home |
 | `/huuk` | Huuk product page |
 | `/pugu` | Pugu product page |
-| `/artibition` | Artibition product page |
+| `https://ruum.teenueng.com` | RUUM workshop booking |
 | `/docs` | Documentation hub |
 | `/docs/{slug}` | Documentation article |
 | `/blog` | Blog |
@@ -35,6 +35,16 @@ bun dev
 ```
 
 Open <http://localhost:4321>. The CMS is at <http://localhost:4321/_emdash/admin>.
+
+RUUM workshop booking runs on the RUUM host locally:
+
+```bash
+cp .dev.vars.example .dev.vars
+bun run db:local
+bun run dev:ruum
+```
+
+Then open <http://127.0.0.1:4321>. See [`docs/ruum-launch-runbook.md`](docs/ruum-launch-runbook.md).
 
 The seed file is [`seed/seed.json`](seed/seed.json). It contains the site settings, menus, products, pages, docs, blog posts and announcements.
 
@@ -55,11 +65,14 @@ bun run build
 bun run deploy
 ```
 
+Production deploys can also run from GitHub Actions: **Actions → Deploy → Run workflow**. The job uses the protected `production` environment, runs typecheck and build before `wrangler deploy`, and records the Worker version in the run summary. It needs a repository or `production` environment `CLOUDFLARE_API_TOKEN` secret (Workers Scripts, KV Storage, R2 Storage, D1 and Workers Routes edit) and a `CLOUDFLARE_ACCOUNT_ID` variable or secret. Pull requests only run CI; the Deploy workflow is manual and does not trigger on push or preview branches.
+
 Production routes:
 
 - `www.teenueng.com/*` → Teenueng site and CMS
 - `teenueng.com/*` → 301 redirect to `www.teenueng.com`
 - `/_emdash/*` → CMS admin, API and media
+- `ruum.teenueng.com/*` → RUUM Worker, deployed from [`Teenueng-Studio/ruum`](https://github.com/Teenueng-Studio/ruum); this repository must not claim that route
 
 The Worker configuration is in [`wrangler.jsonc`](wrangler.jsonc); bindings are D1 `DB`, R2 `MEDIA` and KV `SESSION`.
 

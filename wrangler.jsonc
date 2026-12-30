@@ -6,6 +6,7 @@
 	"compatibility_flags": ["nodejs_compat"],
 	"vars": {
 		"RUUM_BOOKINGS_FROM": "RUUM <bookings@teenueng.com>",
+		"RUUM_BOOKINGS_REPLY_TO": "",
 		"RUUM_OIDC_ISSUER": "https://auth.teenueng.com",
 		"RUUM_OIDC_CLIENT_ID": "402289162939596804",
 		"RUUM_OIDC_REDIRECT_URI": "https://ruum.teenueng.com/api/auth/oidc/callback",
@@ -16,7 +17,6 @@
 	"routes": [
 		{ "pattern": "www.teenueng.com/*", "zone_name": "teenueng.com" },
 		{ "pattern": "teenueng.com/*", "zone_name": "teenueng.com" },
-		{ "pattern": "ruum.teenueng.com/*", "zone_name": "teenueng.com" },
 		{ "pattern": "pup.teenueng.com/*", "zone_name": "teenueng.com" },
 		{ "pattern": "room.teenueng.com/*", "zone_name": "teenueng.com" },
 		{ "pattern": "aubaib.teenueng.com/*", "zone_name": "teenueng.com" },

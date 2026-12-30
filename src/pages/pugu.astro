@@ -47,7 +47,7 @@ const seo = entry
 	jsonLd={productJsonLd}
 >
 	<ProductLanding
-		page={view}
+		page={{ ...view, ctaLabel: "Open PUGU" }}
 		primaryHref="https://pugu.teenueng.com"
 		links={[
 			{ label: "Open PUGU", href: "https://pugu.teenueng.com" },

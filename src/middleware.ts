@@ -1,10 +1,10 @@
 import { defineMiddleware } from "astro:middleware";
 import { isRuumHost } from "./teenueng/ruum-host";
 
-const CLEAN_PAGES = new Set(["/", "/about", "/bookings", "/admin", "/privacy-policy", "/terms-of-service"]);
+const CLEAN_PAGES = new Set(["/", "/about", "/bookings", "/admin", "/privacy-policy", "/terms-of-service", "/privacy", "/terms", "/receipt"]);
 
 function isCleanPage(path: string): boolean {
-	return CLEAN_PAGES.has(path) || /^\/exhibitions\/[^/]+$/.test(path);
+	return CLEAN_PAGES.has(path) || /^\/(workshops|exhibitions)\/[^/]+$/.test(path);
 }
 
 export const onRequest = defineMiddleware((context, next) => {
