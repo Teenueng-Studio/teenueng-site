@@ -1,7 +1,7 @@
 import type { APIRoute } from "astro";
 import { adminDb, adminIpHash, hasAdminAccess, recordSecurityEvent } from "../../../../../utils/ruum-admin";
 
-const STATUSES = new Set(["confirmed", "checked-in", "cancelled"]);
+const STATUSES = new Set(["confirmed", "attended", "checked-in", "cancelled"]);
 
 const json = (body: unknown, status = 200) =>
   new Response(JSON.stringify(body), {
@@ -25,12 +25,13 @@ export const PATCH: APIRoute = async ({ request, params }) => {
     return json({ error: "Invalid request" }, 400);
   }
   if (!STATUSES.has(status)) return json({ error: "Invalid status" }, 400);
+  const nextStatus = status === "checked-in" ? "attended" : status;
 
   const result = await db
-    .prepare("UPDATE ruum_bookings SET status = ? WHERE id = ?")
-    .bind(status, id)
+    .prepare("UPDATE ruum_bookings SET status = ?, cancelled_at = CASE WHEN ? = 'cancelled' THEN ? ELSE cancelled_at END WHERE id = ?")
+    .bind(nextStatus, nextStatus, new Date().toISOString(), id)
     .run();
   if (!result.success) return json({ error: "Could not update booking" }, 500);
-  await recordSecurityEvent(db, "booking-status", await adminIpHash(request), JSON.stringify({ id, status }));
-  return json({ ok: true, status });
+  await recordSecurityEvent(db, "booking-status", await adminIpHash(request), JSON.stringify({ id, status: nextStatus }));
+  return json({ ok: true, status: nextStatus });
 };

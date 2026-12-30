@@ -2,6 +2,9 @@
 import { env } from "cloudflare:workers";
 import RUUMLayout from "../../teenueng/layouts/RUUMLayout.astro";
 import { hasAdminAccess } from "../../utils/ruum-admin";
+import { getRuumWorkshops } from "../../teenueng/ruum-workshops";
+import { listRuumSessions } from "../../teenueng/ruum-sessions";
+import { formatRuumSessionRange } from "../../teenueng/ruum-time";
 
 Astro.response.headers.set("x-robots-tag", "noindex, nofollow");
 Astro.response.headers.set("cache-control", "no-store");
@@ -15,6 +18,7 @@ interface Booking {
   id: string;
   workshopId: string;
   workshopTitle: string;
+  sessionId: string | null;
   name: string;
   email: string;
   visitDate: string;
@@ -32,16 +36,31 @@ interface SecurityEvent {
 
 let bookings: Booking[] = [];
 let events: SecurityEvent[] = [];
+const workshops = authed ? await getRuumWorkshops() : [];
+const sessions = authed ? await listRuumSessions() : [];
+const workshopFilter = Astro.url.searchParams.get("workshopId") ?? "";
+const sessionFilter = Astro.url.searchParams.get("sessionId") ?? "";
 if (authed) {
   const db = (env as { DB?: D1Database }).DB;
   if (db) {
+    const clauses = ["1=1"];
+    const binds: string[] = [];
+    if (workshopFilter) {
+      clauses.push("workshop_id = ?");
+      binds.push(workshopFilter);
+    }
+    if (sessionFilter) {
+      clauses.push("session_id = ?");
+      binds.push(sessionFilter);
+    }
     const [bookingResult, eventResult] = await Promise.all([
       db
         .prepare(
-          `SELECT id, workshop_id AS workshopId, workshop_title AS workshopTitle,
+          `SELECT id, workshop_id AS workshopId, workshop_title AS workshopTitle, session_id AS sessionId,
                   name, email, visit_date AS visitDate, guests, note, status, created_at AS createdAt
-           FROM ruum_bookings ORDER BY created_at DESC`,
+           FROM ruum_bookings WHERE ${clauses.join(" AND ")} ORDER BY created_at DESC`,
         )
+        .bind(...binds)
         .all(),
       db
         .prepare(
@@ -56,7 +75,10 @@ if (authed) {
   }
 }
 
-const count = (status: string) => bookings.filter((booking) => booking.status === status).length;
+const normalized = (status: string) => (status === "checked-in" ? "attended" : status);
+const count = (status: string) => bookings.filter((booking) => normalized(booking.status) === status).length;
+const selectedSession = sessions.find((session) => session.id === sessionFilter);
+const localAdmin = import.meta.env.DEV;
 const activity = events.map((event) => {
   if (event.kind === "login-success") return { ...event, label: "Admin sign-in", value: "RUUM admin" };
   try {
@@ -94,24 +116,52 @@ const stamp = (value: string) => {
         <section class="art-admin-stats" aria-label="Booking totals">
           <div><span>Total</span><strong>{bookings.length}</strong></div>
           <div><span>Confirmed</span><strong>{count("confirmed")}</strong></div>
-          <div><span>Checked in</span><strong>{count("checked-in")}</strong></div>
+          <div><span>Attended</span><strong>{count("attended")}</strong></div>
           <div><span>Cancelled</span><strong>{count("cancelled")}</strong></div>
         </section>
+
+        <form class="art-admin-session-filters" method="get">
+          <label>Workshop
+            <select name="workshopId">
+              <option value="">All workshops</option>
+              {workshops.map((workshop) => (
+                <option value={workshop.id} selected={workshop.id === workshopFilter}>{workshop.title}</option>
+              ))}
+            </select>
+          </label>
+          <label>Session
+            <select name="sessionId">
+              <option value="">All sessions</option>
+              {sessions
+                .filter((session) => !workshopFilter || session.workshopId === workshopFilter)
+                .map((session) => (
+                  <option value={session.id} selected={session.id === sessionFilter}>
+                    {formatRuumSessionRange(session.startsAt, session.endsAt)} · {session.seatsTaken}/{session.capacity} seats
+                  </option>
+                ))}
+            </select>
+          </label>
+          <button type="submit">Filter</button>
+        </form>
+        {selectedSession && (
+          <p class="art-admin-capacity">{selectedSession.seatsTaken} of {selectedSession.capacity} seats taken · {selectedSession.seatsLeft} left</p>
+        )}
 
         <section class="art-admin-tools">
           <div class="art-admin-filters" role="group" aria-label="Filter bookings">
             <button type="button" class="is-active" data-filter="all">All</button>
             <button type="button" data-filter="confirmed">Confirmed</button>
-            <button type="button" data-filter="checked-in">Checked in</button>
+            <button type="button" data-filter="attended">Attended</button>
             <button type="button" data-filter="cancelled">Cancelled</button>
           </div>
           <div class="art-admin-actions">
             <input type="search" placeholder="Search name, email, workshop…" aria-label="Search bookings" data-search />
-            <button type="button" data-export>Export CSV</button>
+            <a class="art-admin-export" data-export href={`/api/ruum/admin/bookings.csv${workshopFilter || sessionFilter ? `?${new URLSearchParams({ ...(workshopFilter ? { workshopId: workshopFilter } : {}), ...(sessionFilter ? { sessionId: sessionFilter } : {}) })}` : ""}`}>Export CSV</a>
           </div>
         </section>
 
         <div class="art-admin-empty" data-empty hidden>No bookings match this filter.</div>
+        <p class="art-admin-scroll-hint">Swipe sideways to see session, status and booked time.</p>
         <div class="art-admin-table-wrap">
           <table class="art-admin-table" data-table>
             <thead>
@@ -119,7 +169,7 @@ const stamp = (value: string) => {
                 <th>Reference</th>
                 <th>Workshop</th>
                 <th>Guest</th>
-                <th>Visit</th>
+                <th>Session</th>
                 <th>People</th>
                 <th>Status</th>
                 <th>Booked</th>
@@ -130,19 +180,19 @@ const stamp = (value: string) => {
                 <tr
                   data-row
                   data-id={booking.id}
-                  data-status={booking.status}
+                  data-status={normalized(booking.status)}
                   data-search={`${booking.name} ${booking.email} ${booking.workshopTitle} ${shortRef(booking.id)}`.toLowerCase()}
                 >
                   <td class="art-admin-ref">{shortRef(booking.id)}</td>
                   <td><strong>{booking.workshopTitle}</strong><small>{booking.note || "—"}</small></td>
                   <td><strong>{booking.name}</strong><small>{booking.email}</small></td>
-                  <td>{booking.visitDate}</td>
+                  <td>{formatRuumSessionRange(booking.visitDate, sessions.find((session) => session.id === booking.sessionId)?.endsAt)}</td>
                   <td>{booking.guests}</td>
                   <td>
                     <select data-status-select aria-label={`Status for ${booking.name}`}>
-                      <option value="confirmed" selected={booking.status === "confirmed"}>Confirmed</option>
-                      <option value="checked-in" selected={booking.status === "checked-in"}>Checked in</option>
-                      <option value="cancelled" selected={booking.status === "cancelled"}>Cancelled</option>
+                      <option value="confirmed" selected={normalized(booking.status) === "confirmed"}>Confirmed</option>
+                      <option value="attended" selected={normalized(booking.status) === "attended"}>Attended</option>
+                      <option value="cancelled" selected={normalized(booking.status) === "cancelled"}>Cancelled</option>
                     </select>
                   </td>
                   <td class="art-admin-muted">{stamp(booking.createdAt)}</td>
@@ -177,6 +227,14 @@ const stamp = (value: string) => {
         <p>Use your Teenueng account to manage RUUM bookings.</p>
         {authError && <p class="art-admin-error" role="alert">Sign-in failed or this account is not authorized.</p>}
         <a class="art-admin-signin" href="/api/ruum/admin/oidc/start">Continue with Teenueng <span aria-hidden="true">→</span></a>
+        {localAdmin && (
+          <form class="art-admin-local" data-local-login>
+            <p>Local development sign-in. This form is disabled outside local development.</p>
+            <label>Local admin password<input name="password" type="password" required /></label>
+            <button type="submit">Sign in locally</button>
+            <p data-local-status role="status"></p>
+          </form>
+        )}
       </section>
     )}
   </main>
@@ -187,7 +245,6 @@ const stamp = (value: string) => {
       window.location.reload();
     });
 
-    const table = document.querySelector<HTMLTableElement>("[data-table]");
     const rows = [...document.querySelectorAll<HTMLTableRowElement>("[data-row]")];
     const empty = document.querySelector<HTMLElement>("[data-empty]");
     const search = document.querySelector<HTMLInputElement>("[data-search]");
@@ -236,20 +293,18 @@ const stamp = (value: string) => {
       });
     });
 
-    document.querySelector("[data-export]")?.addEventListener("click", () => {
-      if (!table) return;
-      const lines = [...table.querySelectorAll("tr")].map((row) =>
-        [...row.querySelectorAll("th, td")]
-          .map((cell) => `"${(cell.textContent ?? "").replaceAll('"', '""').replaceAll("\n", " ").trim()}"`)
-          .join(","),
-      );
-      const blob = new Blob([lines.join("\n")], { type: "text/csv;charset=utf-8" });
-      const url = URL.createObjectURL(blob);
-      const link = document.createElement("a");
-      link.href = url;
-      link.download = "ruum-bookings.csv";
-      link.click();
-      URL.revokeObjectURL(url);
+    document.querySelector<HTMLFormElement>("[data-local-login]")?.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      const form = event.currentTarget as HTMLFormElement;
+      const status = form.querySelector<HTMLElement>("[data-local-status]");
+      const password = String(new FormData(form).get("password") ?? "");
+      const response = await fetch("/api/ruum/admin/local-login", {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({ password }),
+      });
+      if (response.ok) window.location.reload();
+      else if (status) status.textContent = "Local sign-in failed.";
     });
   </script>
 
@@ -313,6 +368,45 @@ const stamp = (value: string) => {
       letter-spacing: -0.06em;
       line-height: 0.9;
     }
+    .art-admin-session-filters,
+    .art-admin-local {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: end;
+      margin-top: 28px;
+    }
+    .art-admin-session-filters label,
+    .art-admin-local label {
+      display: grid;
+      gap: 6px;
+      color: var(--art-muted);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+    .art-admin-session-filters select,
+    .art-admin-local input {
+      min-width: 220px;
+      border: 1px solid var(--art-line);
+      background: transparent;
+      padding: 9px 12px;
+      color: var(--art-ink);
+      font: inherit;
+    }
+    .art-admin-capacity,
+    .art-admin-local p {
+      margin-top: 12px;
+      color: var(--art-muted);
+      font-size: 13px;
+    }
+    .art-admin-export {
+      display: inline-flex;
+      align-items: center;
+      text-decoration: none;
+      color: inherit;
+    }
     .art-admin-tools {
       display: flex;
       flex-wrap: wrap;
@@ -327,7 +421,10 @@ const stamp = (value: string) => {
       gap: 8px;
     }
     .art-admin-filters button,
-    .art-admin-actions button {
+    .art-admin-actions button,
+    .art-admin-export,
+    .art-admin-session-filters button,
+    .art-admin-local button {
       border: 1px solid var(--art-line);
       background: transparent;
       padding: 9px 12px;
@@ -353,9 +450,16 @@ const stamp = (value: string) => {
       font-size: 13px;
       outline: none;
     }
+    .art-admin-scroll-hint {
+      display: none;
+      margin-top: 16px;
+      color: var(--art-muted);
+      font-size: 12px;
+    }
     .art-admin-table-wrap {
       margin-top: 20px;
       overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
     }
     .art-admin-table {
       width: 100%;
@@ -506,6 +610,9 @@ const stamp = (value: string) => {
       .art-admin-actions,
       .art-admin-actions input {
         width: 100%;
+      }
+      .art-admin-scroll-hint {
+        display: block;
       }
     }
   </style>
