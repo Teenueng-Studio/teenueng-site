@@ -210,7 +210,7 @@ export function defaultHomeContent(): HomeContent {
 			),
 			{ en: product.alt, th: product.alt },
 			index === 0 ? "pugu" : index === 1 ? "huuk" : "ruum",
-			index === 0 ? "/pugu" : index === 1 ? "/huuk" : "https://ruum.teenueng.com",
+			index === 0 ? "https://pugu.teenueng.com" : index === 1 ? "https://huuk.teenueng.com/" : "https://ruum.teenueng.com",
 		),
 	);
 
