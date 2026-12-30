@@ -20,7 +20,7 @@ const canonical = new URL(canonicalPath, canonicalOrigin).toString();
 const fullTitle = title.includes("RUUM") ? title : `${title} | RUUM`;
 const ruumBase = ruumBasePath(Astro.url);
 const isAdmin = path.startsWith("/ruum/admin");
-const isDetail = path.startsWith("/ruum/exhibitions/") || path.startsWith("/ruum/bookings");
+const isDetail = path.startsWith("/ruum/workshops/") || path.startsWith("/ruum/exhibitions/") || path.startsWith("/ruum/bookings") || path.startsWith("/ruum/receipt");
 const isHome = path === "/" || path === "/ruum" || path === "/ruum/";
 ---
 
@@ -44,6 +44,9 @@ const isHome = path === "/" || path === "/ruum" || path === "/ruum/";
 		<meta name="twitter:title" content={fullTitle} />
 		<meta name="twitter:description" content={description} />
 		<meta name="twitter:image" content="https://ruum.teenueng.com/og-default.png" />
+		<link rel="preconnect" href="https://fonts.googleapis.com" />
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+		<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet" />
 		<link rel="icon" href="/favicon.ico?v=4" sizes="any" />
 		<link rel="shortcut icon" href="/favicon.ico?v=4" />
 		<meta name="msvalidate.01" content="115D886F1A46B242259D0E71C6A775CE" />
@@ -111,7 +114,7 @@ const isHome = path === "/" || path === "/ruum" || path === "/ruum/";
 				min-height: 100vh;
 				background: var(--art-bg);
 				color: var(--art-ink);
-				font-family: "IBM Plex Sans Variable", "IBM Plex Sans", Arial, Helvetica, sans-serif;
+				font-family: "IBM Plex Sans Variable", "IBM Plex Sans", "Noto Sans Thai", Arial, Helvetica, sans-serif;
 				font-weight: 400;
 				-webkit-font-smoothing: antialiased;
 			}
