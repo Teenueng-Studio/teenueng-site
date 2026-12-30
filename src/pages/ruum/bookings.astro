@@ -15,7 +15,7 @@ const description = "View your RUUM workshop bookings.";
 		<div class="art-bookings-main art-bookings-column">
 			<header class="art-bookings-head">
 				<h1>My bookings</h1>
-				<p>Your confirmed workshop places, saved in this browser.</p>
+				<p>Look up a workshop booking with its reference and the email used to book. You can cancel a confirmed booking here.</p>
 			</header>
 			<div class="art-bookings-list" data-bookings-list>
 				<p class="art-bookings-empty" data-bookings-empty>Loading bookings…</p>
@@ -23,7 +23,7 @@ const description = "View your RUUM workshop bookings.";
 					<thead>
 						<tr>
 							<th scope="col">Workshop</th>
-							<th scope="col">Visit</th>
+							<th scope="col">Session</th>
 							<th scope="col">Guests</th>
 							<th scope="col">Reference</th>
 							<th scope="col">Status</th>
@@ -39,8 +39,12 @@ const description = "View your RUUM workshop bookings.";
 				<label for="booking-ref">Have a booking reference?</label>
 				<div>
 					<input id="booking-ref" name="ref" placeholder="Short reference or full booking ID" autocomplete="off" />
-					<button type="submit">View booking</button>
 				</div>
+				<label for="booking-email">Email used to book</label>
+				<div>
+					<input id="booking-email" name="email" type="email" placeholder="you@example.com" autocomplete="email" />
+				</div>
+				<button type="submit">View booking</button>
 				<p data-lookup-status role="status"></p>
 			</form>
 			<a class="art-bookings-browse" href={ruumBase || "/"}>Browse workshops →</a>
@@ -56,14 +60,15 @@ const description = "View your RUUM workshop bookings.";
 			<h2 id="booking-detail-title" data-detail-title></h2>
 			<p class="art-booking-detail-ref" data-detail-ref></p>
 			<dl class="art-booking-detail-list">
-				<div><dt>Visit</dt><dd data-detail-visit></dd></div>
+				<div><dt>Session</dt><dd data-detail-visit></dd></div>
 				<div><dt>Guests</dt><dd data-detail-guests></dd></div>
 				<div><dt>Name</dt><dd data-detail-name></dd></div>
 				<div><dt>Email</dt><dd data-detail-email></dd></div>
 				<div><dt>Status</dt><dd data-detail-status></dd></div>
 				<div data-detail-note-row hidden><dt>Note</dt><dd data-detail-note></dd></div>
 			</dl>
-			<a class="art-booking-detail-receipt" data-detail-receipt href="#" download>Download receipt PDF</a>
+			<a class="art-booking-detail-receipt" data-detail-receipt href="#">View receipt</a>
+			<button class="art-booking-detail-cancel" type="button" data-detail-cancel hidden>Cancel booking</button>
 		</div>
 	</dialog>
 
@@ -74,7 +79,10 @@ const description = "View your RUUM workshop bookings.";
 		const empty = document.querySelector<HTMLElement>("[data-bookings-empty]");
 		const form = document.querySelector<HTMLFormElement>("[data-lookup-form]");
 		const input = document.querySelector<HTMLInputElement>("#booking-ref");
+		const emailInput = document.querySelector<HTMLInputElement>("#booking-email");
 		const status = document.querySelector<HTMLElement>("[data-lookup-status]");
+		const detailCancel = document.querySelector<HTMLButtonElement>("[data-detail-cancel]");
+		let activeBooking: any = null;
 		const detailBase = document.querySelector<HTMLElement>("[data-base]")?.dataset.base ?? "";
 		const detailDialog = document.querySelector<HTMLDialogElement>("[data-booking-detail]");
 		const detailClose = document.querySelector<HTMLButtonElement>("[data-booking-detail-close]");
@@ -82,26 +90,42 @@ const description = "View your RUUM workshop bookings.";
 		const detailNoteRow = document.querySelector<HTMLElement>("[data-detail-note-row]");
 		const seen = new Set<string>();
 
-		function savedIds(): string[] {
+		type SavedBooking = { id: string; email: string };
+
+		function savedBookings(): SavedBooking[] {
 			try {
 				const value = JSON.parse(localStorage.getItem(key) ?? "[]");
-				return Array.isArray(value) ? value.filter((id): id is string => typeof id === "string") : [];
+				if (!Array.isArray(value)) return [];
+				return value.flatMap((entry) => {
+					if (typeof entry === "string") return [];
+					if (entry && typeof entry.id === "string" && typeof entry.email === "string") return [entry];
+					return [];
+				});
 			} catch {
 				return [];
 			}
 		}
 
-		function saveId(id: string) {
-			const next = [id, ...savedIds().filter((value) => value !== id)].slice(0, 50);
+		function saveBooking(id: string, email: string) {
+			const next = [{ id, email }, ...savedBookings().filter((entry) => entry.id !== id)].slice(0, 50);
 			localStorage.setItem(key, JSON.stringify(next));
 		}
 
-		function formatDate(value: string) {
-			const date = new Date(value.length === 10 ? `${value}T12:00:00` : value);
-			const label = Number.isNaN(date.getTime())
-				? value
-				: date.toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" });
-			return value.length > 10 ? `${label} · ${value.slice(11, 16)}` : label;
+		function formatDate(value: string, endsAt?: string | null) {
+			const start = new Date(value);
+			if (Number.isNaN(start.getTime())) return value;
+			const date = start.toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "short", year: "numeric", timeZone: "Asia/Bangkok" });
+			const startTime = start.toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit", hourCycle: "h23", timeZone: "Asia/Bangkok" });
+			if (!endsAt) return `${date} · ${startTime} ICT`;
+			const end = new Date(endsAt);
+			const endTime = Number.isNaN(end.getTime())
+				? ""
+				: end.toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit", hourCycle: "h23", timeZone: "Asia/Bangkok" });
+			return endTime ? `${date} · ${startTime}–${endTime} ICT` : `${date} · ${startTime} ICT`;
+		}
+
+		function receiptHref(booking: any) {
+			return `/receipt?id=${encodeURIComponent(booking.id)}&email=${encodeURIComponent(booking.email)}`;
 		}
 
 		function cell(text: string) {
@@ -116,9 +140,10 @@ const description = "View your RUUM workshop bookings.";
 		}
 
 		function openDetails(booking: any) {
+			activeBooking = booking;
 			setDetail("title", booking.workshopTitle);
 			setDetail("ref", `Reference ${booking.id} · ${booking.status}`);
-			setDetail("visit", formatDate(booking.visitDate));
+			setDetail("visit", formatDate(booking.visitDate, booking.sessionEndsAt));
 			setDetail("guests", String(booking.guests));
 			setDetail("name", booking.name || "—");
 			setDetail("email", booking.email || "—");
@@ -126,8 +151,9 @@ const description = "View your RUUM workshop bookings.";
 			setDetail("note", booking.note || "");
 			if (detailNoteRow) detailNoteRow.hidden = !booking.note;
 			if (detailReceipt) {
-				detailReceipt.href = `/api/ruum/bookings/${encodeURIComponent(booking.id)}/receipt`;
+				detailReceipt.href = receiptHref(booking);
 			}
+			if (detailCancel) detailCancel.hidden = booking.status !== "confirmed";
 			detailDialog?.showModal();
 		}
 
@@ -148,65 +174,106 @@ const description = "View your RUUM workshop bookings.";
 			strong.textContent = booking.workshopTitle;
 			title.appendChild(strong);
 			const actions = document.createElement("td");
-			actions.className = "art-booking-actions";
+			const actionRow = document.createElement("div");
+			actionRow.className = "art-booking-actions";
 			const details = document.createElement("button");
 			details.type = "button";
 			details.textContent = "Details";
 			details.addEventListener("click", () => openDetails(booking));
 			const receipt = document.createElement("a");
-			receipt.href = `/api/ruum/bookings/${encodeURIComponent(booking.id)}/receipt`;
-			receipt.download = `ruum-receipt-${String(booking.id).slice(0, 8).toUpperCase()}.pdf`;
+			receipt.href = receiptHref(booking);
 			receipt.textContent = "Receipt";
 			const view = document.createElement("a");
-			view.href = `${detailBase}/exhibitions/${booking.workshopId}`;
+			view.href = `${detailBase}/workshops/${booking.workshopId}`;
 			view.textContent = "Workshop →";
-			actions.appendChild(details);
-			actions.appendChild(receipt);
-			actions.appendChild(view);
+			actionRow.appendChild(details);
+			actionRow.appendChild(receipt);
+			actionRow.appendChild(view);
+			if (booking.status === "confirmed") {
+				const cancel = document.createElement("button");
+				cancel.type = "button";
+				cancel.textContent = "Cancel";
+				cancel.addEventListener("click", () => cancelBooking(booking, row));
+				actionRow.appendChild(cancel);
+			}
+			actions.appendChild(actionRow);
 			row.appendChild(title);
-			row.appendChild(cell(formatDate(booking.visitDate)));
-			row.appendChild(cell(String(booking.guests)));
-			row.appendChild(cell(String(booking.id).slice(0, 8).toUpperCase()));
-			row.appendChild(cell(booking.status));
+			row.appendChild(cell(`Session · ${formatDate(booking.visitDate, booking.sessionEndsAt)}`));
+			row.appendChild(cell(`Guests · ${booking.guests}`));
+			row.appendChild(cell(`Reference · ${String(booking.id).slice(0, 8).toUpperCase()}`));
+			row.appendChild(cell(`Status · ${booking.status}`));
 			row.appendChild(actions);
 			body?.appendChild(row);
 		}
 
-		async function load(id: string) {
-			if (!id || seen.has(id)) return;
+		async function load(id: string, email: string) {
+			if (!id || !email || seen.has(id)) return;
 			try {
-				const response = await fetch(`/api/ruum/bookings/${encodeURIComponent(id)}`);
+				const response = await fetch(`/api/ruum/bookings/${encodeURIComponent(id)}?email=${encodeURIComponent(email)}`);
 				if (!response.ok) throw new Error("Booking not found");
 				const result = (await response.json()) as { booking: any };
 				render(result.booking);
 			} catch {
-				if (status) status.textContent = "That booking reference could not be found.";
+				if (status) status.textContent = "That booking could not be found for this email.";
 			}
 		}
 
+		async function cancelBooking(booking: any, row?: HTMLTableRowElement) {
+			if (!confirm("Cancel this booking and release the seats?")) return;
+			const response = await fetch(`/api/ruum/bookings/${encodeURIComponent(booking.id)}`, {
+				method: "POST",
+				headers: { "content-type": "application/json" },
+				body: JSON.stringify({ action: "cancel", email: booking.email }),
+			});
+			const result = (await response.json()) as { error?: string; booking?: any };
+			if (!response.ok) {
+				if (status) status.textContent = result.error ?? "Could not cancel this booking.";
+				return;
+			}
+			booking.status = "cancelled";
+			if (row) {
+				const statusCell = row.children[4];
+				if (statusCell) statusCell.textContent = "cancelled";
+				row.querySelector("button:last-of-type")?.remove();
+			}
+			if (activeBooking?.id === booking.id && detailCancel) detailCancel.hidden = true;
+			if (status) status.textContent = "Booking cancelled. The seats are available again.";
+			detailDialog?.close();
+		}
+
+		detailCancel?.addEventListener("click", () => {
+			if (activeBooking) void cancelBooking(activeBooking);
+		});
+
 		const params = new URLSearchParams(window.location.search);
 		const queryRef = params.get("ref");
-		if (queryRef) {
-			saveId(queryRef);
-			void load(queryRef);
+		const queryEmail = params.get("email");
+		if (queryRef && queryEmail) {
+			saveBooking(queryRef, queryEmail);
+			void load(queryRef, queryEmail);
 		}
-		const ids = savedIds();
-		for (const id of ids) void load(id);
-		if (!ids.length && !queryRef) {
+		const saved = savedBookings();
+		for (const entry of saved) void load(entry.id, entry.email);
+		if (!saved.length && !(queryRef && queryEmail)) {
 			empty?.removeAttribute("hidden");
-			if (empty) empty.textContent = "No bookings yet. Book a workshop to see it here.";
+			if (empty) empty.textContent = "No bookings yet. Book a workshop, or look up a booking with its reference and email.";
 		}
 
 		form?.addEventListener("submit", (event) => {
 			event.preventDefault();
 			const value = (input?.value.trim() ?? "").toLowerCase();
+			const email = (emailInput?.value.trim() ?? "").toLowerCase();
 			if (!/^[0-9a-f-]{8,36}$/.test(value)) {
 				if (status) status.textContent = "Enter a booking reference.";
 				return;
 			}
+			if (!email.includes("@")) {
+				if (status) status.textContent = "Enter the email used to book.";
+				return;
+			}
 			if (status) status.textContent = "";
-			saveId(value);
-			void load(value);
+			saveBooking(value, email);
+			void load(value, email);
 		});
 	</script>
 
@@ -260,11 +327,11 @@ const description = "View your RUUM workshop bookings.";
 		}
 		.art-bookings-list {
 			margin-top: 40px;
-			overflow-x: auto;
+			overflow-x: visible;
 		}
 		.art-bookings-table {
 			width: 100%;
-			min-width: 680px;
+			min-width: 0;
 			border-collapse: collapse;
 			text-align: left;
 		}
@@ -284,6 +351,7 @@ const description = "View your RUUM workshop bookings.";
 			vertical-align: top;
 			font-size: 13px;
 			line-height: 1.5;
+			white-space: normal;
 		}
 		.art-bookings-table td:first-child {
 			min-width: 180px;
@@ -426,16 +494,29 @@ const description = "View your RUUM workshop bookings.";
 			line-height: 1.5;
 			overflow-wrap: anywhere;
 		}
-		.art-booking-detail-receipt {
+		.art-booking-detail-receipt,
+		.art-booking-detail-cancel {
 			display: inline-flex;
 			margin-top: 24px;
 			background: var(--art-ink);
 			color: #fff;
 			padding: 12px 16px;
+			border: 0;
+			font: inherit;
 			font-size: 10px;
 			font-weight: 800;
 			letter-spacing: 0.14em;
 			text-transform: uppercase;
+			cursor: pointer;
+		}
+		.art-booking-detail-cancel {
+			margin-left: 8px;
+			background: transparent;
+			color: var(--art-ink);
+			border: 1px solid var(--art-ink);
+		}
+		.art-booking-detail-cancel[hidden] {
+			display: none;
 		}
 		.art-bookings-empty {
 			padding: 24px 0;
@@ -461,6 +542,9 @@ const description = "View your RUUM workshop bookings.";
 			display: flex;
 			gap: 10px;
 			margin-top: 12px;
+		}
+		.art-bookings-lookup > button {
+			margin-top: 16px;
 		}
 		.art-bookings-lookup input {
 			min-width: 0;
@@ -505,6 +589,31 @@ const description = "View your RUUM workshop bookings.";
 			font-weight: 800;
 			letter-spacing: 0.16em;
 			text-transform: uppercase;
+		}
+		.art-bookings-table,
+		.art-bookings-table tbody,
+		.art-bookings-table tr,
+		.art-bookings-table td {
+			display: block;
+			width: 100%;
+		}
+		.art-bookings-table thead {
+			display: none;
+		}
+		.art-bookings-table tr {
+			border-bottom: 1px solid var(--art-line);
+			padding: 18px 0;
+		}
+		.art-bookings-table td {
+			border: 0;
+			padding: 4px 0;
+		}
+		.art-bookings-table td:last-child {
+			text-align: left;
+			margin-top: 10px;
+		}
+		.art-booking-actions {
+			justify-content: flex-start;
 		}
 		@media (min-width: 760px) {
 			.art-bookings {
